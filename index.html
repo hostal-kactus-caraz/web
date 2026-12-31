@@ -203,7 +203,6 @@
           </select>
         </div>
       </div>
-
       <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-2 border-t border-slate-100">
         <div>
           <span class="text-[10px] font-extrabold text-slate-400 uppercase block" data-i18n="lblTotalEst">Cotización Estimada Total</span>
@@ -503,7 +502,6 @@
         </div>
       </div>
     </section>
-
     <!-- 4. EQUIPOS DE CAMPING Y TREKKING -->
     <section id="sec-gear" class="scroll-mt-20">
       <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-5" data-i18n="titleCamping">Alquiler de Equipos de Camping y Trekking</h2>
@@ -696,3 +694,364 @@
         <div class="app-card overflow-hidden flex flex-col">
           <img src="dolares.png" onerror="this.src='https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=500&q=80'" alt="Caja Huancayo" class="w-full h-36 object-cover cursor-pointer" onclick="openModal(this.src)">
           <div class="p-4 flex flex-col flex-1">
+            <h3 class="font-bold text-slate-900 text-sm" data-i18n="dir3Title">Caja Huancayo & Cambio</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-3 flex-1" data-i18n="dir3Desc">Ideal para operaciones financieras y cambio de moneda en el centro.</p>
+            <a href="https://maps.google.com/?q=Caja+Huancayo+Caraz" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+              <i class="fas fa-map-marked-alt"></i> <span data-i18n="btnLocation">Ver Ubicación</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PREGUNTAS RÁPIDAS (FAQ) -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900" data-i18n="faqTitle">Preguntas Frecuentes</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <details class="app-card p-4 cursor-pointer">
+          <summary class="font-bold text-slate-900" data-i18n="faq1Q">¿El desayuno está incluido en la tarifa?</summary>
+          <p class="text-slate-600 mt-2" data-i18n="faq1A">No, el desayuno es adicional. Puedes ver los precios (S/ 5 a S/ 15) y pedirlo en recepción la noche anterior.</p>
+        </details>
+        <details class="app-card p-4 cursor-pointer">
+          <summary class="font-bold text-slate-900" data-i18n="faq2Q">¿Qué métodos de pago aceptan?</summary>
+          <p class="text-slate-600 mt-2" data-i18n="faq2A">Aceptamos efectivo y todas las tarjetas (Visa, Mastercard, American Express).</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR ÚNICA (ESTILO APP) -->
+  <div class="fixed bottom-0 left-0 right-0 bg-emerald-950/95 backdrop-blur-md border-t border-emerald-800 px-4 py-3 z-50 text-white shadow-2xl">
+    <div class="max-w-6xl mx-auto flex justify-between items-center gap-3">
+      <div class="text-xs leading-tight">
+        <span class="text-emerald-300 block text-[10px]" data-i18n="stkFrom">Desde</span>
+        <strong class="text-base text-amber-300 font-black">S/ 35.00</strong>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleCalculator()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl text-xs cursor-pointer transition">
+          🗓️ <span data-i18n="stkCalc">Cotizar</span>
+        </button>
+        <button onclick="sendGlobalWhatsApp('general')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-2.5 px-4 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition">
+          <i class="fab fa-whatsapp text-base"></i> <span data-i18n="stkBtn">Reservar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL / VISOR DE GALERÍA -->
+  <div id="imageModal" onclick="if(event.target === this) closeModal()">
+    <button onclick="closeModal()" class="absolute top-5 right-5 bg-white/15 hover:bg-white/25 text-white w-10 h-10 rounded-full flex items-center justify-center text-lg cursor-pointer">✕</button>
+    <button id="modalPrev" onclick="stepModal(-1)" class="hidden absolute left-4 bg-white/15 hover:bg-white/25 text-white w-10 h-10 rounded-full items-center justify-center cursor-pointer"><i class="fas fa-chevron-left"></i></button>
+    <img id="modalImg" src="" alt="Vista ampliada" class="max-h-[82vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl">
+    <button id="modalNext" onclick="stepModal(1)" class="hidden absolute right-4 bg-white/15 hover:bg-white/25 text-white w-10 h-10 rounded-full items-center justify-center cursor-pointer"><i class="fas fa-chevron-right"></i></button>
+    <div id="modalCounter" class="hidden absolute bottom-6 text-white/80 text-xs font-bold bg-black/50 px-3 py-1 rounded-full"></div>
+  </div>
+
+  <script>
+    let currentLang = 'es';
+    let galleryImages = [];
+    let galleryIndex = 0;
+
+    const roomGalleries = {
+      eco: ['economica.jpeg'],
+      med: ['mediana.png', 'mediana1.jpg', 'mediana2.png']
+    };
+
+    document.addEventListener("DOMContentLoaded", function() {
+      // Notificación a Telegram
+      const visitorKey = "kactus_visited_session";
+      if (!sessionStorage.getItem(visitorKey)) {
+        sessionStorage.setItem(visitorKey, "true");
+        const botToken = "8868918432:AAFUcTrY3FvY-dJwrvwnH8-IZ2kP_TIVpG0";
+        const chatId = "2071321925";
+        const horaLocal = new Date().toLocaleTimeString();
+        const idiomaNavegador = navigator.language || navigator.userLanguage;
+        const dispositivo = /Mobi|Android/i.test(navigator.userAgent) ? "📱 Celular / Móvil" : "💻 Computadora / PC";
+        const mensaje = `🚨 *¡Nuevo visitante en Hostal Kactus!*\n\n🕒 Hora: ${horaLocal}\n🌐 Idioma: ${idiomaNavegador}\n💻 Dispositivo: ${dispositivo}\n📍 Página: Sitio web oficial (Caraz)`;
+        const img = new Image();
+        img.src = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(mensaje)}&parse_mode=Markdown`;
+      }
+
+      // Fechas por defecto en calculadora
+      const today = new Date();
+      const checkoutDate = new Date(today);
+      checkoutDate.setDate(today.getDate() + 2);
+      const checkinEl = document.getElementById('calcCheckin');
+      const checkoutEl = document.getElementById('calcCheckout');
+      if (checkinEl && checkoutEl) {
+        checkinEl.valueAsDate = today;
+        checkoutEl.valueAsDate = checkoutDate;
+        calculateTotal();
+      }
+
+      // Apertura automática con ?acceso=vip
+      if (new URLSearchParams(window.location.search).get('acceso') === 'vip') {
+        const s = document.getElementById('secretGuide');
+        if (s) {
+          s.classList.remove('hidden');
+          setTimeout(() => s.scrollIntoView({ behavior: 'smooth' }), 400);
+        }
+      }
+    });
+
+    function openModal(imgSrc) {
+      galleryImages = [imgSrc];
+      galleryIndex = 0;
+      renderModal();
+    }
+
+    function openRoomGallery(key) {
+      galleryImages = roomGalleries[key] || [];
+      galleryIndex = 0;
+      renderModal();
+    }
+
+    function renderModal() {
+      const modal = document.getElementById('imageModal');
+      document.getElementById('modalImg').src = galleryImages[galleryIndex];
+      modal.style.display = 'flex';
+      const multi = galleryImages.length > 1;
+      document.getElementById('modalPrev').style.display = multi ? 'flex' : 'none';
+      document.getElementById('modalNext').style.display = multi ? 'flex' : 'none';
+      const counter = document.getElementById('modalCounter');
+      counter.style.display = multi ? 'block' : 'none';
+      counter.textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
+    }
+
+    function stepModal(dir) {
+      galleryIndex = (galleryIndex + dir + galleryImages.length) % galleryImages.length;
+      renderModal();
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+
+    function copyWifi() {
+      const pass = document.getElementById('wifiPassValue').textContent;
+      navigator.clipboard.writeText(pass).then(() => {
+        alert(currentLang === 'en' ? 'Wi-Fi password copied!' : '¡Contraseña de Wi-Fi copiada!');
+      });
+    }
+
+    const slideIndexes = { pubCarousel1: 0, pubCarousel2: 0, pubCarousel3: 0 };
+    function moveSlide(carouselId, direction) {
+      const carousel = document.getElementById(carouselId);
+      const slide = carousel.querySelector('.carousel-slide');
+      const items = slide.children;
+      slideIndexes[carouselId] = (slideIndexes[carouselId] + direction + items.length) % items.length;
+      slide.style.transform = `translateX(-${slideIndexes[carouselId] * 100}%)`;
+    }
+
+    function toggleCalculator() {
+      const panel = document.getElementById('calculatorPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function sendGlobalWhatsApp() {
+      const m = {
+        es: "Hola Hostal Kactus 👋, quisiera hacer una consulta o reserva.",
+        en: "Hello Hostal Kactus 👋, I would like to make an inquiry or reservation.",
+        fr: "Bonjour Hostal Kactus 👋, je souhaite faire une demande ou une réservation.",
+        cs: "Dobrý den, Hostal Kactus 👋, rád bych se na něco zeptal nebo provedl rezervaci.",
+        zh: "您好 Hostal Kactus 👋，我想进行咨询或预订。",
+        pt: "Olá Hostal Kactus 👋, gostaria de fazer uma consulta ou reserva.",
+        de: "Hallo Hostal Kactus 👋, ich möchte eine Anfrage oder Reservierung vornehmen.",
+        ru: "Здравствуйте, Hostal Kactus 👋, я бы хотел сделать запрос или бронирование."
+      };
+      window.open(`https://wa.me/51974364826?text=${encodeURIComponent(m[currentLang] || m.es)}`, '_blank');
+    }
+
+    function sendTourWhatsApp(tourKey) {
+      const m = {
+        es: { paron: "Hola Hostal Kactus 👋, deseo reservar el tour a la Laguna Parón.", laguna69: "Hola Hostal Kactus 👋, quisiera reservar el tour a la Laguna 69." },
+        en: { paron: "Hello Hostal Kactus 👋, I would like to book the tour to Laguna Parón.", laguna69: "Hello Hostal Kactus 👋, I would like to book the tour to Laguna 69." },
+        fr: { paron: "Bonjour Hostal Kactus 👋, je souhaite réserver l'excursion à la lagune Parón.", laguna69: "Bonjour Hostal Kactus 👋, je souhaite réserver l'excursion à la lagune 69." },
+        cs: { paron: "Dobrý den, Hostal Kactus 👋, rád bych si rezervoval výlet k laguře Parón.", laguna69: "Dobrý den, Hostal Kactus 👋, rád bych si rezervoval výlet k laguře 69." },
+        zh: { paron: "您好 Hostal Kactus 👋，我想预订帕龙湖（Laguna Parón）之旅。", laguna69: "您好 Hostal Kactus 👋，我想预订69号湖（Laguna 69）徒步之旅。" },
+        pt: { paron: "Olá Hostal Kactus 👋, gostaria de reservar o passeio para a Lagoa Parón.", laguna69: "Olá Hostal Kactus 👋, gostaria de reservar o passeio para a Lagoa 69." },
+        de: { paron: "Hallo Hostal Kactus 👋, ich möchte die Tour zur Laguna Parón buchen.", laguna69: "Hallo Hostal Kactus 👋, ich möchte die Tour zur Laguna 69 buchen." },
+        ru: { paron: "Здравствуйте, Hostal Kactus 👋, я хочу забронировать тур на лагуну Парон.", laguna69: "Здравствуйте, Hostal Kactus 👋, я хочу забронировать тур на лагуну 69." }
+      };
+      const txt = (m[currentLang] || m.es)[tourKey];
+      window.open(`https://wa.me/51974364826?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function bookRoomDirect(price, roomKey) {
+      const names = {
+        es: { eco: 'Habitación Matrimonial Económica', med: 'Habitación Matrimonial Mediana' },
+        en: { eco: 'Economy Double Room', med: 'Medium Double Room' },
+        fr: { eco: 'Chambre Double Économique', med: 'Chambre Double Standard' },
+        cs: { eco: 'Ekonomický dvoulůžkový pokoj', med: 'Standardní dvoulůžkový pokoj' },
+        zh: { eco: '经济双人房', med: '中等双人房' },
+        pt: { eco: 'Quarto Matrimonial Econômico', med: 'Quarto Matrimonial Médio' },
+        de: { eco: 'Wirtschaftliches Doppelzimmer', med: 'Mittelgroßes Doppelzimmer' },
+        ru: { eco: 'Эконом двухместный номер', med: 'Стандартный двухместный номер' }
+      };
+      const roomTitle = (names[currentLang] || names.es)[roomKey];
+      const msg = `Hola Hostal Kactus 👋, deseo reservar la *${roomTitle}* (S/ ${price}.00 por noche). Quedo atento/a para coordinar fechas y detalles. ¡Gracias!`;
+      window.open(`https://wa.me/51974364826?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function calculateTotal() {
+      const roomPrice = parseFloat(document.getElementById('calcRoom').value) || 0;
+      const d1 = new Date(document.getElementById('calcCheckin').value);
+      const d2 = new Date(document.getElementById('calcCheckout').value);
+      let nights = 1;
+      if (!isNaN(d1) && !isNaN(d2)) {
+        const diff = Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+        if (diff > 0) nights = diff;
+      }
+      document.getElementById('calcNightsDisplay').value = nights === 1 ? '1 noche' : `${nights} noches`;
+      document.getElementById('totalPriceDisplay').innerText = `S/ ${(roomPrice * nights).toFixed(2)}`;
+    }
+
+    function sendInteractiveReservation() {
+      const roomSelect = document.getElementById('calcRoom');
+      const roomName = roomSelect.options[roomSelect.selectedIndex].text;
+      const checkin = document.getElementById('calcCheckin').value || 'Por coordinar';
+      const checkout = document.getElementById('calcCheckout').value || 'Por coordinar';
+      const nightsDisplay = document.getElementById('calcNightsDisplay').value;
+      const guests = document.getElementById('calcGuests').value;
+      const totalPrice = document.getElementById('totalPriceDisplay').innerText;
+      const msg = `Hola Hostal Kactus 👋, deseo confirmar mi reserva:\n\n🛏️ *Habitación:* ${roomName}\n📅 *Entrada:* ${checkin}\n🚪 *Salida:* ${checkout}\n🌙 *Estadía:* ${nightsDisplay}\n👥 *Huéspedes:* ${guests}\n💰 *Total:* ${totalPrice}`;
+      window.open(`https://wa.me/51974364826?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function unlockGuide() {
+      const inputEl = document.getElementById('passInput');
+      const secretSection = document.getElementById('secretGuide');
+      if (inputEl.value.trim() === '301298') {
+        secretSection.classList.remove('hidden');
+        secretSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        secretSection.classList.add('hidden');
+        inputEl.classList.add('animate-shake', 'border-red-500');
+        setTimeout(() => inputEl.classList.remove('animate-shake', 'border-red-500'), 500);
+        alert('Contraseña incorrecta. Solicita la clave oficial en recepción.');
+        inputEl.value = '';
+      }
+    }
+    function handleKey(e) { if (e.key === 'Enter') unlockGuide(); }
+
+    const translations = {
+      es: {
+        navLocationSub: "Caraz · Perú", navCodeText: "Código de Huésped",
+        hubRooms: "Habitaciones", hubBreakfast: "Desayunos", hubTours: "Tours", hubGear: "Equipos", hubRules: "Normas", hubWifi: "Wi-Fi / VIP", hubMap: "Mapa",
+        lblBadgePayShort: "Tarjetas & Efectivo", badgeBooking: "Fabuloso · Booking.com",
+        heroTitleStart: "Tu descanso cómodo, seguro y completo en",
+        heroSubtitle: "Disfruta de habitaciones acogedoras, agua caliente 24/7 y la mejor ubicación para tus aventuras en la Cordillera Blanca.",
+        btnOpenCalc: "🗓️ ¡Reserva / Cotiza en Línea!", btnWhatsappDir: "Contacto Directo WhatsApp",
+        calcPanelTitle: "Calculadora y Cotización en Línea", btnCloseCalc: "✕ Cerrar",
+        lblRoomType: "Tipo de Habitación", optEco: "Matrimonial Económica (S/ 35)", optMed: "Matrimonial Mediana (S/ 45)",
+        lblCheckinDate: "Día de Entrada", lblCheckoutDate: "Check-out (Salida)", lblNights: "Número de Noches", lblGuests: "Cantidad de Huéspedes",
+        optG1: "1 Huésped", optG2: "2 Huéspedes", lblTotalEst: "Cotización Estimada Total", btnConfirmRes: "Confirmar y Reservar por WhatsApp",
+        titleRooms: "Nuestras Habitaciones", roomsHint: "Toca cualquier foto para ver la galería en pantalla completa.", roomsBadge: "Garantía Mejor Precio Directo",
+        room1Tag: "ECONÓMICA & CONFORT", room1Title: "Habitación Matrimonial Económica", room1Desc: "Habitación pequeña y acogedora con cama de 2 plazas. Ideal para parejas o viajeros solos.",
+        room2Tag: "MÁS POPULAR", room2Title: "Habitación Matrimonial Mediana", room2Desc: "Habitación espaciosa con cama de 2 plazas, gran iluminación natural y armario.",
+        perNight1: "promedio por noche", perNight2: "promedio por noche", btnViewPhotos: "Ver fotos", btnBookDirectText: "Reservar Habitación",
+        breakfastMenuTitle: "Carta de Desayunos Hostal Kactus", breakfastNote: "💡 *Los desayunos se pueden solicitar directamente en recepción la noche anterior.*",
+        bf1Title: "Desayuno Mochilero", bf1Desc: "2 panes con huevo y jamonada + café caliente.",
+        bf2Title: "Desayuno Continental", bf2Desc: "1 huevo frito, mantequilla, mermelada, jugo, café y 3 panes.",
+        bf3Title: "Desayuno Americano", bf3Desc: "3 panes, jugo, café y 3 huevos revueltos con jamonada.",
+        bf4Title: "Desayuno Royal", bf4Desc: "Lomo saltado (carne con cebolla/tomate, sin arroz), 3 panes, jugo y café.",
+        toursMainTitle: "Guía Rápida de Tours (Parón & Laguna 69)", toursMainDesc: "Información directa para decidir tu aventura en segundos. Paga en efectivo o tarjeta en el alojamiento.",
+        tourTag1: "⭐ IMPERDIBLE", tour1Header: "1. Laguna Parón", tour1SubHeader: "(32 km de Caraz)", tour1Desc: "La laguna turquesa más grande de la Cordillera Blanca.",
+        tour1Opt1Title: "Tour del Hostal", tour1Opt1Sub: "(¡Te recogemos en la puerta!)",
+        tour1Opt1Line1: "👥 Salida base: <strong>4 personas</strong> | 💰 <strong>S/ 40</strong> p/p (ida y vuelta)",
+        tour1Opt1Line2: "⏳ <strong>2 hrs</strong> en laguna para fotos y paseo | 🎟️ Entradas: <strong>S/ 5</strong>",
+        tour1Opt1Tip: "💡 <em>¿Menos personas? Puedes cubrir el costo de los asientos restantes y la unidad sale de inmediato.</em>",
+        tour1Opt2Title: "Por tu cuenta", tour1Opt2Line: "🚐 Colectivo local: <strong>S/ 40 - 50</strong> | 🎟️ Entrada: <strong>S/ 5</strong>", tour1Opt2Map: "📍 Ver punto de salida de colectivos",
+        btnBookParon: "Reservar Parón",
+        tourTag2: "⚡ EXIGENTE", tour2Header: "2. Laguna 69", tour2SubHeader: "(Full Day Alta Montaña)",
+        tour2Desc: "Trekking bajo los nevados Huascarán y Chacraraju. <em>Guía requerido por el Parque.</em>",
+        tour2Opt1Title: "Tour Autorizado (Con Nosotros)",
+        tour2Opt1Line1: "⏰ Salida <strong>6:00 AM en Yungay</strong> <span class=\"text-slate-500\">(alcanzar tour desde Huaraz)</span>",
+        tour2Opt1Line2: "🚐 Pasaje Caraz-Yungay (ida y vuelta): <strong>S/ 6</strong> (S/ 3 ida + S/ 3 vuelta)",
+        tour2Opt1Line3: "💳 Desglose: Tour (S/ 60) + Ticket Parque Nacional (S/ 30) = <strong>Total aprox. S/ 96</strong>",
+        tour2Opt1Line4: "✅ <em>Incluye guía turístico oficial requerido por el Parque Huascarán.</em>",
+        tour2Opt1Line5: "🕒 Retorno a Caraz: <strong>5:30 PM a 6:00 PM</strong>",
+        tour2Opt2Title: "Por tus medios",
+        tour2Opt2Line1: "🚌 Bus Yungay (<strong>S/ 3</strong>) + Minivan ida (<strong>S/ 25 - 30</strong>) + Retorno (<strong>S/ 25 - 30</strong>)",
+        tour2Opt2Line2: "🎟️ Ticket Parque Nacional: <strong>S/ 30</strong>",
+        tour2Opt2Line3: "💰 Total estimado aprox.: <strong>S/ 90 - 98</strong>",
+        btnBookL69: "Reservar Laguna 69",
+        badgeCanon: "Cañón del Pato", pubCanonTitle: "Ruta de Túneles y Acantilados",
+        pubCanonDesc: "Un impresionante desfiladero donde convergen la Cordillera Negra y Blanca con decenas de túneles en la roca.",
+        titleCamping: "Alquiler de Equipos de Camping y Trekking",
+        gear1Name: "Carpa 3 Estaciones", gear1Desc: "Carpa resistente para alta montaña.",
+        gear2Name: "Saco de Dormir Pluma", gear2Desc: "Pluma de alta resistencia (-5°C a -20°C).",
+        gear3Name: "Bastones de Trekking", gear3Desc: "Par de bastones ergonómicos.",
+        gear4Name: "Largavistas / Binoculares", gear4Desc: "Observación de nevados y paisajes.",
+        gear5Name: "Cocina de Campaña", gear5Desc: "Incluye utensilios de cocina.",
+        gear6Name: "Balón de Gas Nuevo", gear6Desc: "Balón sellado para montaña.",
+        amenitiesMainTitle: "Comodidades, Horarios y Normas del Hostal", amenitiesMainDesc: "Todo lo que necesitas saber para una estadía cómoda y sin preocupaciones en Caraz.",
+        sBath: "Baño Privado", sWater: "Agua Caliente 24/7", sTv: "TV Smart", sWifi: "Wi-Fi Gratis", sParking: "Estacionamiento Gratis", sLuggage: "Guardado de Equipaje", sKitchen: "Cocina Compartida", sBreakfast: "Desayunos",
+        cardHoursTitle: "Horarios de Ingreso / Salida", checkinLabel: "Check-in:", checkinSub: "(¡Puede ser antes según disponibilidad!)", checkoutLabel: "Check-out:",
+        cardLuggageTitle: "Equipaje y Terraza Gratis", cardLuggageDesc: "Guardamos tus maletas sin costo en recepción. Descansa y espera tu bus cómodamente en nuestra <strong>terraza panorámica</strong>.",
+        cardParkingTitle: "Cochera Privada Segura", cardParkingDesc: "Estacionamiento interior <strong>completamente gratis</strong> y vigilado para vehículos y motocicletas de huéspedes.",
+        cardLaundryTitle: "Servicio de Lavandería", cardLaundryDesc: "Lavado a agua fría y secado natural al sol andino. Costo accesible de <strong>S/ 4.50 por kilo</strong>.",
+        kitchenMainTitle: "Cocina Compartida, Nevera y Horno Pizzero", kitchenMainSub: "Equipamiento completo a tu entera disposición",
+        kitBox1Title: "Cocina (3er Nivel)", kitBox1Desc: "Funcional y equipada. Tienes <strong>aceite, sal y condimentos 100% gratis</strong> para cocinar.",
+        kitBox2Title: "Nevera & Microondas", kitBox2Desc: "Espacio exclusivo reservado al final de la nevera en el 2do piso para guardar tus alimentos.",
+        kitBox3Title: "Horno Pizzero", kitBox3Desc: "Uso libre y sin costo adicional para hornear tus pizzas, empanadas o pollos al horno.",
+        topAccessTitle: "¿Ya tienes tu código de bienvenida?", gPrivDesc: "Ingresa la contraseña proporcionada en recepción para ver la clave del Wi-Fi:",
+        passPlaceholder: "Contraseña de huésped", btnUnlockText: "Desbloquear Sección",
+        wifiStickySub: "Conexión de Alta Velocidad (Fija)", wifiNetLabel: "Red:", wifiNetName: "Segundo Piso", wifiPassLabel: "Contraseña:", btnCopy: "Copiar",
+        directoryTitle: "📍 Directorio de Lugares Clave en Caraz",
+        dir1Title: "Restaurante Pacha Hunta", dir1Desc: "Comida regional tradicional muy cercana al hostal.",
+        dir2Title: "Plaza de Armas de Caraz", dir2Desc: "Corazón histórico, ideal para pasear y disfrutar helados artesanales.",
+        dir3Title: "Caja Huancayo & Cambio", dir3Desc: "Ideal para operaciones financieras y cambio de moneda en el centro.",
+        btnMaps: "Ver en Google Maps", btnLocation: "Ver Ubicación",
+        faqTitle: "Preguntas Frecuentes",
+        faq1Q: "¿El desayuno está incluido en la tarifa?", faq1A: "No, el desayuno es adicional. Puedes ver los precios (S/ 5 a S/ 15) y pedirlo en recepción la noche anterior.",
+        faq2Q: "¿Qué métodos de pago aceptan?", faq2A: "Aceptamos efectivo y todas las tarjetas (Visa, Mastercard, American Express).",
+        stkFrom: "Desde", stkCalc: "Cotizar", stkBtn: "Reservar"
+      },
+      en: {
+        navLocationSub: "Caraz · Peru", navCodeText: "Guest Code",
+        hubRooms: "Rooms", hubBreakfast: "Breakfast", hubTours: "Tours", hubGear: "Gear", hubRules: "Rules", hubWifi: "Wi-Fi / VIP", hubMap: "Map",
+        lblBadgePayShort: "Cards & Cash", badgeBooking: "Fabulous · Booking.com",
+        heroTitleStart: "Your comfortable, safe, and complete stay in",
+        heroSubtitle: "Enjoy cozy rooms, 24/7 hot water, and the best location for your adventures in the Cordillera Blanca.",
+        btnOpenCalc: "🗓️ Book / Quote Online", btnWhatsappDir: "Direct WhatsApp Contact",
+        titleRooms: "Our Rooms", roomsHint: "Tap any photo to open the full-screen gallery.", roomsBadge: "Best Direct Price Guarantee",
+        room1Title: "Economy Double Room", room2Title: "Medium Double Room", btnViewPhotos: "Photos", btnBookDirectText: "Book Room",
+        breakfastMenuTitle: "Hostal Kactus Breakfast Menu", breakfastNote: "💡 *Breakfasts can be requested directly at reception the night before.*",
+        cardLaundryTitle: "Laundry Service", cardLaundryDesc: "Cold water wash and natural drying under the Andean sun. Affordable cost of <strong>S/ 4.50 per kilo</strong>.",
+        btnCopy: "Copy", faqTitle: "FAQ",
+        faq1Q: "Is breakfast included?", faq1A: "No, breakfast is extra (S/ 5 to S/ 15) and can be requested the night before.",
+        faq2Q: "What payment methods do you accept?", faq2A: "Cash and all major cards (Visa, Mastercard, Amex).",
+        stkFrom: "From", stkCalc: "Quote", stkBtn: "Book"
+      }
+    };
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-700', 'text-white');
+        btn.classList.add('text-slate-600');
+      });
+      const activeBtn = document.getElementById(`btn-${lang}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-emerald-700', 'text-white');
+        activeBtn.classList.remove('text-slate-600');
+      }
+      const t = { ...translations.es, ...(translations[lang] || {}) };
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key] !== undefined) el.placeholder = t[key];
+      });
+      calculateTotal();
+    }
+  </script>
+</body>
+</html>
