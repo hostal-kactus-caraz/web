@@ -16,7 +16,6 @@
       --muted: #4b655d;
       --mint: #0d9488;
       --mint-dark: #0f766e;
-      --mint-soft: #dcfce7;
       --border: #d1e7df;
       --shadow: 0 12px 30px rgba(15, 41, 34, 0.08);
     }
@@ -30,6 +29,19 @@
       line-height: 1.55;
       padding-bottom: 84px;
     }
+
+    /* Animaciones de íconos */
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes pulseGlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+    @keyframes swaySmoke { 0%, 100% { transform: translateX(0) rotate(-3deg); } 50% { transform: translateX(3px) rotate(4deg); } }
+    @keyframes sparkleSpin { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(10deg) scale(1.12); } }
+    @keyframes ringBell { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-10deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-5deg); } }
+
+    .anim-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .anim-heart { animation: pulseGlow 2.1s ease-in-out infinite; }
+    .anim-smoke { animation: swaySmoke 2.8s ease-in-out infinite; }
+    .anim-sparkle { animation: sparkleSpin 3.4s ease-in-out infinite; }
+    .anim-bell { animation: ringBell 3.6s ease-in-out infinite; transform-origin: top center; }
 
     /* Header */
     header {
@@ -84,17 +96,17 @@
       border: none; background: var(--mint); color: #fff;
       font-family: inherit; font-weight: 700; font-size: 0.85rem;
       padding: 8px 14px; border-radius: 999px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
     }
     .btn-code:hover { background: var(--mint-dark); }
 
     /* Layout */
     .container { max-width: 1220px; margin: 0 auto; padding: 24px 16px; }
-    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-    .section-head h1, .section-head h2 { font-size: 1.65rem; font-weight: 800; }
+    .section-head { margin: 26px 0 16px; }
+    .section-head h1, .section-head h2 { font-size: 1.6rem; font-weight: 800; }
     .section-head p { color: var(--muted); font-size: 0.95rem; }
 
-    /* Wi-Fi Box (siempre en español) */
+    /* Wi-Fi Box (SIEMPRE EN ESPAÑOL) */
     .wifi-box {
       background: #ecfdf5; border: 2px solid #10b981; border-radius: 18px;
       padding: 16px 20px; margin-bottom: 24px;
@@ -113,9 +125,7 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
       overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
     }
-    .room-media {
-      height: 220px; background: #cbd5e1; position: relative; overflow: hidden;
-    }
+    .room-media { height: 220px; background: #cbd5e1; overflow: hidden; }
     .room-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .room-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
     .room-title { font-size: 1.25rem; font-weight: 800; }
@@ -136,24 +146,49 @@
     }
     .btn-ask:hover { background: var(--mint-dark); }
 
-    /* Guest / Services Section */
+    /* Places & Services Cards */
+    .places-grid, .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px;
+    }
+    .srv-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: 0 6px 18px rgba(15, 41, 34, 0.05);
+    }
+    .icon-badge {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 12px;
+    }
+    .bg-sky { background: #e0f2fe; color: #0284c7; }
+    .bg-emerald { background: #d1fae5; color: #059669; }
+    .bg-amber { background: #fef3c7; color: #d97706; }
+    .bg-rose { background: #ffe4e6; color: #e11d48; }
+    .bg-violet { background: #ede9fe; color: #7c3aed; }
+
+    .srv-card h3, .srv-card h4 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+    .srv-card p { font-size: 0.92rem; color: var(--muted); }
+    .tag-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+      font-size: 0.8rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: #e0f2fe; color: #0369a1;
+    }
+
+    /* Guest Gate & Private Area */
     .panel {
       margin-top: 28px; background: var(--surface); border: 1px solid var(--border);
       border-radius: 22px; padding: 22px; box-shadow: var(--shadow);
     }
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 14px; }
-    .srv-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; }
-    .srv-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; color: var(--mint-dark); }
-    .srv-card p { font-size: 0.9rem; color: var(--muted); }
-
     #private-area {
-      display: none; margin-top: 18px; background: #f0fdfa;
-      border: 1px solid #5eead4; border-radius: 18px; padding: 18px;
+      display: none; margin-top: 20px; background: #f0fdfa;
+      border: 1px solid #5eead4; border-radius: 18px; padding: 20px;
     }
     .gate-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     .gate-input {
       border: 1px solid #94a3b8; border-radius: 12px; padding: 10px 14px;
       font-family: inherit; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .price-highlight {
+      display: inline-block; margin: 6px 0 8px; padding: 4px 10px; border-radius: 8px;
+      background: #d1fae5; color: #065f46; font-weight: 800; font-size: 0.88rem;
     }
 
     /* Floating WhatsApp */
@@ -183,7 +218,7 @@
     .btn-wa {
       border: none; background: #22c55e; color: #052e16; font-family: inherit;
       font-weight: 800; padding: 10px 16px; border-radius: 12px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
     }
 
     /* Modal */
@@ -220,7 +255,7 @@
           <i class="fa-solid fa-cloud-sun"></i>
           <span>
             <strong data-i18n="weatherLoading">CARGANDO...</strong><br />
-            <small>Caraz · 24°C · <span data-i18n="weatherDays">3 days</span></small>
+            <small>Caraz · 24°C · <span data-i18n="weatherDays">3 días</span></small>
           </span>
         </div>
       </div>
@@ -241,18 +276,16 @@
       </div>
 
       <a href="#guest-gate" class="btn-code">
-        <i class="fa-solid fa-key"></i>
-        <span data-i18n="guestCodeBtn">Código de huésped</span>
+        <i class="fa-solid fa-bell-concierge anim-bell"></i>
+        <span data-i18n="guestCodeBtn">Servicios y Normas</span>
       </a>
     </div>
   </header>
 
   <main class="container">
     <div class="section-head">
-      <div>
-        <h1 data-i18n="roomsTitle">Habitaciones en Hostal Kactus</h1>
-        <p data-i18n="roomsSub">Atención 24 horas en Caraz · Tarifa directa sin comisiones.</p>
-      </div>
+      <h1 data-i18n="roomsTitle">Habitaciones en Hostal Kactus</h1>
+      <p data-i18n="roomsSub">Atención 24 horas en Caraz · Tarifa directa sin comisiones.</p>
     </div>
 
     <!-- BLOQUE WI-FI SIEMPRE EN ESPAÑOL PARA UBICARLO RÁPIDO -->
@@ -264,140 +297,210 @@
       </div>
     </section>
 
+    <!-- HABITACIONES -->
     <section class="rooms-grid">
       <article class="room-card">
         <div class="room-media">
-          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=70" alt="Economy Double Room" />
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=70" alt="Habitación Doble Económica" />
         </div>
         <div class="room-body">
-          <h3 class="room-title" data-i18n="roomEconTitle">Economy Double Room</h3>
-          <p class="room-desc" data-i18n="roomEconDesc">Cozy room with a double bed, ideal for solo travelers or couples on a practical budget.</p>
+          <h3 class="room-title" data-i18n="roomEconTitle"></h3>
+          <p class="room-desc" data-i18n="roomEconDesc"></p>
           <div class="price-row">
             <span class="price-val">S/ 35.00</span>
-            <span class="price-unit" data-i18n="roomUnit">/ night (room only)</span>
+            <span class="price-unit" data-i18n="roomUnit"></span>
           </div>
           <div class="lists-grid">
             <div class="info-box">
-              <h4 data-i18n="includedTitle">INCLUDED IN YOUR STAY</h4>
+              <h4 data-i18n="includedTitle"></h4>
               <ul>
-                <li data-i18n="incBath">• Private bath &amp; 24/7 hot water</li>
-                <li data-i18n="incWifi">• Fast Wi-Fi &amp; Smart TV</li>
-                <li data-i18n="incPark">• Free parking &amp; luggage storage</li>
+                <li data-i18n="incBath"></li>
+                <li data-i18n="incWifi"></li>
+                <li data-i18n="incPark"></li>
               </ul>
             </div>
             <div class="info-box">
-              <h4 data-i18n="optTitle">OPTIONAL SERVICES</h4>
+              <h4 data-i18n="optTitle"></h4>
               <ul>
-                <li data-i18n="optBreak">• Breakfast on request</li>
-                <li data-i18n="optLaundry">• Laundry &amp; sun drying</li>
-                <li data-i18n="optTours">• Tours &amp; trekking gear</li>
+                <li data-i18n="optBreak"></li>
+                <li data-i18n="optLaundry"></li>
+                <li data-i18n="optTours"></li>
               </ul>
             </div>
           </div>
-          <button class="btn-ask" onclick="openModal('Economy Double Room')">
+          <button class="btn-ask" onclick="openModal('Habitación Doble Económica (S/ 35)')">
             <i class="fa-regular fa-comment-dots"></i>
-            <span data-i18n="btnAskBook">Ask / Book</span>
+            <span data-i18n="btnAskBook"></span>
           </button>
         </div>
       </article>
 
       <article class="room-card">
         <div class="room-media">
-          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=70" alt="Medium Double Room" />
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=70" alt="Habitación Doble Mediana" />
         </div>
         <div class="room-body">
-          <h3 class="room-title" data-i18n="roomMedTitle">Medium Double Room</h3>
-          <p class="room-desc" data-i18n="roomMedDesc">Spacious room with a double bed, great natural light, and a large wardrobe.</p>
+          <h3 class="room-title" data-i18n="roomMedTitle"></h3>
+          <p class="room-desc" data-i18n="roomMedDesc"></p>
           <div class="price-row">
             <span class="price-val">S/ 45.00</span>
-            <span class="price-unit" data-i18n="roomUnit">/ night (room only)</span>
+            <span class="price-unit" data-i18n="roomUnit"></span>
           </div>
           <div class="lists-grid">
             <div class="info-box">
-              <h4 data-i18n="includedTitle">INCLUDED IN YOUR STAY</h4>
+              <h4 data-i18n="includedTitle"></h4>
               <ul>
-                <li data-i18n="incBath">• Private bath &amp; 24/7 hot water</li>
-                <li data-i18n="incWifi">• Fast Wi-Fi &amp; Smart TV</li>
-                <li data-i18n="incPark">• Free parking &amp; luggage storage</li>
+                <li data-i18n="incBath"></li>
+                <li data-i18n="incWifi"></li>
+                <li data-i18n="incPark"></li>
               </ul>
             </div>
             <div class="info-box">
-              <h4 data-i18n="optTitle">OPTIONAL SERVICES</h4>
+              <h4 data-i18n="optTitle"></h4>
               <ul>
-                <li data-i18n="optBreak">• Breakfast on request</li>
-                <li data-i18n="optLaundry">• Laundry &amp; sun drying</li>
-                <li data-i18n="optTours">• Tours &amp; trekking gear</li>
+                <li data-i18n="optBreak"></li>
+                <li data-i18n="optLaundry"></li>
+                <li data-i18n="optTours"></li>
               </ul>
             </div>
           </div>
-          <button class="btn-ask" onclick="openModal('Medium Double Room')">
+          <button class="btn-ask" onclick="openModal('Habitación Doble Mediana (S/ 45)')">
             <i class="fa-regular fa-comment-dots"></i>
-            <span data-i18n="btnAskBook">Ask / Book</span>
+            <span data-i18n="btnAskBook"></span>
           </button>
         </div>
       </article>
     </section>
 
+    <!-- LUGARES PARA VISITAR (SECCIÓN PÚBLICA) -->
+    <div class="section-head">
+      <h2 data-i18n="placesTitle"></h2>
+      <p data-i18n="placesSub"></p>
+    </div>
+
+    <section class="places-grid">
+      <article class="srv-card">
+        <div class="icon-badge bg-sky"><i class="fa-solid fa-water anim-float"></i></div>
+        <h3>Laguna Parón</h3>
+        <p data-i18n="paronStory"></p>
+        <div class="tag-pill"><i class="fa-solid fa-van-shuttle"></i><span data-i18n="publicTransportNote"></span></div>
+      </article>
+
+      <article class="srv-card">
+        <div class="icon-badge bg-emerald"><i class="fa-solid fa-person-hiking anim-float"></i></div>
+        <h3>Laguna 69</h3>
+        <p data-i18n="l69Story"></p>
+        <div class="tag-pill"><i class="fa-solid fa-van-shuttle"></i><span data-i18n="publicTransportNote"></span></div>
+      </article>
+
+      <article class="srv-card">
+        <div class="icon-badge bg-amber"><i class="fa-solid fa-road anim-float"></i></div>
+        <h3 data-i18n="patoTitle"></h3>
+        <p data-i18n="patoStory"></p>
+      </article>
+
+      <article class="srv-card">
+        <div class="icon-badge bg-violet"><i class="fa-solid fa-snowflake anim-sparkle"></i></div>
+        <h3 data-i18n="olimpicaTitle"></h3>
+        <p data-i18n="olimpicaStory"></p>
+      </article>
+
+      <article class="srv-card">
+        <div class="icon-badge bg-rose"><i class="fa-solid fa-landmark anim-float"></i></div>
+        <h3 data-i18n="yungayTitle"></h3>
+        <p data-i18n="yungayStory"></p>
+      </article>
+
+      <article class="srv-card">
+        <div class="icon-badge bg-amber"><i class="fa-solid fa-monument anim-float"></i></div>
+        <h3 data-i18n="chavinTitle"></h3>
+        <p data-i18n="chavinStory"></p>
+      </article>
+    </section>
+
+    <!-- ACCESO PRIVADO: SERVICIOS Y NORMAS DE CASA -->
     <section id="guest-gate" class="panel">
-      <h2 data-i18n="gateTitle">Servicios y Normas de Casa</h2>
-      <p data-i18n="gateSub">Ingresa tu código de huésped para ver tarifas detalladas de Laguna Parón, Laguna 69 y servicios especiales.</p>
+      <h2 data-i18n="gateTitle"></h2>
+      <p data-i18n="gateSub" style="color:var(--muted); margin-top:4px;"></p>
       <div class="gate-row">
         <input id="guest-code-input" class="gate-input" type="text" data-i18n-placeholder="codePlaceholder" placeholder="CÓDIGO" />
         <button class="btn-code" onclick="unlockGuestArea()">
           <i class="fa-solid fa-unlock-keyhole"></i>
-          <span data-i18n="unlockBtn">Ingresar</span>
+          <span data-i18n="unlockBtn"></span>
         </button>
       </div>
       <p id="gate-error" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
 
       <div id="private-area">
-        <h3 data-i18n="privTitle">Guía Privada para Huéspedes</h3>
+        <h3 style="margin-bottom:14px; font-size:1.25rem;" data-i18n="privTitle"></h3>
         <div class="services-grid">
           <div class="srv-card">
-            <h4><i class="fa-solid fa-smoking"></i> <span data-i18n="smokeTitle">Terraza para fumar</span></h4>
-            <p data-i18n="smokeDesc">Fumar únicamente en la terraza exterior.</p>
+            <div class="icon-badge bg-amber"><i class="fa-solid fa-smoking anim-smoke"></i></div>
+            <h4 data-i18n="smokeTitle"></h4>
+            <p data-i18n="smokeDesc"></p>
           </div>
           <div class="srv-card">
-            <h4><i class="fa-solid fa-toilet-paper"></i> <span data-i18n="paperTitle">Papel higiénico sin costo</span></h4>
-            <p data-i18n="paperDesc">Solicita papel adicional en recepción sin cargo.</p>
+            <div class="icon-badge bg-sky"><i class="fa-solid fa-toilet-paper anim-float"></i></div>
+            <h4 data-i18n="paperTitle"></h4>
+            <p data-i18n="paperDesc"></p>
           </div>
           <div class="srv-card">
-            <h4><i class="fa-solid fa-broom"></i> <span data-i18n="cleanTitle">Limpieza adicional</span></h4>
-            <p data-i18n="cleanDesc">Coordina limpieza extra en recepción.</p>
+            <div class="icon-badge bg-emerald"><i class="fa-solid fa-broom anim-sparkle"></i></div>
+            <h4 data-i18n="cleanTitle"></h4>
+            <p data-i18n="cleanDesc"></p>
           </div>
           <div class="srv-card">
-            <h4><i class="fa-solid fa-shirt"></i> <span data-i18n="laundryTitle">Lavandería</span></h4>
-            <p data-i18n="laundryDesc">Tarifa de lavandería: S/ 4.50 / kg.</p>
+            <div class="icon-badge bg-violet"><i class="fa-solid fa-comments anim-bell"></i></div>
+            <h4 data-i18n="helpTitle"></h4>
+            <p data-i18n="helpDesc"></p>
           </div>
           <div class="srv-card">
-            <h4><i class="fa-solid fa-water"></i> <span>Laguna Parón</span></h4>
-            <p data-i18n="paronDetail">S/ 45 ida y vuelta (mín. 4 personas, 2 h espera, S/ 5 entrada al guardabosques).</p>
+            <div class="icon-badge bg-rose"><i class="fa-solid fa-champagne-glasses anim-heart"></i></div>
+            <h4 data-i18n="romanticTitle"></h4>
+            <p data-i18n="romanticDesc"></p>
           </div>
           <div class="srv-card">
-            <h4><i class="fa-solid fa-person-hiking"></i> <span>Laguna 69</span></h4>
-            <p data-i18n="l69Detail">Agencias autorizadas: S/ 60 ida y vuelta + S/ 30 entrada (aprox. S/ 90–100, tarjeta en recepción, abordaje en Yungay).</p>
+            <div class="icon-badge bg-sky"><i class="fa-solid fa-shirt anim-float"></i></div>
+            <h4 data-i18n="laundryTitle"></h4>
+            <p data-i18n="laundryDesc"></p>
+          </div>
+        </div>
+
+        <h3 style="margin:22px 0 12px; font-size:1.2rem;" data-i18n="toursPrivateTitle"></h3>
+        <div class="services-grid">
+          <div class="srv-card" style="border-color:#7dd3fc;">
+            <div class="icon-badge bg-sky"><i class="fa-solid fa-water anim-float"></i></div>
+            <h4>Laguna Parón</h4>
+            <span class="price-highlight" data-i18n="paronPrice"></span>
+            <p data-i18n="paronDetail"></p>
+          </div>
+          <div class="srv-card" style="border-color:#6ee7b7;">
+            <div class="icon-badge bg-emerald"><i class="fa-solid fa-person-hiking anim-float"></i></div>
+            <h4>Laguna 69</h4>
+            <span class="price-highlight" data-i18n="l69Price"></span>
+            <p data-i18n="l69Detail"></p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <a class="wa-float" href="https://wa.me/51900000000" target="_blank" rel="noopener">
+  <a class="wa-float" href="https://wa.me/51916451030" target="_blank" rel="noopener">
     <i class="fa-brands fa-whatsapp"></i>
-    <span data-i18n="waFloat">문의 및 예약</span>
+    <span data-i18n="waFloat"></span>
   </a>
 
   <div class="bottom-bar">
     <div class="bottom-inner">
       <div>
-        <small style="opacity:.8;" data-i18n="barLowest">객실 최저가</small>
+        <small style="opacity:.8;" data-i18n="barLowest"></small>
         <div class="bottom-price">S/ 35.00</div>
       </div>
       <div class="bottom-actions">
-        <button class="btn-light" onclick="openModal('Hostal Kactus')" data-i18n="barQuote">견적</button>
-        <button class="btn-wa" onclick="openModal('WhatsApp Hostal Kactus')">
+        <button class="btn-light" onclick="openModal('Hostal Kactus')" data-i18n="barQuote"></button>
+        <button class="btn-wa" onclick="openModal('Reserva en Hostal Kactus')">
           <i class="fa-brands fa-whatsapp"></i>
-          <span data-i18n="barBook">예약</span>
+          <span data-i18n="barBook"></span>
         </button>
       </div>
     </div>
@@ -405,13 +508,13 @@
 
   <div id="book-modal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
     <div class="modal-card">
-      <h3 id="modal-title" data-i18n="modalTitle">Consultar / Reservar</h3>
-      <p id="modal-sub" data-i18n="modalSub">Escríbenos a recepción para confirmar disponibilidad y tarifas.</p>
+      <h3 data-i18n="modalTitle"></h3>
+      <p data-i18n="modalSub"></p>
       <div class="modal-actions">
-        <button class="btn-light" style="border:1px solid #cbd5e1;" onclick="closeModal()" data-i18n="modalClose">Cerrar</button>
-        <a id="modal-wa-link" class="btn-wa" style="text-decoration:none;" href="https://wa.me/51900000000" target="_blank" rel="noopener">
+        <button class="btn-light" style="border:1px solid #cbd5e1;" onclick="closeModal()" data-i18n="modalClose"></button>
+        <a id="modal-wa-link" class="btn-wa" href="https://wa.me/51916451030" target="_blank" rel="noopener">
           <i class="fa-brands fa-whatsapp"></i>
-          <span data-i18n="modalSend">Ir a WhatsApp</span>
+          <span data-i18n="modalSend"></span>
         </a>
       </div>
     </div>
@@ -419,12 +522,12 @@
 
   <script>
     const GUEST_CODE = "KACTUS";
-    const WA_PHONE = "51900000000"; // Reemplaza por tu número de WhatsApp Business
+    const WA_PHONE = "51916451030";
 
     const I18N = {
       es: {
         brandSub: "CARAZ · 24H", weatherLoading: "CARGANDO...", weatherDays: "3 días",
-        guestCodeBtn: "Código de huésped", roomsTitle: "Habitaciones en Hostal Kactus",
+        guestCodeBtn: "Servicios y Normas", roomsTitle: "Habitaciones en Hostal Kactus",
         roomsSub: "Atención 24 horas en Caraz · Tarifa directa sin comisiones.",
         roomEconTitle: "Habitación Doble Económica",
         roomEconDesc: "Habitación acogedora con cama matrimonial, ideal para viajeros solos o parejas con presupuesto práctico.",
@@ -432,23 +535,39 @@
         roomMedDesc: "Habitación amplia con cama matrimonial, buena luz natural y ropero grande.",
         roomUnit: "/ noche (solo habitación)", includedTitle: "INCLUIDO EN TU ESTADÍA",
         incBath: "• Baño privado y agua caliente 24/7", incWifi: "• Wi-Fi rápido y Smart TV", incPark: "• Estacionamiento gratis y guardaequipaje",
-        optTitle: "SERVICIOS OPCIONALES", optBreak: "• Desayuno a pedido", optLaundry: "• Lavandería y secado al sol", optTours: "• Tours y equipo de trekking",
-        btnAskBook: "Consultar / Reservar", gateTitle: "Servicios y Normas de Casa",
+        optTitle: "SERVICIOS OPCIONALES", optBreak: "• Desayuno a pedido", optLaundry: "• Lavandería (S/ 4.50 / kg) y secado al sol", optTours: "• Tours y equipo de trekking",
+        btnAskBook: "Consultar / Reservar",
+        placesTitle: "Lugares para Visitar desde Caraz",
+        placesSub: "Descubre qué te espera en Áncash. Consulta precios de traslado en recepción o con tu código.",
+        publicTransportNote: "Servicio ida y vuelta · Consulta precios en recepción o con tu código",
+        paronStory: "Un espejo de agua turquesa rodeado de granito y el nevado Pirámide de Garcilaso. Ideal para caminar, hacer kayak o subir al mirador.",
+        l69Story: "Una caminata mágica entre valles verdes, arroyos y cascadas glaciares hasta una laguna azul eléctrica a los pies del Chacraraju.",
+        patoTitle: "Cañón del Pato", patoStory: "Las Cordilleras Blanca y Negra casi se tocan sobre el río Santa, entre decenas de túneles tallados en la roca.",
+        olimpicaTitle: "Punta Olímpica", olimpicaStory: "Cruza uno de los túneles vehiculares más altos del mundo entre nevados y lagunas altoandinas.",
+        yungayTitle: "Campo Santo de Yungay", yungayStory: "Un lugar de memoria rodeado de jardines bajo el imponente nevado Huascarán.",
+        chavinTitle: "Chavín de Huántar", chavinStory: "Más de 3,000 años de historia entre galerías subterráneas, cabezas clavas y el Lanzón Monolítico.",
+        gateTitle: "Conoce los Servicios y Normas de Casa",
         gateSub: "Ingresa tu código de huésped para ver tarifas detalladas de Laguna Parón, Laguna 69 y servicios especiales.",
         codePlaceholder: "CÓDIGO", unlockBtn: "Ingresar", gateError: "Código incorrecto. Consulta en recepción.",
-        privTitle: "Guía Privada para Huéspedes", smokeTitle: "Terraza para fumar", smokeDesc: "Fumar únicamente en la terraza exterior.",
-        paperTitle: "Papel higiénico sin costo", paperDesc: "Solicita papel adicional en recepción sin cargo.",
-        cleanTitle: "Limpieza adicional", cleanDesc: "Coordina limpieza extra en recepción.",
+        privTitle: "Servicios Exclusivos y Normas de Casa",
+        smokeTitle: "Área de Fumar en la Terraza", smokeDesc: "Para mantener las habitaciones frescas, te pedimos fumar únicamente en nuestra terraza al aire libre.",
+        paperTitle: "Papel Higiénico Sin Costo", paperDesc: "Puedes pedir papel higiénico adicional en recepción cuando lo requieras sin costo adicional.",
+        cleanTitle: "Limpieza Adicional de Habitación", cleanDesc: "Si deseas limpieza adicional en tu habitación, solo avísanos en recepción y la programamos.",
+        helpTitle: "Atentos a Cualquier Consulta", helpDesc: "Nuestro equipo en recepción está siempre atento para ayudarte con cualquier duda o recomendación.",
+        romanticTitle: "Cenas y Desayunos Románticos", romanticDesc: "Preparamos cenas y desayunos románticos para un momento especial con tu pareja. Consulta en recepción para ver fotos y precios según lo que vayas pidiendo.",
         laundryTitle: "Lavandería", laundryDesc: "Tarifa de lavandería: S/ 4.50 / kg.",
-        paronDetail: "S/ 45 ida y vuelta (mín. 4 personas, 2 h espera, S/ 5 entrada al guardabosques).",
-        l69Detail: "Agencias autorizadas: S/ 60 ida y vuelta + S/ 30 entrada (aprox. S/ 90–100, tarjeta en recepción, abordaje en Yungay).",
+        toursPrivateTitle: "Itinerarios y Precios Detallados de Tours",
+        paronPrice: "S/ 45 por persona (ida y vuelta)",
+        paronDetail: "Salida con 4 personas: S/ 45 por persona ida y vuelta con 2 horas de espera en la laguna. La entrada cuesta S/ 5 (no incluida) y se paga al guardabosques en el ingreso. Pueden salir menos personas (por ejemplo, 2) cubriendo el precio de los asientos faltantes.",
+        l69Price: "S/ 60 ida y vuelta + S/ 30 entrada (aprox. S/ 90 – 100)",
+        l69Detail: "Trabajamos con agencias autorizadas (se exige guía turístico). S/ 60 ida y vuelta + S/ 30 de ingreso (aprox. S/ 90–100 por persona). Puedes reservar y pagar con tarjeta en recepción. El bus sale de Huaraz y se aborda en Yungay.",
         waFloat: "Consultar y reservar", barLowest: "Tarifa mínima", barQuote: "Cotizar", barBook: "Reservar",
-        modalTitle: "Consultar / Reservar", modalSub: "Escríbenos a recepción para confirmar disponibilidad y tarifas.",
+        modalTitle: "Consultar / Reservar", modalSub: "Escríbenos por WhatsApp para confirmar disponibilidad y tarifas.",
         modalClose: "Cerrar", modalSend: "Ir a WhatsApp"
       },
       en: {
         brandSub: "CARAZ · 24H", weatherLoading: "LOADING...", weatherDays: "3 days",
-        guestCodeBtn: "Guest code", roomsTitle: "Rooms at Hostal Kactus",
+        guestCodeBtn: "Services & Rules", roomsTitle: "Rooms at Hostal Kactus",
         roomsSub: "24-hour reception in Caraz · Direct rates with no booking fees.",
         roomEconTitle: "Economy Double Room",
         roomEconDesc: "Cozy room with a double bed, ideal for solo travelers or couples on a practical budget.",
@@ -456,23 +575,39 @@
         roomMedDesc: "Spacious room with a double bed, great natural light, and a large wardrobe.",
         roomUnit: "/ night (room only)", includedTitle: "INCLUDED IN YOUR STAY",
         incBath: "• Private bath & 24/7 hot water", incWifi: "• Fast Wi-Fi & Smart TV", incPark: "• Free parking & luggage storage",
-        optTitle: "OPTIONAL SERVICES", optBreak: "• Breakfast on request", optLaundry: "• Laundry & sun drying", optTours: "• Tours & trekking gear",
-        btnAskBook: "Ask / Book", gateTitle: "Guest Services & House Rules",
-        gateSub: "Enter your guest code to view Laguna Parón, Laguna 69 rates, and house policies.",
+        optTitle: "OPTIONAL SERVICES", optBreak: "• Breakfast on request", optLaundry: "• Laundry (S/ 4.50 / kg) & sun drying", optTours: "• Tours & trekking gear",
+        btnAskBook: "Ask / Book",
+        placesTitle: "Places to Visit from Caraz",
+        placesSub: "Discover Áncash. Ask reception or enter your guest code for transfer prices.",
+        publicTransportNote: "Round-trip service · Check prices at reception or with your code",
+        paronStory: "A turquoise lagoon framed by granite cliffs and Pirámide de Garcilaso. Great for walking, kayaking, or the viewpoint.",
+        l69Story: "A magical hike through green valleys and glacial waterfalls to an electric-blue lagoon below Mount Chacraraju.",
+        patoTitle: "Cañón del Pato", patoStory: "Where the Cordillera Blanca and Negra nearly touch above the Santa River across dozens of rock-carved tunnels.",
+        olimpicaTitle: "Punta Olímpica", olimpicaStory: "Cross one of the highest road tunnels in the world surrounded by snowcaps and alpine lakes.",
+        yungayTitle: "Campo Santo of Yungay", yungayStory: "A peaceful memorial garden beneath towering Mount Huascarán.",
+        chavinTitle: "Chavín de Huántar", chavinStory: "Over 3,000 years of history with underground galleries, stone heads, and the Lanzón Monolith.",
+        gateTitle: "House Rules & Guest Services",
+        gateSub: "Enter your guest code to view detailed Laguna Parón, Laguna 69 rates, and special services.",
         codePlaceholder: "CODE", unlockBtn: "Unlock", gateError: "Incorrect code. Please ask at reception.",
-        privTitle: "Private Guest Guide", smokeTitle: "Smoking terrace", smokeDesc: "Smoke only on the outdoor terrace.",
-        paperTitle: "Free toilet paper", paperDesc: "Request extra toilet paper at reception at no cost.",
-        cleanTitle: "Extra cleaning", cleanDesc: "Schedule additional room cleaning at reception.",
+        privTitle: "Guest Services & House Rules",
+        smokeTitle: "Smoking Area on the Terrace", smokeDesc: "To keep rooms fresh, please smoke only on our outdoor terrace.",
+        paperTitle: "Free Extra Toilet Paper", paperDesc: "Request extra toilet paper at reception anytime at no extra cost.",
+        cleanTitle: "Additional Room Cleaning", cleanDesc: "Want extra room cleaning? Let reception know and we will gladly schedule it.",
+        helpTitle: "Here for Any Question", helpDesc: "Our reception team is happy to help with tips, schedules, or any question.",
+        romanticTitle: "Romantic Dinners & Breakfasts", romanticDesc: "We arrange romantic dinners and breakfasts for couples. Ask at reception for photos and prices.",
         laundryTitle: "Laundry", laundryDesc: "Laundry rate: S/ 4.50 / kg.",
-        paronDetail: "S/ 45 round trip (min. 4 guests, 2h wait, S/ 5 ranger entry fee).",
-        l69Detail: "Authorized agencies: S/ 60 round trip + S/ 30 entry (approx. S/ 90–100, card at reception, board in Yungay).",
+        toursPrivateTitle: "Detailed Tour Itineraries & Pricing",
+        paronPrice: "S/ 45 per person (round trip)",
+        paronDetail: "Departure with 4 guests: S/ 45 round trip with 2h waiting at the lagoon. Entry fee is S/ 5 (not included), paid to the park ranger. Fewer guests (e.g., 2) can go by covering remaining seats.",
+        l69Price: "S/ 60 round trip + S/ 30 entry (approx. S/ 90 – 100)",
+        l69Detail: "Operated with authorized agencies (guide mandatory). S/ 60 round trip + S/ 30 entry (approx. S/ 90–100). Book and pay by card at reception. Bus leaves Huaraz; board in Yungay.",
         waFloat: "Ask & book", barLowest: "Lowest rate", barQuote: "Quote", barBook: "Book",
-        modalTitle: "Ask / Book", modalSub: "Message reception to confirm availability and rates.",
+        modalTitle: "Ask / Book", modalSub: "Message us on WhatsApp to confirm availability and rates.",
         modalClose: "Close", modalSend: "Open WhatsApp"
       },
       ja: {
         brandSub: "カラス · 24時間", weatherLoading: "読み込み中...", weatherDays: "3日間",
-        guestCodeBtn: "宿泊者コード", roomsTitle: "ホスタル・カクタスの客室",
+        guestCodeBtn: "サービス・規約", roomsTitle: "ホスタル・カクタスの客室",
         roomsSub: "24時間対応・手数料なしの直接予約料金。",
         roomEconTitle: "エコノミー・ダブルルーム",
         roomEconDesc: "ダブルベッド付きの居心地よい客室。一人旅やコスパ重視のカップルに最適です。",
@@ -480,23 +615,39 @@
         roomMedDesc: "ダブルベッド、自然光、大きなワードローブを備えた広めの客室です。",
         roomUnit: "/ 泊（素泊まり）", includedTitle: "宿泊に含まれるもの",
         incBath: "• 専用バスルーム・24時間温水", incWifi: "• 高速Wi-Fi・スマートTV", incPark: "• 無料駐車場・荷物預かり",
-        optTitle: "オプションサービス", optBreak: "• 朝食（リクエスト制）", optLaundry: "• ランドリー・天日干し", optTours: "• ツアー・トレッキング用品",
-        btnAskBook: "問い合わせ / 予約", gateTitle: "サービス・ハウスルール",
-        gateSub: "コードを入力すると、パロン湖・69番湖の詳細料金とハウスルールが表示されます。",
+        optTitle: "オプションサービス", optBreak: "• 朝食（リクエスト制）", optLaundry: "• ランドリー（S/ 4.50 / kg）・天日干し", optTours: "• ツアー・トレッキング用品",
+        btnAskBook: "問い合わせ / 予約",
+        placesTitle: "カラスからの観光スポット",
+        placesSub: "アンカシュの魅力を発見しましょう。料金はフロントまたはコードでご確認ください。",
+        publicTransportNote: "往復送迎あり · 料金はフロントまたはコードで確認",
+        paronStory: "花崗岩の壁と雪山に囲まれたターコイズ色の湖。散策やカヤックが楽しめます。",
+        l69Story: "緑の谷と滝を抜ける感動のトレッキング。鮮やかな青い湖が待っています。",
+        patoTitle: "カニョン・デル・パト", patoStory: "岩をくり抜いた数十のトンネルを抜ける圧巻の渓谷です。",
+        olimpicaTitle: "プンタ・オリンピカ", olimpicaStory: "世界有数の高所トンネルを越え、雪山と高山湖を望めます。",
+        yungayTitle: "ユンガイ記念公園", yungayStory: "壮大なワスカランの麓に広がる静かな庭園と記憶の場所。",
+        chavinTitle: "チャビン・デ・ワンタル", chavinStory: "3000年以上の歴史を持つ世界遺産。地下回廊や石像が見どころです。",
+        gateTitle: "サービス・ハウスルールを見る",
+        gateSub: "コードを入力すると、パロン湖・69番湖の詳細料金とルールが表示されます。",
         codePlaceholder: "コード", unlockBtn: "開く", gateError: "コードが正しくありません。フロントにご確認ください。",
-        privTitle: "宿泊者専用ガイド", smokeTitle: "喫煙テラス", smokeDesc: "喫煙は屋外テラスのみでお願いします。",
-        paperTitle: "トイレットペーパー無料", paperDesc: "追加はフロントで無料でお渡しします。",
-        cleanTitle: "追加清掃", cleanDesc: "追加清掃はフロントでご相談ください。",
+        privTitle: "宿泊者向けサービス・ハウスルール",
+        smokeTitle: "テラス喫煙エリア", smokeDesc: "喫煙は屋外テラスのみでお願いします。",
+        paperTitle: "トイレットペーパー無料追加", paperDesc: "追加はいつでもフロントにて無料でお渡しします。",
+        cleanTitle: "追加の客室清掃", cleanDesc: "追加清掃はフロントまでお知らせください。",
+        helpTitle: "いつでもご相談ください", helpDesc: "観光情報や時間など何でもお手伝いします。",
+        romanticTitle: "ロマンチックディナー＆朝食", romanticDesc: "特別な日のためのディナーや朝食をご用意できます。写真と料金はフロントへ。",
         laundryTitle: "ランドリー", laundryDesc: "料金：S/ 4.50 / kg。",
-        paronDetail: "往復 S/ 45（4名〜・2時間待機・入場料 S/ 5）。",
-        l69Detail: "公認ツアー：往復 S/ 60 + 入場料 S/ 30（約 S/ 90〜100・カード可・ユンガイ乗車）。",
+        toursPrivateTitle: "ツアー詳細・料金",
+        paronPrice: "お一人様 S/ 45（往復）",
+        paronDetail: "4名様出発：往復 S/ 45（2時間待機）。入場料 S/ 5（別料金・レンジャー支払い）。少人数でも空席分ご負担で出発可。",
+        l69Price: "往復 S/ 60 + 入場料 S/ 30（約 S/ 90 – 100）",
+        l69Detail: "公認ツアー会社（ガイド必須）。往復 S/ 60 + 入場料 S/ 30（約 S/ 90〜100）。フロントで予約・カード可。ユンガイ乗車。",
         waFloat: "問い合わせ・予約", barLowest: "最安料金", barQuote: "見積もり", barBook: "予約",
-        modalTitle: "問い合わせ / 予約", modalSub: "空室と料金はフロントへお問い合わせください。",
+        modalTitle: "問い合わせ / 予約", modalSub: "WhatsAppで空室と料金をご確認ください。",
         modalClose: "閉じる", modalSend: "WhatsAppへ"
       },
       ko: {
         brandSub: "카라스 · 24H", weatherLoading: "로딩 중...", weatherDays: "3일",
-        guestCodeBtn: "투숙객 코드", roomsTitle: "호스탈 칵투스 객실",
+        guestCodeBtn: "서비스 및 규칙", roomsTitle: "호스탈 칵투스 객실",
         roomsSub: "24시간 운영 · 수수료 없는 직접 예약 요금.",
         roomEconTitle: "이코노미 더블룸",
         roomEconDesc: "더블베드가 있는 아늑한 객실로 혼자 여행하는 분이나 실속 커플에게 좋습니다.",
@@ -504,23 +655,39 @@
         roomMedDesc: "더블베드와 채광, 넓은 옷장을 갖춘 여유로운 객실입니다.",
         roomUnit: "/ 박 (객실만)", includedTitle: "숙박 포함 사항",
         incBath: "• 전용 욕실 및 24시간 온수", incWifi: "• 빠른 Wi-Fi 및 스마트 TV", incPark: "• 무료 주차 및 짐 보관",
-        optTitle: "선택 서비스", optBreak: "• 조식 (요청 시)", optLaundry: "• 세탁 및 자연 건조", optTours: "• 투어 및 트레킹 장비",
-        btnAskBook: "문의 / 예약", gateTitle: "서비스 및 이용 규칙",
-        gateSub: "코드를 입력하면 파론 호수·69번 호수 투어 요금과 안내를 볼 수 있습니다.",
+        optTitle: "선택 서비스", optBreak: "• 조식 (요청 시)", optLaundry: "• 세탁 (S/ 4.50 / kg) 및 자연 건조", optTours: "• 투어 및 트레킹 장비",
+        btnAskBook: "문의 / 예약",
+        placesTitle: "카라스 추천 명소",
+        placesSub: "앙카시의 풍경을 만나보세요. 요금은 프런트 또는 코드로 확인하세요.",
+        publicTransportNote: "왕복 이동 가능 · 요금은 프런트 또는 코드로 확인",
+        paronStory: "화강암 절벽과 설산이 둘러싼 에메랄드빛 호수. 산책과 카약에 좋습니다.",
+        l69Story: "푸른 계곡과 폭포를 지나 강렬한 푸른빛 69번 호수를 만나는 트레킹입니다.",
+        patoTitle: "카뇬 델 파토", patoStory: "바위를 깎은 수십 개의 터널을 지나는 웅장한 협곡입니다.",
+        olimpicaTitle: "푼타 올림피카", olimpicaStory: "세계 최고 수준 고지대 터널을 지나 설산과 호수를 만나보세요.",
+        yungayTitle: "융가이 기념 공원", yungayStory: "우아스카란 설산 아래 평화로운 정원과 역사의 공간.",
+        chavinTitle: "차빈 데 완타르", chavinStory: "3,000년 전 지하 회랑과 석조 유물이 있는 세계유산입니다.",
+        gateTitle: "숙소 서비스 및 이용 규칙 보기",
+        gateSub: "코드를 입력해 파론 호수·69번 호수 요금과 규칙을 확인하세요.",
         codePlaceholder: "코드", unlockBtn: "열기", gateError: "잘못된 코드입니다. 프런트에 문의해 주세요.",
-        privTitle: "투숙객 전용 안내", smokeTitle: "흡연 테라스", smokeDesc: "흡연은 야외 테라스에서만 이용해 주세요.",
-        paperTitle: "휴지 무료 제공", paperDesc: "추가 휴지는 프런트에서 무료로 요청하세요.",
-        cleanTitle: "객실 추가 청소", cleanDesc: "추가 청소는 프런트에 문의해 주세요.",
+        privTitle: "투숙객 전용 서비스 및 이용 규칙",
+        smokeTitle: "테라스 흡연 구역", smokeDesc: "흡연은 야외 테라스에서만 부탁드립니다.",
+        paperTitle: "휴지 무료 추가 제공", paperDesc: "추가 휴지는 프런트에서 무료로 요청하세요.",
+        cleanTitle: "객실 추가 청소", cleanDesc: "추가 청소는 프런트에 말씀해 주세요.",
+        helpTitle: "언제든 문의하세요", helpDesc: "추천 일정, 시간 등 무엇이든 도와드립니다.",
+        romanticTitle: "로맨틱 디너 & 조식", romanticDesc: "커플을 위한 디너와 조식. 사진과 가격은 프런트에서 확인하세요.",
         laundryTitle: "세탁 서비스", laundryDesc: "세탁 요금: S/ 4.50 / kg.",
-        paronDetail: "왕복 S/ 45 (최소 4인, 2시간 대기, 입장료 S/ 5).",
-        l69Detail: "공인 투어: 왕복 S/ 60 + 입장료 S/ 30 (약 S/ 90~100, 카드 결제 가능, 융가이 탑승).",
+        toursPrivateTitle: "투어 상세 일정 및 요금",
+        paronPrice: "1인 S/ 45 (왕복)",
+        paronDetail: "4인 출발 기준 왕복 S/ 45 (2시간 대기). 입장료 S/ 5 별도(공원 관리원 결제). 적은 인원도 빈 좌석 부담 시 출발 가능.",
+        l69Price: "왕복 S/ 60 + 입장료 S/ 30 (약 S/ 90 – 100)",
+        l69Detail: "공인 투어(가이드 필수). 왕복 S/ 60 + 입장료 S/ 30 (약 S/ 90~100). 프런트 카드 결제 가능. 융가이 탑승.",
         waFloat: "문의 및 예약", barLowest: "객실 최저가", barQuote: "견적", barBook: "예약",
-        modalTitle: "문의 / 예약", modalSub: "객실 가능 여부와 요금을 프런트로 문의하세요.",
+        modalTitle: "문의 / 예약", modalSub: "WhatsApp으로 객실 가능 여부와 요금을 문의하세요.",
         modalClose: "닫기", modalSend: "WhatsApp 이동"
       },
       fr: {
         brandSub: "CARAZ · 24H", weatherLoading: "CHARGEMENT...", weatherDays: "3 jours",
-        guestCodeBtn: "Code client", roomsTitle: "Chambres à Hostal Kactus",
+        guestCodeBtn: "Services & Règles", roomsTitle: "Chambres à Hostal Kactus",
         roomsSub: "Réception 24h/24 à Caraz · Tarif direct sans commission.",
         roomEconTitle: "Chambre Double Économique",
         roomEconDesc: "Chambre chaleureuse avec lit double, idéale pour voyageurs solos ou couples.",
@@ -528,23 +695,39 @@
         roomMedDesc: "Chambre spacieuse avec lit double, belle lumière naturelle et grande armoire.",
         roomUnit: "/ nuit (chambre seule)", includedTitle: "INCLUS DANS VOTRE SÉJOUR",
         incBath: "• Salle de bain privée et eau chaude 24h/24", incWifi: "• Wi-Fi rapide et Smart TV", incPark: "• Parking gratuit et bagagerie",
-        optTitle: "SERVICES OPTIONNELS", optBreak: "• Petit-déjeuner sur demande", optLaundry: "• Blanchisserie et séchage", optTours: "• Excursions et matériel de trek",
-        btnAskBook: "Demander / Réserver", gateTitle: "Services et Règles de la Maison",
+        optTitle: "SERVICES OPTIONNELS", optBreak: "• Petit-déjeuner sur demande", optLaundry: "• Blanchisserie (S/ 4.50 / kg) et séchage", optTours: "• Excursions et matériel de trek",
+        btnAskBook: "Demander / Réserver",
+        placesTitle: "Lieux à Visiter depuis Caraz",
+        placesSub: "Découvrez Áncash. Tarifs à la réception ou avec votre code.",
+        publicTransportNote: "Service aller-retour · Tarifs à la réception ou avec code",
+        paronStory: "Un miroir turquoise entouré de granit et du Pirámide de Garcilaso.",
+        l69Story: "Une randonnée magique jusqu'à une lagune bleu électrique au pied du Chacraraju.",
+        patoTitle: "Cañón del Pato", patoStory: "Des dizaines de tunnels creusés dans la roche au-dessus du río Santa.",
+        olimpicaTitle: "Punta Olímpica", olimpicaStory: "L'un des tunnels routiers les plus hauts du monde entre sommets enneigés.",
+        yungayTitle: "Campo Santo de Yungay", yungayStory: "Un lieu de mémoire entouré de jardins sous le Huascarán.",
+        chavinTitle: "Chavín de Huántar", chavinStory: "Plus de 3 000 ans d'histoire entre galeries souterraines et le Lanzón.",
+        gateTitle: "Services et Règles de la Maison",
         gateSub: "Entrez votre code pour voir les tarifs de Laguna Parón, Laguna 69 et nos services.",
         codePlaceholder: "CODE", unlockBtn: "Entrer", gateError: "Code incorrect. Demandez à la réception.",
-        privTitle: "Guide Privé Client", smokeTitle: "Terrasse fumeurs", smokeDesc: "Fumez uniquement sur la terrasse extérieure.",
-        paperTitle: "Papier toilette gratuit", paperDesc: "Papier supplémentaire gratuit à la réception.",
-        cleanTitle: "Ménage supplémentaire", cleanDesc: "Ménage en option à la réception.",
+        privTitle: "Services Exclusifs et Règles",
+        smokeTitle: "Espace Fumeur en Terrasse", smokeDesc: "Merci de fumer uniquement sur la terrasse extérieure.",
+        paperTitle: "Papier Toilette Gratuit", paperDesc: "Papier supplémentaire gratuit à la réception.",
+        cleanTitle: "Ménage Supplémentaire", cleanDesc: "Prévenez la réception pour un ménage extra.",
+        helpTitle: "À Votre Écoute", helpDesc: "Notre équipe est disponible pour toute question.",
+        romanticTitle: "Dîners et Petits-Déjeuners Romantiques", romanticDesc: "Consultez la réception pour voir photos et tarifs.",
         laundryTitle: "Blanchisserie", laundryDesc: "Tarif : S/ 4.50 / kg.",
-        paronDetail: "S/ 45 A/R (min. 4 pers., 2h d'attente, S/ 5 entrée).",
-        l69Detail: "Agences agréées : S/ 60 A/R + S/ 30 entrée (env. S/ 90–100, carte, départ Yungay).",
+        toursPrivateTitle: "Itinéraires et Tarifs Détaillés",
+        paronPrice: "S/ 45 par personne (aller-retour)",
+        paronDetail: "Départ 4 pers. : S/ 45 A/R avec 2h d'attente. Entrée S/ 5 au garde-parc. Moins de 4 pers. possible en couvrant les places manquantes.",
+        l69Price: "S/ 60 A/R + S/ 30 entrée (env. S/ 90 – 100)",
+        l69Detail: "Agences agréées (guide obligatoire). S/ 60 A/R + S/ 30 entrée (env. S/ 90–100). Carte acceptée à la réception. Embarquement à Yungay.",
         waFloat: "Infos et réservation", barLowest: "Tarif min.", barQuote: "Devis", barBook: "Réserver",
-        modalTitle: "Demander / Réserver", modalSub: "Contactez la réception pour confirmer.",
+        modalTitle: "Demander / Réserver", modalSub: "Écrivez-nous sur WhatsApp pour confirmer.",
         modalClose: "Fermer", modalSend: "Ouvrir WhatsApp"
       },
       de: {
         brandSub: "CARAZ · 24H", weatherLoading: "LÄDT...", weatherDays: "3 Tage",
-        guestCodeBtn: "Gästecode", roomsTitle: "Zimmer im Hostal Kactus",
+        guestCodeBtn: "Service & Regeln", roomsTitle: "Zimmer im Hostal Kactus",
         roomsSub: "24-Stunden-Rezeption in Caraz · Direktpreise ohne Gebühren.",
         roomEconTitle: "Economy-Doppelzimmer",
         roomEconDesc: "Gemütliches Zimmer mit Doppelbett, ideal für Alleinreisende oder Paare.",
@@ -552,23 +735,39 @@
         roomMedDesc: "Geräumiges Zimmer mit Doppelbett, viel Tageslicht und großem Kleiderschrank.",
         roomUnit: "/ Nacht (ohne Frühstück)", includedTitle: "IM AUFENTHALT ENTHALTEN",
         incBath: "• Eigenes Bad & Warmwasser rund um die Uhr", incWifi: "• Schnelles WLAN & Smart-TV", incPark: "• Kostenlose Parkplätze & Gepäckaufbewahrung",
-        optTitle: "OPTIONALE LEISTUNGEN", optBreak: "• Frühstück auf Anfrage", optLaundry: "• Wäscheservice & Lufttrocknung", optTours: "• Touren & Trekking-Ausrüstung",
-        btnAskBook: "Anfragen / Buchen", gateTitle: "Gästeservice & Hausregeln",
+        optTitle: "OPTIONALE LEISTUNGEN", optBreak: "• Frühstück auf Anfrage", optLaundry: "• Wäscheservice (S/ 4.50 / kg) & Lufttrocknung", optTours: "• Touren & Trekking-Ausrüstung",
+        btnAskBook: "Anfragen / Buchen",
+        placesTitle: "Ausflugsziele ab Caraz",
+        placesSub: "Entdecken Sie Áncash. Preise an der Rezeption oder mit Code.",
+        publicTransportNote: "Hin- & Rückfahrt · Preise an der Rezeption oder mit Code",
+        paronStory: "Ein türkisfarbener See umgeben von Granitwänden und Schneegipfeln.",
+        l69Story: "Eine Wanderung durch grüne Täler zu einem tiefblauen Gletschersee.",
+        patoTitle: "Cañón del Pato", patoStory: "Dutzende Felstunnel über dem Santa-Fluss.",
+        olimpicaTitle: "Punta Olímpica", olimpicaStory: "Einer der höchsten Straßentunnel der Welt zwischen Schneegipfeln.",
+        yungayTitle: "Campo Santo von Yungay", yungayStory: "Ein Ort der Erinnerung unterhalb des mächtigen Huascarán.",
+        chavinTitle: "Chavín de Huántar", chavinStory: "Über 3.000 Jahre Geschichte mit unterirdischen Galerien.",
+        gateTitle: "Hausregeln & Gästeservice",
         gateSub: "Gästecode eingeben für Laguna Parón, Laguna 69 und Zusatzleistungen.",
         codePlaceholder: "CODE", unlockBtn: "Öffnen", gateError: "Falscher Code. Bitte an der Rezeption fragen.",
-        privTitle: "Privater Gästeführer", smokeTitle: "Raucherterrasse", smokeDesc: "Bitte nur auf der Außenterrasse rauchen.",
+        privTitle: "Gästeservice & Hausregeln",
+        smokeTitle: "Raucherbereich Terrasse", smokeDesc: "Bitte nur auf der Außenterrasse rauchen.",
         paperTitle: "Kostenloses Toilettenpapier", paperDesc: "Zusätzliches Papier kostenlos an der Rezeption.",
-        cleanTitle: "Zusätzliche Reinigung", cleanDesc: "Zusätzliche Reinigung an der Rezeption anfragen.",
+        cleanTitle: "Zusätzliche Reinigung", cleanDesc: "Auf Wunsch gerne an der Rezeption buchbar.",
+        helpTitle: "Immer für Sie da", helpDesc: "Unser Team hilft gerne bei allen Fragen weiter.",
+        romanticTitle: "Romantische Dinner & Frühstücke", romanticDesc: "Fragen Sie an der Rezeption nach Fotos und Preisen.",
         laundryTitle: "Wäscheservice", laundryDesc: "Preis: S/ 4.50 / kg.",
-        paronDetail: "S/ 45 Hin/Rück (mind. 4 Pers., 2 Std. Wartezeit, S/ 5 Eintritt).",
-        l69Detail: "Lizenzierte Agenturen: S/ 60 Hin/Rück + S/ 30 Eintritt (ca. S/ 90–100, Karte, Einstieg Yungay).",
+        toursPrivateTitle: "Detaillierte Tour-Infos & Preise",
+        paronPrice: "S/ 45 pro Person (Hin- & Rückfahrt)",
+        paronDetail: "Ab 4 Pers.: S/ 45 Hin/Rück mit 2 Std. Wartezeit. Eintritt S/ 5 beim Parkwächter. Weniger Pers. möglich durch Abdeckung fehlender Plätze.",
+        l69Price: "S/ 60 Hin/Rück + S/ 30 Eintritt (ca. S/ 90 – 100)",
+        l69Detail: "Lizenzierte Agenturen (Guide Pflicht). S/ 60 + S/ 30 (ca. S/ 90–100). Kartenzahlung an der Rezeption. Einstieg in Yungay.",
         waFloat: "Anfrage & Buchung", barLowest: "Ab-Preis", barQuote: "Angebot", barBook: "Buchen",
-        modalTitle: "Anfragen / Buchen", modalSub: "Rezeption für Verfügbarkeit und Preise kontaktieren.",
+        modalTitle: "Anfragen / Buchen", modalSub: "Per WhatsApp Verfügbarkeit und Preise bestätigen.",
         modalClose: "Schließen", modalSend: "WhatsApp öffnen"
       },
       it: {
         brandSub: "CARAZ · 24H", weatherLoading: "CARICAMENTO...", weatherDays: "3 giorni",
-        guestCodeBtn: "Codice ospite", roomsTitle: "Camere all'Hostal Kactus",
+        guestCodeBtn: "Servizi e Regole", roomsTitle: "Camere all'Hostal Kactus",
         roomsSub: "Reception 24h a Caraz · Tariffe dirette senza commissioni.",
         roomEconTitle: "Camera Matrimoniale Economy",
         roomEconDesc: "Accogliente con letto matrimoniale, ideale per viaggiatori singoli o coppie.",
@@ -576,47 +775,79 @@
         roomMedDesc: "Spaziosa con letto matrimoniale, ottima luce naturale e ampio armadio.",
         roomUnit: "/ notte (solo camera)", includedTitle: "INCLUSO NEL SOGGIORNO",
         incBath: "• Bagno privato e acqua calda 24/7", incWifi: "• Wi-Fi veloce e Smart TV", incPark: "• Parcheggio gratuito e deposito bagagli",
-        optTitle: "SERVIZI OPZIONALI", optBreak: "• Colazione su richiesta", optLaundry: "• Lavanderia e asciugatura", optTours: "• Tour e attrezzatura trekking",
-        btnAskBook: "Chiedi / Prenota", gateTitle: "Servizi e Regole della Casa",
+        optTitle: "SERVIZI OPZIONALI", optBreak: "• Colazione su richiesta", optLaundry: "• Lavanderia (S/ 4.50 / kg) e asciugatura", optTours: "• Tour e attrezzatura trekking",
+        btnAskBook: "Chiedi / Prenota",
+        placesTitle: "Luoghi da Visitare da Caraz",
+        placesSub: "Scopri Áncash. Chiedi tariffe in reception o usa il codice.",
+        publicTransportNote: "Andata e ritorno · Prezzi in reception o con codice",
+        paronStory: "Uno specchio turchese circondato da granito e vette innevate.",
+        l69Story: "Un trekking magico fino a una laguna blu elettrico sotto il Chacraraju.",
+        patoTitle: "Cañón del Pato", patoStory: "Decine di gallerie nella roccia sopra il fiume Santa.",
+        olimpicaTitle: "Punta Olímpica", olimpicaStory: "Uno dei tunnel stradali più alti del mondo tra i ghiacciai.",
+        yungayTitle: "Campo Santo di Yungay", yungayStory: "Un luogo della memoria circondato da giardini sotto il Huascarán.",
+        chavinTitle: "Chavín de Huántar", chavinStory: "Oltre 3.000 anni di storia tra gallerie sotterranee e il Lanzón.",
+        gateTitle: "Servizi e Regole della Casa",
         gateSub: "Inserisci il codice per tariffe di Laguna Parón, Laguna 69 e servizi.",
         codePlaceholder: "CODICE", unlockBtn: "Accedi", gateError: "Codice errato. Chiedi in reception.",
-        privTitle: "Guida Privata Ospiti", smokeTitle: "Terrazza fumatori", smokeDesc: "Fumare solo sulla terrazza esterna.",
-        paperTitle: "Carta igienica gratis", paperDesc: "Carta extra gratuita in reception.",
-        cleanTitle: "Pulizia extra", cleanDesc: "Richiedi pulizia aggiuntiva in reception.",
+        privTitle: "Servizi Esclusivi e Regole",
+        smokeTitle: "Area Fumatori in Terrazza", smokeDesc: "Fumare solo sulla terrazza esterna.",
+        paperTitle: "Carta Igienica Gratis", paperDesc: "Carta extra gratuita in reception.",
+        cleanTitle: "Pulizia Extra", cleanDesc: "Richiedi pulizia aggiuntiva in reception.",
+        helpTitle: "Sempre a Disposizione", helpDesc: "Il nostro team è felice di aiutarti per ogni dubbio.",
+        romanticTitle: "Cene e Colazioni Romantiche", romanticDesc: "Chiedi in reception per foto e prezzi.",
         laundryTitle: "Lavanderia", laundryDesc: "Tariffa: S/ 4.50 / kg.",
-        paronDetail: "S/ 45 A/R (min. 4 pers., 2h attesa, S/ 5 ingresso).",
-        l69Detail: "Agenzie autorizzate: S/ 60 A/R + S/ 30 ingresso (circa S/ 90–100, carta, imbarco Yungay).",
+        toursPrivateTitle: "Itinerari e Prezzi Dettagliati",
+        paronPrice: "S/ 45 a persona (A/R)",
+        paronDetail: "4 pers.: S/ 45 A/R con 2h attesa. Ingresso S/ 5 al guardiaparco. Anche meno persone coprendo i posti mancanti.",
+        l69Price: "S/ 60 A/R + S/ 30 ingresso (circa S/ 90 – 100)",
+        l69Detail: "Agenzie autorizzate (guida obbligatoria). S/ 60 + S/ 30 (circa S/ 90–100). Carta in reception. Imbarco a Yungay.",
         waFloat: "Info e prenotazioni", barLowest: "Tariffa min.", barQuote: "Preventivo", barBook: "Prenota",
-        modalTitle: "Chiedi / Prenota", modalSub: "Scrivi alla reception per disponibilità e tariffe.",
+        modalTitle: "Chiedi / Prenota", modalSub: "Scrivici su WhatsApp per disponibilità e tariffe.",
         modalClose: "Chiudi", modalSend: "Apri WhatsApp"
       },
       he: {
         brandSub: "קאראז · 24/7", weatherLoading: "טוען...", weatherDays: "3 ימים",
-        guestCodeBtn: "קוד אורח", roomsTitle: "חדרים בהוסטל קקטוס",
+        guestCodeBtn: "שירותים ונהלים", roomsTitle: "חדרים בהוסטל קקטוס",
         roomsSub: "קבלה 24/7 בקאראז · מחיר ישיר ללא עמלות.",
         roomEconTitle: "חדר זוגי אקונומי",
-        roomEconDesc: "חדר נעים עם מיטה זוגית, מתאים למטיילים יחידים או לזוגות בתקציב נוח.",
+        roomEconDesc: "חדר נעים עם מיטה זוגית, מתאים למטיילים יחידים או לזוגות.",
         roomMedTitle: "חדר זוגי בינוני",
         roomMedDesc: "חדר מרווח עם מיטה זוגית, אור טבעי וארון גדול.",
         roomUnit: "/ לילה (חדר בלבד)", includedTitle: "כלול בשהייה",
         incBath: "• מקלחת פרטית ומים חמים 24/7", incWifi: "• Wi-Fi מהיר וטלוויזיה חכמה", incPark: "• חניה חינם ושמירת חפצים",
-        optTitle: "שירותים נוספים", optBreak: "• ארוחת בוקר לפי בקשה", optLaundry: "• כביסה וייבוש בשמש", optTours: "• סיורים וציוד טרקים",
-        btnAskBook: "בירור / הזמנה", gateTitle: "שירותים ונהלי הבית",
+        optTitle: "שירותים נוספים", optBreak: "• ארוחת בוקר לפי בקשה", optLaundry: "• כביסה (S/ 4.50 / kg) וייבוש בשמש", optTours: "• סיורים וציוד טרקים",
+        btnAskBook: "בירור / הזמנה",
+        placesTitle: "מקומות לביקור מקאראז",
+        placesSub: "גלו את אנקש. פנו לקבלה או הזינו קוד.",
+        publicTransportNote: "הלוך ושוב · פרטים בקבלה או עם קוד",
+        paronStory: "אגם טורקיז מוקף קירות גרניט ופסגות מושלגות.",
+        l69Story: "טרק קסום אל אגם כחול עמוק למרגלות צ'קרראחו.",
+        patoTitle: "קניון דל פאטו", patoStory: "עשרות מנהרות חצובות בסלע מעל נהר הסנטה.",
+        olimpicaTitle: "פונטה אולימפיקה", olimpicaStory: "אחת ממנהרות הכביש הגבוהות בעולם.",
+        yungayTitle: "קמפו סנטו יונגאי", yungayStory: "אתר זיכרון שליו למרגלות הר הווסקאראן.",
+        chavinTitle: "צ'אבין דה הואנטר", chavinStory: "מעל 3,000 שנות היסטוריה ומנהרות תת-קרקעיות.",
+        gateTitle: "שירותים ונהלי הבית",
         gateSub: "הזינו קוד אורח לפרטי לגונה פארון, לגונה 69 ושירותים מיוחדים.",
         codePlaceholder: "קוד", unlockBtn: "כניסה", gateError: "קוד שגוי. נא לפנות לקבלה.",
-        privTitle: "מדריך פרטי לאורחים", smokeTitle: "מרפסת עישון", smokeDesc: "עישון במרפסת החיצונית בלבד.",
+        privTitle: "שירותי אורחים ונהלי הבית",
+        smokeTitle: "אזור עישון במרפסת", smokeDesc: "עישון במרפסת החיצונית בלבד.",
         paperTitle: "נייר טואלט חינם", paperDesc: "תוספת נייר ללא עלות בקבלה.",
         cleanTitle: "ניקיון נוסף", cleanDesc: "תיאום ניקיון נוסף בקבלה.",
+        helpTitle: "זמינים לכל שאלה", helpDesc: "צוות הקבלה ישמח לעזור תמיד.",
+        romanticTitle: "ארוחות רומנטיות", romanticDesc: "בקבלה נשמח להראות תמונות ומחירים.",
         laundryTitle: "כביסה", laundryDesc: "תעריף: S/ 4.50 / kg.",
-        paronDetail: "S/ 45 הלוך-חזור (מינ' 4 אורחים, שעתיים המתנה, S/ 5 כניסה).",
-        l69Detail: "סוכנויות מורשות: S/ 60 הלוך-חזור + S/ 30 כניסה (כ-S/ 90–100, כרטיס בקבלה, עלייה ביונגאי).",
+        toursPrivateTitle: "מסלולים ומחירים מפורטים",
+        paronPrice: "S/ 45 לאדם (הלוך ושוב)",
+        paronDetail: "4 אנשים: S/ 45 הלוך-חזור (שעתיים המתנה). כניסה S/ 5 לפקח. ניתן גם פחות בכיסוי מושבים חסרים.",
+        l69Price: "S/ 60 הלוך-חזור + S/ 30 כניסה (כ-S/ 90 – 100)",
+        l69Detail: "סוכנויות מורשות (מדריך חובה). S/ 60 + S/ 30 (כ-S/ 90–100). כרטיס בקבלה. עלייה ביונגאי.",
         waFloat: "בירור והזמנה", barLowest: "מחיר מינימלי", barQuote: "הצעת מחיר", barBook: "הזמן",
-        modalTitle: "בירור / הזמנה", modalSub: "פנו לקבלה לאישור זמינות ומחירים.",
+        modalTitle: "בירור / הזמנה", modalSub: "שלחו הודעה בוואטסאפ לאישור זמינות.",
         modalClose: "סגור", modalSend: "פתח וואטסאפ"
       },
       zh: {
         brandSub: "卡拉斯 · 24小时", weatherLoading: "加载中...", weatherDays: "3天",
-        guestCodeBtn: "住客密码", roomsTitle: "卡克图斯旅馆客房",
+        guestCodeBtn: "服务与守则", roomsTitle: "卡克图斯旅馆客房",
         roomsSub: "24小时前台 · 直订无额外手续费。",
         roomEconTitle: "经济双人房",
         roomEconDesc: "温馨双床房，适合单人旅客或追求性价比的情侣。",
@@ -624,23 +855,39 @@
         roomMedDesc: "宽敞双人房，采光充足，配有大衣柜。",
         roomUnit: "/ 晚（不含早）", includedTitle: "住宿包含服务",
         incBath: "• 独立卫浴与24小时热水", incWifi: "• 高速 Wi-Fi 与智能电视", incPark: "• 免费停车与行李寄存",
-        optTitle: "可选服务", optBreak: "• 按需提供早餐", optLaundry: "• 洗衣与晾晒", optTours: "• 行程与徒步装备",
-        btnAskBook: "咨询 / 预订", gateTitle: "住宿服务与房屋守则",
+        optTitle: "可选服务", optBreak: "• 按需提供早餐", optLaundry: "• 洗衣（S/ 4.50 / kg）与晾晒", optTours: "• 行程与徒步装备",
+        btnAskBook: "咨询 / 预订",
+        placesTitle: "卡拉斯周边景点",
+        placesSub: "探索安卡什风光。价格请咨询前台或输入密码。",
+        publicTransportNote: "提供往返接送 · 价格请咨询前台或使用密码",
+        paronStory: "翡翠般的帕龙湖倒映着雪山与花岗岩峭壁。",
+        l69Story: "穿越绿意山谷与冰川瀑布到达电蓝色69号湖。",
+        patoTitle: "鸭子峡谷", patoStory: "穿过数十条开凿于绝壁中的隧道。",
+        olimpicaTitle: "奥林匹克峰", olimpicaStory: "世界上海拔最高的公路隧道之一。",
+        yungayTitle: "云盖纪念园", yungayStory: "背靠瓦斯卡兰雪山的静谧纪念花园。",
+        chavinTitle: "查文德万塔尔", chavinStory: "3000多年历史的世界文化遗产。",
+        gateTitle: "了解住宿服务与房屋守则",
         gateSub: "输入住客密码查看帕龙湖、69号湖详细价格及服务。",
         codePlaceholder: "密码", unlockBtn: "进入", gateError: "密码错误，请向前台确认。",
-        privTitle: "住客专属指南", smokeTitle: "吸烟露台", smokeDesc: "请仅在户外露台吸烟。",
+        privTitle: "住客专属服务与守则",
+        smokeTitle: "露台吸烟区", smokeDesc: "请仅在户外露台吸烟。",
         paperTitle: "免费卫生纸", paperDesc: "可向前台免费领取额外卫生纸。",
         cleanTitle: "额外清洁", cleanDesc: "可在前台预约额外打扫。",
+        helpTitle: "随时解答咨询", helpDesc: "前台团队随时为您服务。",
+        romanticTitle: "浪漫晚餐与早餐", romanticDesc: "请咨询前台查看照片及价格。",
         laundryTitle: "洗衣服务", laundryDesc: "价格：S/ 4.50 / kg。",
-        paronDetail: "往返 S/ 45（至少4人，等候2小时，门票 S/ 5）。",
-        l69Detail: "授权旅行社：往返 S/ 60 + 门票 S/ 30（约 S/ 90–100，前台可刷卡，云盖上车）。",
+        toursPrivateTitle: "详细行程与价格",
+        paronPrice: "每人 S/ 45（往返）",
+        paronDetail: "4人发车：往返 S/ 45（等候2小时）。门票 S/ 5 付给护林员。少于4人补齐空座也可出发。",
+        l69Price: "往返 S/ 60 + 门票 S/ 30（约 S/ 90 – 100）",
+        l69Detail: "授权旅行社（导游强制）。S/ 60 + S/ 30（约 S/ 90–100）。前台可刷卡。云盖上车。",
         waFloat: "咨询与预订", barLowest: "最低房价", barQuote: "报价", barBook: "预订",
-        modalTitle: "咨询 / 预订", modalSub: "联系前台确认房态与价格。",
+        modalTitle: "咨询 / 预订", modalSub: "通过 WhatsApp 联系前台确认房态。",
         modalClose: "关闭", modalSend: "前往 WhatsApp"
       },
       pt: {
         brandSub: "CARAZ · 24H", weatherLoading: "CARREGANDO...", weatherDays: "3 dias",
-        guestCodeBtn: "Código hóspede", roomsTitle: "Quartos no Hostal Kactus",
+        guestCodeBtn: "Serviços e Regras", roomsTitle: "Quartos no Hostal Kactus",
         roomsSub: "Recepção 24h em Caraz · Tarifa direta sem taxas.",
         roomEconTitle: "Quarto Duplo Econômico",
         roomEconDesc: "Aconchegante com cama de casal, ideal para quem viaja só ou casais.",
@@ -648,23 +895,39 @@
         roomMedDesc: "Espaçoso com cama de casal, ótima luz natural e guarda-roupa amplo.",
         roomUnit: "/ noite (somente quarto)", includedTitle: "INCLUÍDO NA ESTADIA",
         incBath: "• Banheiro privativo e água quente 24h", incWifi: "• Wi-Fi rápido e Smart TV", incPark: "• Estacionamento grátis e guarda-volumes",
-        optTitle: "SERVIÇOS OPCIONAIS", optBreak: "• Café da manhã sob consulta", optLaundry: "• Lavanderia e secagem", optTours: "• Passeios e equipamentos de trekking",
-        btnAskBook: "Consultar / Reservar", gateTitle: "Serviços e Regras da Casa",
+        optTitle: "SERVIÇOS OPCIONAIS", optBreak: "• Café da manhã sob consulta", optLaundry: "• Lavanderia (S/ 4.50 / kg) e secagem", optTours: "• Passeios e equipamentos de trekking",
+        btnAskBook: "Consultar / Reservar",
+        placesTitle: "Lugares para Visitar desde Caraz",
+        placesSub: "Descubra Áncash. Preços na recepção ou com seu código.",
+        publicTransportNote: "Ida e volta · Preços na recepção ou com código",
+        paronStory: "Espelho turquesa cercado por granito e picos nevados.",
+        l69Story: "Trilha mágica até uma lagoa azul elétrica aos pés do Chacraraju.",
+        patoTitle: "Cañón del Pato", patoStory: "Dezenas de túneis esculpidos na rocha sobre o rio Santa.",
+        olimpicaTitle: "Punta Olímpica", olimpicaStory: "Um dos túneis rodoviários mais altos do mundo.",
+        yungayTitle: "Campo Santo de Yungay", yungayStory: "Memorial cercado de jardins sob o Huascarán.",
+        chavinTitle: "Chavín de Huántar", chavinStory: "Mais de 3.000 anos de história e galerias subterrâneas.",
+        gateTitle: "Serviços e Regras da Casa",
         gateSub: "Digite o código de hóspede para tarifas de Laguna Parón, Laguna 69 e serviços.",
         codePlaceholder: "CÓDIGO", unlockBtn: "Entrar", gateError: "Código incorreto. Consulte a recepção.",
-        privTitle: "Guia Privado do Hóspede", smokeTitle: "Terraço fumantes", smokeDesc: "Fume apenas no terraço externo.",
-        paperTitle: "Papel higiênico grátis", paperDesc: "Papel extra sem custo na recepção.",
-        cleanTitle: "Limpeza extra", cleanDesc: "Agende limpeza extra na recepção.",
+        privTitle: "Serviços Exclusivos e Regras",
+        smokeTitle: "Área de Fumantes no Terraço", smokeDesc: "Fume apenas no terraço externo.",
+        paperTitle: "Papel Higiênico Grátis", paperDesc: "Papel extra sem custo na recepção.",
+        cleanTitle: "Limpeza Extra", cleanDesc: "Agende limpeza extra na recepção.",
+        helpTitle: "Sempre à Disposição", helpDesc: "Nossa equipe está pronta para ajudar.",
+        romanticTitle: "Jantares e Cafés Românticos", romanticDesc: "Consulte na recepção para fotos e preços.",
         laundryTitle: "Lavanderia", laundryDesc: "Tarifa: S/ 4.50 / kg.",
-        paronDetail: "S/ 45 ida e volta (mín. 4 pessoas, 2h espera, S/ 5 entrada).",
-        l69Detail: "Agências autorizadas: S/ 60 ida e volta + S/ 30 entrada (aprox. S/ 90–100, cartão, embarque Yungay).",
+        toursPrivateTitle: "Itinerários e Preços Detalhados",
+        paronPrice: "S/ 45 por pessoa (ida e volta)",
+        paronDetail: "4 pessoas: S/ 45 ida e volta (2h espera). Entrada S/ 5 ao guarda-parque. Menos pessoas cobrindo assentos faltantes.",
+        l69Price: "S/ 60 ida e volta + S/ 30 entrada (aprox. S/ 90 – 100)",
+        l69Detail: "Agências autorizadas (guia obrigatório). S/ 60 + S/ 30 (aprox. S/ 90–100). Cartão na recepção. Embarque em Yungay.",
         waFloat: "Consultar e reservar", barLowest: "Menor tarifa", barQuote: "Cotar", barBook: "Reservar",
-        modalTitle: "Consultar / Reservar", modalSub: "Fale com a recepção para confirmar.",
+        modalTitle: "Consultar / Reservar", modalSub: "Fale conosco pelo WhatsApp para confirmar.",
         modalClose: "Fechar", modalSend: "Abrir WhatsApp"
       },
       cs: {
         brandSub: "CARAZ · 24H", weatherLoading: "NAČÍTÁNÍ...", weatherDays: "3 dny",
-        guestCodeBtn: "Kód hosta", roomsTitle: "Pokoje v Hostal Kactus",
+        guestCodeBtn: "Služby a řád", roomsTitle: "Pokoje v Hostal Kactus",
         roomsSub: "Recepce 24/7 v Carazu · Přímé ceny bez poplatků.",
         roomEconTitle: "Dvoulůžkový pokoj Economy",
         roomEconDesc: "Útulný pokoj s manželskou postelí pro jednotlivce i páry.",
@@ -672,23 +935,39 @@
         roomMedDesc: "Prostorný pokoj s manželskou postelí, denním světlem a velkou skříní.",
         roomUnit: "/ noc (pouze pokoj)", includedTitle: "V CENĚ POBYTU",
         incBath: "• Vlastní koupelna a teplá voda 24/7", incWifi: "• Rychlá Wi-Fi a Smart TV", incPark: "• Parkování zdarma a úschova zavazadel",
-        optTitle: "VOLITELNÉ SLUŽBY", optBreak: "• Snídaně na vyžádání", optLaundry: "• Prádelna a sušení", optTours: "• Výlety a vybavení na trek",
-        btnAskBook: "Zeptat se / Rezervovat", gateTitle: "Služby a Domovní řád",
+        optTitle: "VOLITELNÉ SLUŽBY", optBreak: "• Snídaně na vyžádání", optLaundry: "• Prádelna (S/ 4.50 / kg) a sušení", optTours: "• Výlety a vybavení na trek",
+        btnAskBook: "Zeptat se / Rezervovat",
+        placesTitle: "Výlety z Carazu",
+        placesSub: "Objevte Áncash. Ceny na recepci nebo s kódem.",
+        publicTransportNote: "Zpáteční doprava · Ceny na recepci nebo s kódem",
+        paronStory: "Tyrkysová laguna obklopená žulou a zasněženými vrcholy.",
+        l69Story: "Kouzelný trek k elektricky modré laguně pod Chacraraju.",
+        patoTitle: "Cañón del Pato", patoStory: "Desítky tunelů ve skále nad řekou Santa.",
+        olimpicaTitle: "Punta Olímpica", olimpicaStory: "Jeden z nejvýše položených silničních tunelů na světě.",
+        yungayTitle: "Campo Santo de Yungay", yungayStory: "Pamětní místo se zahradami pod Huascaránem.",
+        chavinTitle: "Chavín de Huántar", chavinStory: "Více než 3 000 let historie a podzemních galerií.",
+        gateTitle: "Služby a Domovní řád",
         gateSub: "Zadejte kód hosta pro ceny Laguna Parón, Laguna 69 a další služby.",
         codePlaceholder: "KÓD", unlockBtn: "Vstoupit", gateError: "Nesprávný kód. Zeptejte se na recepci.",
-        privTitle: "Průvodce pro hosty", smokeTitle: "Kuřácká terasa", smokeDesc: "Kuřte pouze na venkovní terase.",
+        privTitle: "Služby a Domovní řád",
+        smokeTitle: "Kuřácká terasa", smokeDesc: "Kuřte pouze na venkovní terase.",
         paperTitle: "Toaletní papír zdarma", paperDesc: "Další papír zdarma na recepci.",
         cleanTitle: "Dodatečný úklid", cleanDesc: "Domluvte úklid na recepci.",
+        helpTitle: "Vždy k dispozici", helpDesc: "Náš tým rád pomůže s jakýmkoli dotazem.",
+        romanticTitle: "Romantické večeře a snídaně", romanticDesc: "Zeptejte se na recepci na fotky a ceny.",
         laundryTitle: "Prádelna", laundryDesc: "Cena: S/ 4.50 / kg.",
-        paronDetail: "S/ 45 zpáteční (min. 4 os., 2h čekání, S/ 5 vstup).",
-        l69Detail: "Autorizované agentury: S/ 60 zpáteční + S/ 30 vstup (cca S/ 90–100, karta, nástup Yungay).",
+        toursPrivateTitle: "Podrobné itineráře a ceny",
+        paronPrice: "S/ 45 / os. (zpáteční)",
+        paronDetail: "4 os.: S/ 45 zpáteční (2h čekání). Vstup S/ 5 strážci parku. Méně osob možné při doplacení míst.",
+        l69Price: "S/ 60 zpáteční + S/ 30 vstup (cca S/ 90 – 100)",
+        l69Detail: "Autorizované agentury (průvodce povinný). S/ 60 + S/ 30 (cca S/ 90–100). Karta na recepci. Nástup Yungay.",
         waFloat: "Dotazy a rezervace", barLowest: "Nejnižší cena", barQuote: "Nabídka", barBook: "Rezervovat",
-        modalTitle: "Zeptat se / Rezervovat", modalSub: "Potvrďte dostupnost na recepci.",
+        modalTitle: "Zeptat se / Rezervovat", modalSub: "Napište nám přes WhatsApp pro potvrzení.",
         modalClose: "Zavřít", modalSend: "Otevřít WhatsApp"
       },
       ru: {
         brandSub: "КАРАС · 24Ч", weatherLoading: "ЗАГРУЗКА...", weatherDays: "3 дня",
-        guestCodeBtn: "Код гостя", roomsTitle: "Номера в Hostal Kactus",
+        guestCodeBtn: "Услуги и правила", roomsTitle: "Номера в Hostal Kactus",
         roomsSub: "Ресепшн 24/7 в Карасе · Прямые цены без комиссий.",
         roomEconTitle: "Эконом-номер Дабл",
         roomEconDesc: "Уютный номер с двуспальной кроватью для соло-путешественников или пар.",
@@ -696,22 +975,37 @@
         roomMedDesc: "Просторный номер с двуспальной кроватью, хорошим светом и шкафом.",
         roomUnit: "/ ночь (без питания)", includedTitle: "ВКЛЮЧЕНО В ПРОЖИВАНИЕ",
         incBath: "• Свой санузел и горячая вода 24/7", incWifi: "• Быстрый Wi-Fi и Smart TV", incPark: "• Бесплатная парковка и камера хранения",
-        optTitle: "ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ", optBreak: "• Завтрак по запросу", optLaundry: "• Прачечная и сушка", optTours: "• Туры и снаряжение для трекинга",
-        btnAskBook: "Уточнить / Забронировать", gateTitle: "Услуги и правила дома",
+        optTitle: "ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ", optBreak: "• Завтрак по запросу", optLaundry: "• Прачечная (S/ 4.50 / kg) и сушка", optTours: "• Туры и снаряжение для трекинга",
+        btnAskBook: "Уточнить / Забронировать",
+        placesTitle: "Места для посещения из Караса",
+        placesSub: "Откройте Анкаш. Цены на ресепшне или по коду.",
+        publicTransportNote: "Туда и обратно · Цены на ресепшне или по коду",
+        paronStory: "Бирюзовое озеро среди гранитных скал и снежных вершин.",
+        l69Story: "Волшебный треккинг к ярко-синему озеру у подножия Чакрараху.",
+        patoTitle: "Каньон дель Пато", patoStory: "Десятки туннелей в скалах над рекой Санта.",
+        olimpicaTitle: "Пунта Олимпика", olimpicaStory: "Один из самых высокогорных автотуннелей мира.",
+        yungayTitle: "Кампо Санто де Юнгай", yungayStory: "Место памяти с садами под горой Уаскаран.",
+        chavinTitle: "Чавин де Уантар", chavinStory: "Более 3 000 лет истории и подземных галерей.",
+        gateTitle: "Услуги и правила дома",
         gateSub: "Введите код гостя, чтобы увидеть цены на Laguna Parón, Laguna 69 и услуги.",
         codePlaceholder: "КОД", unlockBtn: "Войти", gateError: "Неверный код. Уточните на ресепшне.",
-        privTitle: "Гид для гостей", smokeTitle: "Терраса для курения", smokeDesc: "Курение только на открытой террасе.",
+        privTitle: "Эксклюзивные услуги и правила",
+        smokeTitle: "Терраса для курения", smokeDesc: "Курение только на открытой террасе.",
         paperTitle: "Бесплатная бумага", paperDesc: "Дополнительная бумага бесплатно на ресепшне.",
         cleanTitle: "Доп. уборка", cleanDesc: "Согласуйте уборку на ресепшне.",
+        helpTitle: "Всегда рады помочь", helpDesc: "Команда на ресепшне ответит на любые вопросы.",
+        romanticTitle: "Романтические ужины и завтраки", romanticDesc: "Фото и цены можно посмотреть на ресепшне.",
         laundryTitle: "Прачечная", laundryDesc: "Тариф: S/ 4.50 / kg.",
-        paronDetail: "S/ 45 туда-обратно (мин. 4 чел., 2 ч ожидания, вход S/ 5).",
-        l69Detail: "Лицензированные агентства: S/ 60 туда-обратно + вход S/ 30 (ок. S/ 90–100, карта, посадка в Юнгае).",
+        toursPrivateTitle: "Подробные маршруты и цены",
+        paronPrice: "S/ 45 с человека (туда-обратно)",
+        paronDetail: "4 чел.: S/ 45 туда-обратно (2 ч ожидания). Вход S/ 5 смотрителю. Можно меньше чел. при оплате пустых мест.",
+        l69Price: "S/ 60 туда-обратно + S/ 30 вход (ок. S/ 90 – 100)",
+        l69Detail: "Лицензированные агентства (гид обязателен). S/ 60 + S/ 30 (ок. S/ 90–100). Карта на ресепшне. Посадка в Юнгае.",
         waFloat: "Связь и бронь", barLowest: "От", barQuote: "Расчёт", barBook: "Бронь",
-        modalTitle: "Уточнить / Забронировать", modalSub: "Напишите на ресепшн для подтверждения.",
+        modalTitle: "Уточнить / Забронировать", modalSub: "Напишите в WhatsApp для подтверждения.",
         modalClose: "Закрыть", modalSend: "Открыть WhatsApp"
       }
     };
-
     let currentLang = "es";
 
     function setLang(lang) {
@@ -759,6 +1053,10 @@
     function closeModal() {
       document.getElementById("book-modal").style.display = "none";
     }
+
+    document.getElementById("guest-code-input").addEventListener("keydown", e => {
+      if (e.key === "Enter") unlockGuestArea();
+    });
 
     setLang("es");
   </script>
