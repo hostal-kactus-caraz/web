@@ -960,188 +960,19 @@
       }
     });
 
-    function switchVipTab(tabId) {
-      document.querySelectorAll('.vip-tab-panel').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.vip-tab-btn').forEach(btn => {
-        btn.classList.remove('bg-slate-900', 'text-white', 'shadow-md', 'scale-[1.02]');
-        btn.classList.add('bg-white/90', 'text-slate-700');
-      });
-      const panel = document.getElementById('vip-panel-' + tabId);
-      const activeBtn = document.getElementById('vip-btn-' + tabId);
-      if (panel) panel.classList.remove('hidden');
-      if (activeBtn) {
-        activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-md', 'scale-[1.02]');
-        activeBtn.classList.remove('bg-white/90', 'text-slate-700');
-      }
-    }
-
     function showWifiBox() {
       const s = document.getElementById('secretGuide');
       if (!s) return;
-      const p = atob('UmFtaXJlekAyMDI1');
+      const p = atob('UmFtaXJlekAyMDI1'); // codificado para que no se muestre en texto plano en el HTML
       s.innerHTML = `
-        <div class="space-y-4 text-slate-900">
-          <!-- TARJETA WI-FI PRINCIPAL -->
-          <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white p-4 sm:p-5 rounded-3xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 border border-emerald-300/40">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl shrink-0">
-                <i class="fas fa-wifi"></i>
-              </div>
-              <div>
-                <div class="text-sm sm:text-base font-black">${tVal('wifiNetLabel')} <span class="text-amber-300">Segundo Piso</span></div>
-                <div class="text-[11px] text-emerald-50">${tVal('wifiHint')}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 bg-slate-950/40 px-4 py-2.5 rounded-2xl text-xs w-full sm:w-auto justify-between sm:justify-center">
-              <strong id="wifiPassValue" class="text-white font-mono text-sm tracking-wide">${p}</strong>
-              <button onclick="copyWifi()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[11px] cursor-pointer transition">${tVal('btnCopy')}</button>
-            </div>
+        <div class="bg-gradient-to-r from-emerald-800 to-teal-800 p-4 rounded-2xl border border-emerald-400/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-sm font-extrabold">
+            <span>${tVal('wifiNetLabel')}</span> <span class="text-amber-300">Segundo Piso</span>
+            <span class="block text-[11px] font-normal text-emerald-200">${tVal('wifiHint')}</span>
           </div>
-
-          <!-- MENÚ INTERACTIVO DE PESTAÑAS CON COLORES VIVOS -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button id="vip-btn-servicios" onclick="switchVipTab('servicios')" class="vip-tab-btn bg-slate-900 text-white shadow-md scale-[1.02] rounded-2xl p-2.5 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
-              <i class="fas fa-concierge-bell text-amber-400"></i> <span>Servicios</span>
-            </button>
-            <button id="vip-btn-bebidas" onclick="switchVipTab('bebidas')" class="vip-tab-btn bg-white/90 text-slate-700 hover:bg-white rounded-2xl p-2.5 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
-              <i class="fas fa-bottle-water text-emerald-600"></i> <span>Bebidas y Snacks</span>
-            </button>
-            <button id="vip-btn-normas" onclick="switchVipTab('normas')" class="vip-tab-btn bg-white/90 text-slate-700 hover:bg-white rounded-2xl p-2.5 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
-              <i class="fas fa-home text-orange-500"></i> <span>Casa y Horarios</span>
-            </button>
-            <button id="vip-btn-caraz" onclick="switchVipTab('caraz')" class="vip-tab-btn bg-white/90 text-slate-700 hover:bg-white rounded-2xl p-2.5 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
-              <i class="fas fa-mountain text-sky-500"></i> <span>Tips y Ayuda</span>
-            </button>
-          </div>
-
-          <!-- PANEL 1: SERVICIOS EN CUADRADITOS -->
-          <div id="vip-panel-servicios" class="vip-tab-panel grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-            <div class="bg-gradient-to-br from-sky-500 to-blue-600 text-white rounded-3xl p-4 shadow-md flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="w-10 h-10 rounded-2xl bg-white/25 flex items-center justify-center text-lg"><i class="fas fa-broom"></i></div>
-                <div class="font-black text-sm">Limpieza</div>
-                <p class="text-[11px] text-sky-100 leading-snug">Pídela cuando gustes y encantados te atendemos.</p>
-              </div>
-              <button onclick="openWa('Hola Hostal Kactus 👋, ¿podrían ayudarme con la limpieza de mi habitación?')" class="w-full bg-white text-blue-700 font-black py-2 rounded-xl text-[11px] cursor-pointer hover:bg-sky-50 transition">Solicitar</button>
-            </div>
-
-            <div class="bg-gradient-to-br from-emerald-500 to-green-600 text-white rounded-3xl p-4 shadow-md flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="w-10 h-10 rounded-2xl bg-white/25 flex items-center justify-center text-lg"><i class="fas fa-toilet-paper"></i></div>
-                <div class="font-black text-sm">Papel higiénico</div>
-                <p class="text-[11px] text-emerald-100 leading-snug">Acércate a recepción o pídelo al personal y te lo damos.</p>
-              </div>
-              <button onclick="openWa('Hola Hostal Kactus 👋, necesito papel higiénico para mi habitación por favor.')" class="w-full bg-white text-emerald-700 font-black py-2 rounded-xl text-[11px] cursor-pointer hover:bg-emerald-50 transition">Pedir ahora</button>
-            </div>
-
-            <div class="bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-3xl p-4 shadow-md flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="w-10 h-10 rounded-2xl bg-white/25 flex items-center justify-center text-lg"><i class="fas fa-heart"></i></div>
-                <div class="font-black text-sm">Cena romántica</div>
-                <p class="text-[11px] text-rose-100 leading-snug">¿Un detalle o sorpresa especial? Lo organizamos encantados.</p>
-              </div>
-              <button onclick="openWa('Hola Hostal Kactus 👋, quisiera consultar por una cena romántica o detalle especial.')" class="w-full bg-white text-rose-600 font-black py-2 rounded-xl text-[11px] cursor-pointer hover:bg-rose-50 transition">Coordinar</button>
-            </div>
-
-            <div class="bg-gradient-to-br from-violet-500 to-purple-600 text-white rounded-3xl p-4 shadow-md flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="w-10 h-10 rounded-2xl bg-white/25 flex items-center justify-center text-lg"><i class="fas fa-suitcase-rolling"></i></div>
-                <div class="font-black text-sm">Consigna</div>
-                <p class="text-[11px] text-purple-100 leading-snug">Guardamos tu mochila gratis si haces trekking de varios días.</p>
-              </div>
-              <button onclick="openWa('Hola Hostal Kactus 👋, quisiera dejar mi equipaje en consigna.')" class="w-full bg-white text-purple-700 font-black py-2 rounded-xl text-[11px] cursor-pointer hover:bg-purple-50 transition">Consultar</button>
-            </div>
-          </div>
-
-          <!-- PANEL 2: BEBIDAS Y SNACKS -->
-          <div id="vip-panel-bebidas" class="vip-tab-panel hidden space-y-3 text-xs">
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
-              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 text-center space-y-1">
-                <div class="w-9 h-9 mx-auto rounded-xl bg-sky-500 text-white flex items-center justify-center text-base"><i class="fas fa-droplet"></i></div>
-                <div class="font-extrabold text-slate-900">Agua sin gas</div>
-                <div class="text-sky-700 font-black text-sm">S/ 3.00</div>
-              </div>
-              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 text-center space-y-1">
-                <div class="w-9 h-9 mx-auto rounded-xl bg-amber-500 text-white flex items-center justify-center text-base"><i class="fas fa-bottle-water"></i></div>
-                <div class="font-extrabold text-slate-900">Gaseosa</div>
-                <div class="text-amber-700 font-black text-sm">S/ 3.50</div>
-              </div>
-              <div class="bg-cyan-50 border-2 border-cyan-200 rounded-2xl p-3 text-center space-y-1">
-                <div class="w-9 h-9 mx-auto rounded-xl bg-cyan-500 text-white flex items-center justify-center text-base"><i class="fas fa-bolt"></i></div>
-                <div class="font-extrabold text-slate-900">Rehidratante</div>
-                <div class="text-cyan-700 font-black text-sm">S/ 5.00</div>
-              </div>
-              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-center space-y-1">
-                <div class="w-9 h-9 mx-auto rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base"><i class="fas fa-mug-hot"></i></div>
-                <div class="font-extrabold text-slate-900">Mate coca/muña</div>
-                <div class="text-emerald-700 font-black text-sm">S/ 4.00</div>
-              </div>
-              <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3 text-center space-y-1 col-span-2 sm:col-span-1">
-                <div class="w-9 h-9 mx-auto rounded-xl bg-orange-500 text-white flex items-center justify-center text-base"><i class="fas fa-beer-mug-empty"></i></div>
-                <div class="font-extrabold text-slate-900">Cerveza</div>
-                <div class="text-orange-700 font-black text-sm">S/ 8.00</div>
-              </div>
-            </div>
-            <button onclick="openWa('Hola Hostal Kactus 👋, estoy hospedado y quisiera pedir una bebida/gaseosa a mi habitación.')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition shadow">
-              <i class="fab fa-whatsapp text-base"></i> Pedir bebida por WhatsApp (precios referenciales)
-            </button>
-          </div>
-
-          <!-- PANEL 3: CASA, TERRAZA, COCINA Y HORARIOS -->
-          <div id="vip-panel-normas" class="vip-tab-panel hidden grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-            <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 space-y-1.5">
-              <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg"><i class="fas fa-smoking"></i></div>
-              <div class="font-black text-amber-950 text-sm">Terraza</div>
-              <p class="text-[11px] text-amber-900 leading-snug">Está permitido fumar únicamente en la <strong>terraza</strong>.</p>
-            </div>
-
-            <div class="bg-teal-50 border-2 border-teal-300 rounded-3xl p-4 space-y-1.5">
-              <div class="w-10 h-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-lg"><i class="fas fa-utensils"></i></div>
-              <div class="font-black text-teal-950 text-sm">Cocina libre</div>
-              <p class="text-[11px] text-teal-900 leading-snug">A tu disposición; solo mantén limpio y ordenado lo que uses.</p>
-            </div>
-
-            <div class="bg-indigo-50 border-2 border-indigo-300 rounded-3xl p-4 space-y-1.5">
-              <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-lg"><i class="fas fa-bell"></i></div>
-              <div class="font-black text-indigo-950 text-sm">Hasta 9:30 p.m.</div>
-              <p class="text-[11px] text-indigo-900 leading-snug">Si llegas después, toca el timbre y con gusto te atendemos.</p>
-            </div>
-
-            <div class="bg-red-50 border-2 border-red-300 rounded-3xl p-4 space-y-1.5">
-              <div class="w-10 h-10 rounded-2xl bg-red-500 text-white flex items-center justify-center text-lg"><i class="fas fa-dog"></i></div>
-              <div class="font-black text-red-950 text-sm">Acceso seguro</div>
-              <p class="text-[11px] text-red-900 leading-snug">Los vecinos abajo tienen perros ruidosos. Entra y sal por la <strong>calle principal</strong>.</p>
-            </div>
-          </div>
-
-          <!-- PANEL 4: TIPS DE CARAZ, SOROCHE Y EMERGENCIAS -->
-          <div id="vip-panel-caraz" class="vip-tab-panel hidden grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-4 space-y-1.5">
-              <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg"><i class="fas fa-leaf"></i></div>
-              <div class="font-black text-emerald-950 text-sm">Soroche / Altura</div>
-              <p class="text-[11px] text-emerald-900 leading-snug">Toma mate de coca/muña, hidrátate bien y cena ligero tu primera noche.</p>
-            </div>
-
-            <div class="bg-orange-50 border-2 border-orange-300 rounded-3xl p-4 space-y-1.5">
-              <div class="w-10 h-10 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-lg"><i class="fas fa-shower"></i></div>
-              <div class="font-black text-orange-950 text-sm">Agua caliente 24/7</div>
-              <p class="text-[11px] text-orange-900 leading-snug">Deja correr unos segundos la llave para estabilizar la temperatura.</p>
-            </div>
-
-            <div class="bg-rose-50 border-2 border-rose-300 rounded-3xl p-4 space-y-1.5">
-              <div class="w-10 h-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-lg"><i class="fas fa-kit-medical"></i></div>
-              <div class="font-black text-rose-950 text-sm">Emergencias</div>
-              <p class="text-[11px] text-rose-900 leading-snug">Recepción 24h en WhatsApp. Emergencias Perú: <strong>105</strong> (Policía) / <strong>106</strong> (SAMU).</p>
-            </div>
-
-            <div class="bg-sky-50 border-2 border-sky-300 rounded-3xl p-4 space-y-1.5 flex flex-col justify-between gap-2">
-              <div class="space-y-1">
-                <div class="w-10 h-10 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-lg"><i class="fas fa-star"></i></div>
-                <div class="font-black text-sky-950 text-sm">¿Te gustó?</div>
-                <p class="text-[11px] text-sky-900 leading-snug">Tu reseña en Google nos ayuda muchísimo.</p>
-              </div>
-              <a href="https://maps.google.com/?q=Hostal+Kactus+Caraz+Peru" target="_blank" rel="noopener" class="w-full text-center bg-sky-600 hover:bg-sky-700 text-white font-black py-1.5 rounded-xl text-[10px]">Dejar reseña</a>
-            </div>
+          <div class="flex items-center gap-2 bg-black/35 px-4 py-2 rounded-xl text-xs">
+            <strong id="wifiPassValue" class="text-white font-mono">${p}</strong>
+            <button onclick="copyWifi()" class="bg-amber-400 text-slate-950 font-bold px-2.5 py-1 rounded-lg text-[10px] cursor-pointer">${tVal('btnCopy')}</button>
           </div>
         </div>`;
       s.classList.remove('hidden');
