@@ -127,7 +127,7 @@
         </div>
       </button>
 
-      <!-- Selector de Idiomas -->
+      <!-- Selector de Idiomas (8 idiomas completos) -->
       <div class="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-2xl border border-slate-200 w-full sm:w-auto order-3 sm:order-none overflow-x-auto no-scrollbar">
         <span class="text-[10px] font-extrabold text-slate-500 uppercase shrink-0 flex items-center gap-1 pr-1 border-r border-slate-300">
           <i class="fas fa-globe text-emerald-700"></i>
@@ -191,7 +191,7 @@
             <span data-i18n="btnWhatsappDir">Consultar por WhatsApp</span>
           </button>
           <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-extrabold px-5 py-3.5 rounded-2xl text-sm shadow-xl flex items-center justify-center gap-2 transition transform hover:scale-[1.03]">
-            <i class="fas fa-car-wash text-base"></i>
+            <i class="fas fa-car text-base"></i>
             <span data-i18n="btnCarwashCta">¡Lava tu vehículo aquí!</span>
           </a>
         </div>
@@ -425,7 +425,7 @@
         </a>
       </div>
 
-      <!-- SERVICIO AFILIADO: DECORACIONES ESPECIALES (ENLACE DIRECTO A WHATSAPP DE JASHIRA) -->
+      <!-- SERVICIO AFILIADO: DECORACIONES ESPECIALES -->
       <div class="app-card overflow-hidden border-rose-200 bg-gradient-to-br from-rose-50/60 via-white to-amber-50/50">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div class="lg:col-span-5 relative min-h-[240px] bg-slate-900 cursor-pointer group" onclick="openDecorationsModal()">
@@ -468,13 +468,13 @@
               </button>
               <a
                 id="decoWaLink"
-                href="https://api.whatsapp.com/send?phone=51987476116&text=Hola%2C%20vi%20su%20servicio%20afiliado%20de%20decoraciones%20en%20Hostal%20Kactus%20y%20quiero%20consultar%20precios%2C%20dise%C3%B1os%20y%20opciones%20de%20personalizaci%C3%B3n."
+                href="#"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition"
               >
                 <i class="fab fa-whatsapp text-lg"></i>
-                <span>WhatsApp Decoraciones (+51 987 476 116)</span>
+                <span data-i18n="decoBtnWa">WhatsApp Decoraciones (+51 987 476 116)</span>
               </a>
             </div>
           </div>
@@ -551,7 +551,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="app-card overflow-hidden flex flex-col border-emerald-300/70">
           <div class="relative h-52 bg-slate-900 overflow-hidden" id="pubCarousel1">
-            <span class="absolute top-3 left-3 z-20 bg-emerald-600 text-white text-[10px] font-black px-3 py-1 rounded-full">IMPERDIBLE</span>
+            <span class="absolute top-3 left-3 z-20 bg-emerald-600 text-white text-[10px] font-black px-3 py-1 rounded-full" data-i18n="tour1Badge">IMPERDIBLE</span>
             <div class="carousel-slide w-full h-full flex">
               <img src="paron-laguna.png" data-fallbacks='["lagunaparon2.png","mediana.png"]' onerror="handleImgFallback(this)" alt="Laguna Parón 1" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
               <img src="lagunaparon2.png" data-fallbacks='["paron-laguna.png","mediana.png"]' onerror="handleImgFallback(this)" alt="Laguna Parón 2" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
@@ -570,7 +570,7 @@
 
         <div class="app-card overflow-hidden flex flex-col border-amber-300/70">
           <div class="relative h-52 bg-slate-900 overflow-hidden" id="pubCarousel2">
-            <span class="absolute top-3 left-3 z-20 bg-amber-500 text-slate-950 text-[10px] font-black px-3 py-1 rounded-full">EXIGENTE</span>
+            <span class="absolute top-3 left-3 z-20 bg-amber-500 text-slate-950 text-[10px] font-black px-3 py-1 rounded-full" data-i18n="tour2Badge">EXIGENTE</span>
             <div class="carousel-slide w-full h-full flex">
               <img src="laguna69.png" data-fallbacks='["laguna692.png","paron-laguna.png"]' onerror="handleImgFallback(this)" alt="Laguna 69 1" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
               <img src="laguna692.png" data-fallbacks='["laguna69.png","paron-laguna.png"]' onerror="handleImgFallback(this)" alt="Laguna 69 2" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
@@ -752,7 +752,7 @@
       </div>
     </section>
 
-    <!-- 5. EQUIPOS -->
+    <!-- 5. EQUIPOS (TARIFAS UNIFICADAS CON LA GUÍA DE HUÉSPEDES) -->
     <section id="sec-gear" class="scroll-mt-20 reveal">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="gearTitle">Alquiler de Equipos de Camping y Trekking</h2>
@@ -760,27 +760,27 @@
       </div>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
         <div class="app-card p-3 flex flex-col justify-between gap-2.5">
-          <div><img src="carpa3_estaciones.png" onerror="handleImgFallback(this)" data-fallbacks='["carpa3_estaciones.jpg"]' alt="Carpa" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Carpa 3 Estaciones</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">Desde S/ 25 / noche</p></div></div>
+          <div><img src="carpa3_estaciones.png" data-fallbacks='["carpa3_estaciones.jpg"]' onerror="handleImgFallback(this)" alt="Carpa" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Carpa 3 Estaciones</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">S/ 25.00 / noche</p></div></div>
           <button type="button" onclick="askGear('Carpa 3 Estaciones')" class="w-full bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold text-[11px] py-2 rounded-xl transition cursor-pointer" data-i18n="btnAskGear">Consultar equipo</button>
         </div>
         <div class="app-card p-3 flex flex-col justify-between gap-2.5">
-          <div><img src="saco_dormir.png" onerror="handleImgFallback(this)" data-fallbacks='["saco_dormir.jpg"]' alt="Saco" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Saco de Dormir Pluma</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">Desde S/ 20 / noche</p></div></div>
+          <div><img src="saco_dormir.png" data-fallbacks='["saco_dormir.jpg"]' onerror="handleImgFallback(this)" alt="Saco" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Saco de Dormir Pluma</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">S/ 25.00 / noche</p></div></div>
           <button type="button" onclick="askGear('Saco de Dormir Pluma')" class="w-full bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold text-[11px] py-2 rounded-xl transition cursor-pointer" data-i18n="btnAskGear">Consultar equipo</button>
         </div>
         <div class="app-card p-3 flex flex-col justify-between gap-2.5">
-          <div><img src="bastones_treken.png" onerror="handleImgFallback(this)" data-fallbacks='["bastones_treken.jpg"]' alt="Bastones" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Bastones de Trekking</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">Desde S/ 12 / día</p></div></div>
+          <div><img src="bastones_treken.png" data-fallbacks='["bastones_treken.jpg"]' onerror="handleImgFallback(this)" alt="Bastones" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Bastones de Trekking</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">S/ 5.00 / día</p></div></div>
           <button type="button" onclick="askGear('Bastones de Trekking')" class="w-full bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold text-[11px] py-2 rounded-xl transition cursor-pointer" data-i18n="btnAskGear">Consultar equipo</button>
         </div>
         <div class="app-card p-3 flex flex-col justify-between gap-2.5">
-          <div><img src="vinoculares.png" onerror="handleImgFallback(this)" data-fallbacks='["binoculares.png","vinoculares.jpg"]' alt="Binoculares" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Binoculares</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">Desde S/ 15 / día</p></div></div>
-          <button type="button" onclick="askGear('Binoculares')" class="w-full bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold text-[11px] py-2 rounded-xl transition cursor-pointer" data-i18n="btnAskGear">Consultar equipo</button>
+          <div><img src="vinoculares.png" data-fallbacks='["binoculares.png","vinoculares.jpg"]' onerror="handleImgFallback(this)" alt="Binoculares" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Binoculares / Larga Vista</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">S/ 4.00 / día</p></div></div>
+          <button type="button" onclick="askGear('Binoculares / Larga Vista')" class="w-full bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold text-[11px] py-2 rounded-xl transition cursor-pointer" data-i18n="btnAskGear">Consultar equipo</button>
         </div>
         <div class="app-card p-3 flex flex-col justify-between gap-2.5">
-          <div><img src="cocina_y_ollas.png" onerror="handleImgFallback(this)" data-fallbacks='["cocina_kit.png","cocina_y_ollas.jpg"]' alt="Cocina" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Cocina de Campaña</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">Desde S/ 18 / día</p></div></div>
-          <button type="button" onclick="askGear('Cocina de Campaña')" class="w-full bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold text-[11px] py-2 rounded-xl transition cursor-pointer" data-i18n="btnAskGear">Consultar equipo</button>
+          <div><img src="cocina_y_ollas.png" data-fallbacks='["cocina_kit.png","cocina_y_ollas.jpg"]' onerror="handleImgFallback(this)" alt="Cocina" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Kit Cocina de Campaña</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">S/ 8.00 / día</p></div></div>
+          <button type="button" onclick="askGear('Kit Cocina de Campaña')" class="w-full bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold text-[11px] py-2 rounded-xl transition cursor-pointer" data-i18n="btnAskGear">Consultar equipo</button>
         </div>
         <div class="app-card p-3 flex flex-col justify-between gap-2.5">
-          <div><img src="gas.png" onerror="handleImgFallback(this)" data-fallbacks='["gas.jpg"]' alt="Gas" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Balón de Gas Nuevo</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">Consultar tarifa</p></div></div>
+          <div><img src="gas.png" data-fallbacks='["gas.jpg"]' onerror="handleImgFallback(this)" alt="Gas" class="w-full h-32 object-cover rounded-xl cursor-pointer" onclick="openModal(this.src)"><div class="px-1 pt-2"><div class="font-bold text-slate-900 text-xs">Balón de Gas Nuevo</div><p class="text-[11px] text-emerald-700 font-extrabold mt-0.5">S/ 33.00</p></div></div>
           <button type="button" onclick="askGear('Balón de Gas Nuevo')" class="w-full bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold text-[11px] py-2 rounded-xl transition cursor-pointer" data-i18n="btnAskGear">Consultar equipo</button>
         </div>
       </div>
@@ -817,14 +817,14 @@
             <div class="flex items-center gap-2 bg-white border border-emerald-200 px-4 py-2.5 rounded-xl text-xs">
               <strong id="wifiPassValue" class="text-slate-900 font-mono">Ramirez@2025</strong>
               <button type="button" id="copyWifiBtn" onclick="copyWifi()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-[10px] cursor-pointer" data-i18n="btnCopy">Copiar</button>
-              <span id="wifiCopiedToast" class="hidden text-[10px] font-extrabold text-emerald-700">✓ Copiada</span>
+              <span id="wifiCopiedToast" class="hidden text-[10px] font-extrabold text-emerald-700" data-i18n="wifiCopied">✓ Copiada</span>
             </div>
           </div>
 
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900" data-i18n="vipAllRulesTitle">Normas, Emergencias y Salida (toca un ícono para ampliar)</h3>
-              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">3 columnas</span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900" data-i18n="guestAllRulesTitle">Normas, Emergencias y Salida (toca un ícono para ampliar)</h3>
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">3 col.</span>
             </div>
             <div id="guestTilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
           </div>
@@ -896,9 +896,9 @@
     <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl space-y-4 relative text-slate-800 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
-          <span class="bg-rose-100 text-rose-800 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">Servicio Afiliado · Decoraciones</span>
-          <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">Diseños disponibles para tu habitación</h3>
-          <p class="text-xs text-slate-600 mt-0.5">La primera imagen es el diseño principal. Coordina precios y personalización directamente por WhatsApp.</p>
+          <span class="bg-rose-100 text-rose-800 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full" data-i18n="decoModalBadge">Servicio Afiliado · Decoraciones</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1" data-i18n="decoModalTitle">Diseños disponibles para tu habitación</h3>
+          <p class="text-xs text-slate-600 mt-0.5" data-i18n="decoModalSub">La primera imagen es el diseño principal. Coordina precios y personalización directamente por WhatsApp.</p>
         </div>
         <button type="button" onclick="closeDecorationsModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 w-9 h-9 rounded-full font-bold text-sm cursor-pointer shrink-0">✕</button>
       </div>
@@ -906,34 +906,35 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <figure class="rounded-2xl overflow-hidden border-2 border-rose-500 bg-slate-900 cursor-pointer" onclick="openModal('deco-1.jpg')">
           <img src="deco-1.jpg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.10.25 AM.jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración principal" class="w-full h-52 object-cover">
-          <figcaption class="bg-rose-600 text-white text-[11px] font-extrabold px-3 py-1.5">★ Diseño principal</figcaption>
+          <figcaption class="bg-rose-600 text-white text-[11px] font-extrabold px-3 py-1.5" data-i18n="decoCap1">★ Diseño principal</figcaption>
         </figure>
         <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal('deco-2.jpg')">
           <img src="deco-2.jpg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM.jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 2" class="w-full h-52 object-cover">
-          <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5">Opción 2</figcaption>
+          <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5" data-i18n="decoCap2">Opción 2</figcaption>
         </figure>
         <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal('deco-3.jpg')">
           <img src="deco-3.jpg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM (1).jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 3" class="w-full h-52 object-cover">
-          <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5">Opción 3</figcaption>
+          <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5" data-i18n="decoCap3">Opción 3</figcaption>
         </figure>
         <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal('deco-4.jpg')">
           <img src="deco-4.jpg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM (2).jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 4" class="w-full h-52 object-cover">
-          <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5">Opción 4</figcaption>
+          <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5" data-i18n="decoCap4">Opción 4</figcaption>
         </figure>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100">
-        <p class="text-xs text-slate-600">
+        <p class="text-xs text-slate-600" data-i18n="decoModalNote">
           ✨ Cada ocasión especial merece un detalle único. Consulta precios, diseños y opciones de personalización.
         </p>
         <a
-          href="https://api.whatsapp.com/send?phone=51987476116&text=Hola%2C%20vi%20su%20servicio%20afiliado%20de%20decoraciones%20en%20Hostal%20Kactus%20y%20quiero%20consultar%20precios%2C%20dise%C3%B1os%20y%20opciones%20de%20personalizaci%C3%B3n."
+          id="decoModalWaLink"
+          href="#"
           target="_blank"
           rel="noopener noreferrer"
           class="w-full sm:w-auto shrink-0 bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-5 py-3 rounded-2xl text-xs flex items-center justify-center gap-2"
         >
           <i class="fab fa-whatsapp text-base"></i>
-          <span>Consultar por WhatsApp (+51 987 476 116)</span>
+          <span data-i18n="decoModalWaBtn">Consultar por WhatsApp (+51 987 476 116)</span>
         </a>
       </div>
     </div>
@@ -953,7 +954,7 @@
       <div id="detailBody" class="text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-2xl p-4"></div>
       <div id="detailActionWrap" class="hidden">
         <button type="button" id="detailWaBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-2xl text-xs flex items-center justify-center gap-2 cursor-pointer">
-          <i class="fab fa-whatsapp text-base"></i> <span>Pedir / Consultar por WhatsApp</span>
+          <i class="fab fa-whatsapp text-base"></i> <span data-i18n="detailWaLabel">Pedir / Consultar por WhatsApp</span>
         </button>
       </div>
     </div>
@@ -1005,6 +1006,16 @@
         navLocationSub: "Caraz · 24h",
         weatherLoading: "Cargando...",
         weatherBtnMore: "· Ver 3 días",
+        weatherTipRain: "Lleva impermeable",
+        weatherTipSun: "Ideal para camping",
+        weatherAdvRain: "<strong>Hoy:</strong> Probabilidad de lluvia, protege tu equipo.",
+        weatherAdvSun: "<strong>Hoy:</strong> Buen pronóstico para tours y miradores.",
+        weatherDays: ["Hoy", "Mañana", "Pasado"],
+        weatherRainLbl: "Lluvia",
+        weatherModalTitle: "Clima en Caraz · 3 días",
+        weatherModalSub: "Datos en vivo (Open-Meteo, 2,256 msnm).",
+        senamhiLabel: "¿Buscas aviso oficial de Perú?",
+        senamhiLink: "Ver pronóstico oficial SENAMHI",
         langLabel: "Idioma",
         navCodeText: "Guía / Clave",
         badgeBooking: "Fabuloso · Booking.com",
@@ -1018,6 +1029,18 @@
         heroCardTitle: "Consulta normas del hostal, precios y más servicios",
         heroCardDesc: "Ingresa el código que te entregamos en recepción o al escanear el QR de tu habitación.",
         heroCardBtn: "Entrar",
+        calcPanelTitle: "Cotizador de Habitaciones en Línea",
+        btnCloseCalc: "✕ Cerrar",
+        lblRoomType: "Tipo de Habitación",
+        optEco: "Matrimonial Económica (S/ 35)",
+        optMed: "Matrimonial Mediana (S/ 45)",
+        lblNights: "Noches",
+        lblGuests: "Huéspedes",
+        optG1: "1 Huésped",
+        optG2: "2 Huéspedes",
+        lblExtrasNote: "ℹ️ La cotización es <strong>solo por la habitación</strong>. Desayunos, tours, lavandería y alquiler de equipos se muestran abajo y se coordinan directamente por interno.",
+        lblTotalEst: "Estimado directo (confirmamos disponibilidad primero por WhatsApp)",
+        btnConfirmRes: "Enviar Cotización por WhatsApp",
         hubRooms: "Habitaciones",
         hubBreakfast: "Desayunos",
         hubTours: "Tours",
@@ -1028,8 +1051,39 @@
         titleRooms: "Nuestras Habitaciones",
         roomsHint: "Tarifas exclusivas solo de habitación. Los demás servicios se coordinan por interno.",
         roomsBadge: "Mejor Precio Directo · Check-in flexible",
+        badgeEco: "ECONÓMICA & CONFORT",
+        badgeMed: "MÁS POPULAR",
+        room1Title: "Habitación Matrimonial Económica",
+        room1Desc: "Acogedora habitación con cama de 2 plazas, ideal para viajeros solos o parejas con presupuesto práctico.",
+        room2Title: "Habitación Matrimonial Mediana",
+        room2Desc: "Espaciosa habitación con cama de 2 plazas, excelente iluminación natural y armario amplio.",
         onlyRoomTag: "/ noche (solo habitación)",
+        incTitle: "✅ Incluido en tu estadía",
+        incList: "• Baño privado y agua caliente 24/7<br>• Wi-Fi rápido y TV Smart<br>• Cochera gratis y equipaje",
+        extTitle: "➕ Opcionales (consultar)",
+        extList: "• Desayuno (S/ 7 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking",
         btnBookDirectText: "Consultar / Reservar",
+        carwashBadge: "Servicio Afiliado · Caraz",
+        carwashTitle: "¿Vienes en auto, moto o combi?",
+        carwashDesc: "Deja tu vehículo impecable después de la ruta por la sierra en <strong>Carwash Kactus</strong> (autolavado y lavado completo de 8:00 a.m. a 5:00 p.m.).",
+        carwashBtn: "Lava tu vehículo con nosotros",
+        decoBadge: "Servicio Afiliado · Caraz",
+        decoSee4: "Ver 4 fotos de decoraciones",
+        decoTag: "Decoraciones Personalizadas",
+        decoExtNote: "Coordinación externa (no recepción)",
+        decoTitle: "Decoraciones para cumpleaños, aniversarios y sorpresas",
+        decoDesc: "Haz de tu estancia un momento inolvidable. Servicio afiliado de decoraciones especiales para cumpleaños, aniversarios, sorpresas románticas y otras ocasiones especiales. Consulta precios, diseños y opciones de personalización directamente por su WhatsApp.",
+        decoBtnPhotos: "Ver fotos de decoraciones",
+        decoBtnWa: "WhatsApp Decoraciones (+51 987 476 116)",
+        decoModalBadge: "Servicio Afiliado · Decoraciones",
+        decoModalTitle: "Diseños disponibles para tu habitación",
+        decoModalSub: "La primera imagen es el diseño principal. Coordina precios y personalización directamente por WhatsApp.",
+        decoCap1: "★ Diseño principal",
+        decoCap2: "Opción 2",
+        decoCap3: "Opción 3",
+        decoCap4: "Opción 4",
+        decoModalNote: "✨ Cada ocasión especial merece un detalle único. Consulta precios, diseños y opciones de personalización.",
+        decoModalWaBtn: "Consultar por WhatsApp (+51 987 476 116)",
         breakfastTitle: "Carta de Desayunos (Adicional)",
         breakfastSub: "Solicítalos en recepción la noche anterior para salir temprano a tu aventura.",
         bf1Title: "Desayuno Mochilero",
@@ -1046,24 +1100,88 @@
         bf5Price: "Consultar",
         toursTitle: "Tours desde Hostal Kactus",
         toursSub: "Coordina tu salida directa desde la puerta del hostal.",
+        tour1Badge: "IMPERDIBLE",
+        tour1Desc: "La laguna turquesa más grande de la Cordillera Blanca. Salida base 4 personas · <strong>S/ 40 p/p</strong> (ida y vuelta) · Entrada: <strong>S/ 5</strong>.",
+        btnAskParon: "Consultar Parón",
+        tour2Badge: "EXIGENTE",
+        tour2Desc: "Enlace en Yungay 6:00 AM · Total aprox. <strong>S/ 96</strong> (tour + ticket Parque Nacional + pasaje).",
+        btnAskL69: "Consultar Laguna 69",
         placesTitle: "Qué ver y probar cerca de Caraz",
+        placesSub: "Descubre historia preinca, miradores andinos, la Ruta de la Fresa y la tradición dulce de nuestra ciudad.",
+        strawberryBadge: "🍓 RUTA FAVORITA",
+        strawberryMini: "Sube en colectivo · Baja caminando",
+        strawberryTag: "🍓 Ruta de la Fresa & Laguna",
+        strawberryTitle: "Ruta de la Fresa y Laguna Pampacocha",
+        strawberryDesc: "Una de las salidas más queridas en Caraz. En la zona abundan los cultivos de fresa; lo ideal es <strong>subir en colectivo</strong> para ahorrar energía y <strong>bajar caminando</strong> disfrutando del paisaje y la brisa.",
+        pArchTag: "🏺 Arqueología",
+        pArchTitle: "Sitio Arqueológico de Tumshukayko",
+        pArchDesc: "Uno de los centros ceremoniales más antiguos del Callejón de Huaylas (anterior a Chavín).",
+        pNatTag: "🌿 Naturaleza",
+        pNatTitle: "Mirador de Winchus y Puyas de Raimondi",
+        pNatDesc: "En la Cordillera Negra, con vista panorámica a la Cordillera Blanca y bosque de Puyas.",
+        pViewTag: "🌄 Mirador",
+        pViewTitle: "Mirador Natural de Yanaico",
+        pViewDesc: "Ideal para el atardecer sobre el valle de Caraz, campos agrícolas y nevados.",
+        pMusTag: "🏛️ Cultura",
+        pMusTitle: "Museo Municipal de Caraz",
+        pMusDesc: "Cerámicas Recuay, textiles antiguos y piezas del Callejón de Huaylas.",
+        pCanTag: "⛰️ Aventura",
+        pCanTitle: "Cañón del Pato y Túneles",
+        pCanDesc: "Desfiladero impresionante con túneles excavados en la roca entre las cordilleras.",
+        pSweetTag: "🍯 Gastronomía",
+        pSweetTitle: "Ruta del Manjar Blanco ("Caraz, Dulzura")",
+        pSweetDesc: "Manjar blanco en paila de cobre, cuarteada, alfajores y helados artesanales alrededor de la Plaza.",
+        btnMaps: "Ver en Google Maps",
         gearTitle: "Alquiler de Equipos de Camping y Trekking",
+        gearBadge: "Tarifas referenciales · Consulta stock",
+        btnAskGear: "Consultar equipo",
         guestBadge: "Guía Privada · Huéspedes",
         topAccessTitle: "¿Ya tienes tu código de bienvenida?",
+        guestGateDesc: "Ingresa el código que te entregamos en recepción o al escanear el QR de tu habitación.",
         btnUnlock: "Desbloquear",
+        wrongCode: "Código incorrecto",
         wifiNetLabel: "Red Wi-Fi:",
         wifiHint: "Búscala tal cual en tu celular",
         btnCopy: "Copiar",
+        wifiCopied: "✓ Copiada",
+        guestAllRulesTitle: "Normas, Emergencias y Salida (toca un ícono para ampliar)",
+        seeDetail: "Ver detalle →",
+        tapDetail: "Tocar para detalle / pedir",
+        catalogTitle: "Bebidas, Camping, Snacks y Otros",
+        catalogSub: "Todo visible en 3 columnas · Toca cualquiera para ver detalle o pedir por WhatsApp.",
+        tabAll: "Todos",
+        tabDrinks: "Bebidas",
+        tabCamping: "Camping",
+        tabSnacks: "Snacks",
+        tabOther: "Otros",
+        detailWaLabel: "Pedir / Consultar por WhatsApp",
         mapTitle: "Mapa y Cómo Llegar",
+        travelNoteBadge: "Tiempos referenciales · Varían por tráfico o paradas",
+        routeHuaraz: "Colectivo o bus por el Callejón de Huaylas.",
+        routeChimbote: "Ruta por Cañón del Pato / Huallanca (revisa clima).",
+        routeTrujillo: "Costa hasta Chimbote y desvío a la sierra.",
+        routeLima: "Bus nocturno recomendado para aclimatarte.",
         fabLabel: "Contacta y reserva",
         stkFrom: "Solo habitación desde",
         stkCalc: "Cotizar",
-        stkBtn: "Reservar"
+        stkBtn: "Reservar",
+        nightSing: "1 noche",
+        nightPlur: "noches"
       },
       en: {
         navLocationSub: "Caraz · 24h",
         weatherLoading: "Loading...",
         weatherBtnMore: "· 3-day forecast",
+        weatherTipRain: "Bring rain gear",
+        weatherTipSun: "Great for camping",
+        weatherAdvRain: "<strong>Today:</strong> Chance of rain, protect your gear.",
+        weatherAdvSun: "<strong>Today:</strong> Great forecast for tours and viewpoints.",
+        weatherDays: ["Today", "Tomorrow", "Day 3"],
+        weatherRainLbl: "Rain",
+        weatherModalTitle: "Caraz Weather · 3 days",
+        weatherModalSub: "Live data (Open-Meteo, 2,256 masl).",
+        senamhiLabel: "Looking for Peru's official alert?",
+        senamhiLink: "View official SENAMHI forecast",
         langLabel: "Language",
         navCodeText: "Guide / Code",
         badgeBooking: "Fabulous · Booking.com",
@@ -1077,6 +1195,18 @@
         heroCardTitle: "Check hostel rules, prices & extra services",
         heroCardDesc: "Enter the code given at reception or by scanning your room QR code.",
         heroCardBtn: "Enter",
+        calcPanelTitle: "Online Room Quote",
+        btnCloseCalc: "✕ Close",
+        lblRoomType: "Room Type",
+        optEco: "Economy Double (S/ 35)",
+        optMed: "Standard Double (S/ 45)",
+        lblNights: "Nights",
+        lblGuests: "Guests",
+        optG1: "1 Guest",
+        optG2: "2 Guests",
+        lblExtrasNote: "ℹ️ This quote is for the <strong>room only</strong>. Breakfast, tours, laundry and gear rental are shown below and arranged directly.",
+        lblTotalEst: "Direct estimate (we confirm availability first on WhatsApp)",
+        btnConfirmRes: "Send Quote via WhatsApp",
         hubRooms: "Rooms",
         hubBreakfast: "Breakfast",
         hubTours: "Tours",
@@ -1087,8 +1217,39 @@
         titleRooms: "Our Rooms",
         roomsHint: "Room-only rates. Extra services are coordinated directly with reception.",
         roomsBadge: "Best Direct Rate · Flexible Check-in",
+        badgeEco: "ECONOMY & COMFORT",
+        badgeMed: "MOST POPULAR",
+        room1Title: "Economy Double Room",
+        room1Desc: "Cozy room with a double bed, ideal for solo travelers or couples on a practical budget.",
+        room2Title: "Standard Double Room",
+        room2Desc: "Spacious room with a double bed, great natural light and a roomy closet.",
         onlyRoomTag: "/ night (room only)",
+        incTitle: "✅ Included in your stay",
+        incList: "• Private bathroom & 24/7 hot water<br>• Fast Wi-Fi & Smart TV<br>• Free parking & luggage storage",
+        extTitle: "➕ Optional extras (ask)",
+        extList: "• Breakfast (S/ 7 to S/ 15)<br>• Laundry (S/ 4.50 / kg)<br>• Tours & trekking gear",
         btnBookDirectText: "Check / Book",
+        carwashBadge: "Partner Service · Caraz",
+        carwashTitle: "Coming by car, motorbike or van?",
+        carwashDesc: "Leave your vehicle spotless after the mountain roads at <strong>Carwash Kactus</strong> (self-service & full wash, 8:00 a.m. to 5:00 p.m.).",
+        carwashBtn: "Wash your vehicle with us",
+        decoBadge: "Partner Service · Caraz",
+        decoSee4: "See 4 decor photos",
+        decoTag: "Custom Room Decor",
+        decoExtNote: "External coordination (not reception)",
+        decoTitle: "Decorations for birthdays, anniversaries & surprises",
+        decoDesc: "Make your stay unforgettable. Partner service offering custom decorations for birthdays, anniversaries, romantic surprises and special occasions. Ask for prices and designs directly on WhatsApp.",
+        decoBtnPhotos: "See decor photos",
+        decoBtnWa: "WhatsApp Decor (+51 987 476 116)",
+        decoModalBadge: "Partner Service · Decor",
+        decoModalTitle: "Available room designs",
+        decoModalSub: "The first photo is the main design. Coordinate prices and customization directly on WhatsApp.",
+        decoCap1: "★ Main design",
+        decoCap2: "Option 2",
+        decoCap3: "Option 3",
+        decoCap4: "Option 4",
+        decoModalNote: "✨ Every special occasion deserves a unique touch. Ask for prices, designs and options.",
+        decoModalWaBtn: "Ask on WhatsApp (+51 987 476 116)",
         breakfastTitle: "Breakfast Menu (Extra)",
         breakfastSub: "Order at reception the night before so you can leave early for your adventure.",
         bf1Title: "Backpacker Breakfast",
@@ -1105,34 +1266,96 @@
         bf5Price: "Ask price",
         toursTitle: "Tours from Hostal Kactus",
         toursSub: "Coordinate your departure directly from our front door.",
+        tour1Badge: "MUST-SEE",
+        tour1Desc: "The largest turquoise lagoon in the Cordillera Blanca. Base 4 people · <strong>S/ 40 p/p</strong> (round trip) · Entry: <strong>S/ 5</strong>.",
+        btnAskParon: "Ask about Parón",
+        tour2Badge: "CHALLENGING",
+        tour2Desc: "Connection in Yungay 6:00 AM · Approx. total <strong>S/ 96</strong> (tour + National Park ticket + bus).",
+        btnAskL69: "Ask about Laguna 69",
         placesTitle: "Things to see & taste near Caraz",
+        placesSub: "Discover pre-Inca history, Andean viewpoints, the Strawberry Route and our town's sweet tradition.",
+        strawberryBadge: "🍓 FAVORITE ROUTE",
+        strawberryMini: "Go up by colectivo · Walk down",
+        strawberryTag: "🍓 Strawberry Route & Lagoon",
+        strawberryTitle: "Strawberry Route & Pampacocha Lagoon",
+        strawberryDesc: "One of the most beloved trips in Caraz. The area is full of strawberry farms; best plan is to <strong>go up by colectivo</strong> and <strong>walk down</strong> enjoying the views.",
+        pArchTag: "🏺 Archaeology",
+        pArchTitle: "Tumshukayko Archaeological Site",
+        pArchDesc: "One of the oldest ceremonial centers in the Callejón de Huaylas (older than Chavín).",
+        pNatTag: "🌿 Nature",
+        pNatTitle: "Winchus Viewpoint & Puya Raimondi",
+        pNatDesc: "In the Cordillera Negra, with panoramic views of the Cordillera Blanca and Puya forest.",
+        pViewTag: "🌄 Viewpoint",
+        pViewTitle: "Yanaico Natural Viewpoint",
+        pViewDesc: "Ideal for sunset over the Caraz valley, farms and snow-capped peaks.",
+        pMusTag: "🏛️ Culture",
+        pMusTitle: "Caraz Municipal Museum",
+        pMusDesc: "Recuay ceramics, ancient textiles and artifacts from the Callejón de Huaylas.",
+        pCanTag: "⛰️ Adventure",
+        pCanTitle: "Cañón del Pato & Tunnels",
+        pCanDesc: "Impressive canyon with rock-cut tunnels running between the two mountain ranges.",
+        pSweetTag: "🍯 Food",
+        pSweetTitle: "Manjar Blanco Route ("Caraz, Sweetness")",
+        pSweetDesc: "Copper-pot manjar blanco, cuarteada, alfajores and artisanal ice cream around the Plaza.",
+        btnMaps: "Open in Google Maps",
         gearTitle: "Camping & Trekking Gear Rental",
+        gearBadge: "Reference rates · Check stock",
+        btnAskGear: "Ask about gear",
         guestBadge: "Private Guide · Guests",
         topAccessTitle: "Already have your welcome code?",
+        guestGateDesc: "Enter the code given at reception or by scanning your room QR code.",
         btnUnlock: "Unlock",
+        wrongCode: "Wrong code",
         wifiNetLabel: "Wi-Fi Network:",
         wifiHint: "Search for it exactly as shown",
         btnCopy: "Copy",
+        wifiCopied: "✓ Copied",
+        guestAllRulesTitle: "Rules, Emergencies & Check-out (tap an icon to expand)",
+        seeDetail: "View detail →",
+        tapDetail: "Tap for detail / order",
+        catalogTitle: "Drinks, Camping, Snacks & More",
+        catalogSub: "All visible in 3 columns · Tap any item for details or to order on WhatsApp.",
+        tabAll: "All",
+        tabDrinks: "Drinks",
+        tabCamping: "Camping",
+        tabSnacks: "Snacks",
+        tabOther: "Other",
+        detailWaLabel: "Order / Ask on WhatsApp",
         mapTitle: "Map & How to Get Here",
+        travelNoteBadge: "Approx. times · Vary with traffic or stops",
+        routeHuaraz: "Colectivo or bus along the Callejón de Huaylas.",
+        routeChimbote: "Route via Cañón del Pato / Huallanca (check weather).",
+        routeTrujillo: "Coast to Chimbote then turn inland to the Andes.",
+        routeLima: "Overnight bus recommended to acclimatize.",
         fabLabel: "Contact & book",
         stkFrom: "Room only from",
         stkCalc: "Quote",
-        stkBtn: "Book"
+        stkBtn: "Book",
+        nightSing: "1 night",
+        nightPlur: "nights"
       },
       fr: {
         navLocationSub: "Caraz · 24h",
+        weatherLoading: "Chargement...",
+        weatherBtnMore: "· 3 jours",
+        weatherTipRain: "Prenez un imperméable",
+        weatherTipSun: "Idéal pour camper",
+        weatherDays: ["Aujourd'hui", "Demain", "J+2"],
+        weatherRainLbl: "Pluie",
         langLabel: "Langue",
         navCodeText: "Guide / Code",
         badge24h: "Réception 24h/24",
         heroTitleStart: "Votre séjour confortable et sûr à",
         btnOpenCalc: "Calculer mon séjour",
         btnWhatsappDir: "WhatsApp",
+        btnCarwashCta: "Lavez votre véhicule ici !",
         hubRooms: "Chambres",
         hubBreakfast: "Petits-déj",
         hubTours: "Tours",
         hubPlaces: "À voir",
         hubGear: "Équipement",
         hubDeco: "Décorations",
+        hubWifi: "Guide / Code",
         titleRooms: "Nos Chambres",
         breakfastTitle: "Carte des Petits-Déjeuners",
         bf1Title: "Petit-déjeuner Routard",
@@ -1140,29 +1363,257 @@
         bf3Title: "Petit-déjeuner Américain",
         bf4Title: "Petit-déjeuner Créole (Lomo Saltado)",
         bf5Title: "Petit-déjeuner Créole (Jamón Serrano)",
+        toursTitle: "Tours depuis Hostal Kactus",
+        placesTitle: "À voir près de Caraz",
+        gearTitle: "Location d'équipement de camping",
+        btnMaps: "Voir sur Google Maps",
+        btnAskGear: "Demander",
+        btnUnlock: "Déverrouiller",
+        wrongCode: "Code incorrect",
         wifiNetLabel: "Réseau Wi-Fi :",
         btnCopy: "Copier",
+        wifiCopied: "✓ Copié",
+        seeDetail: "Voir détail →",
+        tapDetail: "Toucher pour détail",
+        tabAll: "Tous",
+        tabDrinks: "Boissons",
+        tabCamping: "Camping",
+        tabSnacks: "Snacks",
+        tabOther: "Autres",
         mapTitle: "Carte et accès",
-        stkBtn: "Réserver"
+        fabLabel: "Contacter et réserver",
+        stkCalc: "Devis",
+        stkBtn: "Réserver",
+        nightSing: "1 nuit",
+        nightPlur: "nuits"
+      },
+      cs: {
+        navLocationSub: "Caraz · 24h",
+        weatherLoading: "Načítání...",
+        weatherBtnMore: "· 3 dny",
+        weatherTipRain: "Vezměte pláštěnku",
+        weatherTipSun: "Ideální na kempování",
+        weatherDays: ["Dnes", "Zítra", "Pozítří"],
+        weatherRainLbl: "Déšť",
+        langLabel: "Jazyk",
+        navCodeText: "Průvodce / Kód",
+        badge24h: "Recepce 24 hodin",
+        heroTitleStart: "Váš pohodlný a bezpečný pobyt v",
+        btnOpenCalc: "Spočítat pobyt",
+        btnWhatsappDir: "WhatsApp",
+        hubRooms: "Pokoje",
+        hubBreakfast: "Snídaně",
+        hubTours: "Výlety",
+        hubPlaces: "Co vidět",
+        hubGear: "Vybavení",
+        hubDeco: "Dekorace",
+        titleRooms: "Naše pokoje",
+        breakfastTitle: "Snídaňové menu",
+        toursTitle: "Výlety z Hostal Kactus",
+        placesTitle: "Co vidět u Carazu",
+        gearTitle: "Půjčovna kempingového vybavení",
+        btnMaps: "Zobrazit na mapě",
+        btnUnlock: "Odemknout",
+        wrongCode: "Špatný kód",
+        wifiNetLabel: "Wi-Fi síť:",
+        btnCopy: "Kopírovat",
+        wifiCopied: "✓ Zkopírováno",
+        seeDetail: "Detail →",
+        tapDetail: "Klepněte pro detail",
+        tabAll: "Vše",
+        tabDrinks: "Nápoje",
+        tabCamping: "Kempování",
+        tabSnacks: "Svačiny",
+        tabOther: "Ostatní",
+        mapTitle: "Mapa a jak se sem dostat",
+        fabLabel: "Kontakt a rezervace",
+        stkBtn: "Rezervovat",
+        nightSing: "1 noc",
+        nightPlur: "nocí"
+      },
+      zh: {
+        navLocationSub: "卡拉斯 · 24小时",
+        weatherLoading: "加载中...",
+        weatherBtnMore: "· 3天预报",
+        weatherTipRain: "请带雨衣",
+        weatherTipSun: "适合露营",
+        weatherDays: ["今天", "明天", "后天"],
+        weatherRainLbl: "降雨",
+        langLabel: "语言",
+        navCodeText: "指南 / 密码",
+        badge24h: "24小时前台",
+        heroTitleStart: "您在秘鲁卡拉斯舒适、安全的住宿：",
+        btnOpenCalc: "估算住宿费用",
+        btnWhatsappDir: "WhatsApp 咨询",
+        btnCarwashCta: "这里可以洗车！",
+        hubRooms: "客房",
+        hubBreakfast: "早餐",
+        hubTours: "一日游",
+        hubPlaces: "景点",
+        hubGear: "露营装备",
+        hubDeco: "房间布置",
+        hubWifi: "指南 / 密码",
+        titleRooms: "我们的客房",
+        breakfastTitle: "早餐菜单（另计）",
+        toursTitle: "从 Hostal Kactus 出发的一日游",
+        placesTitle: "卡拉斯周边景点与美食",
+        gearTitle: "露营与徒步装备租赁",
+        btnMaps: "在 Google 地图查看",
+        btnUnlock: "解锁",
+        wrongCode: "密码错误",
+        wifiNetLabel: "Wi-Fi 名称：",
+        btnCopy: "复制",
+        wifiCopied: "✓ 已复制",
+        seeDetail: "查看详情 →",
+        tapDetail: "点击查看/预订",
+        tabAll: "全部",
+        tabDrinks: "饮料",
+        tabCamping: "露营",
+        tabSnacks: "零食",
+        tabOther: "其他",
+        mapTitle: "地图与交通",
+        fabLabel: "联系与预订",
+        stkCalc: "报价",
+        stkBtn: "预订",
+        nightSing: "1晚",
+        nightPlur: "晚"
       },
       pt: {
         navLocationSub: "Caraz · 24h",
+        weatherLoading: "Carregando...",
+        weatherBtnMore: "· 3 dias",
+        weatherTipRain: "Leve capa de chuva",
+        weatherTipSun: "Ideal para acampar",
+        weatherDays: ["Hoje", "Amanhã", "Depois"],
+        weatherRainLbl: "Chuva",
         langLabel: "Idioma",
         navCodeText: "Guia / Código",
+        badge24h: "Recepção 24h",
         heroTitleStart: "Seu descanso confortável e seguro em",
+        btnOpenCalc: "Cotar estadia",
+        btnWhatsappDir: "WhatsApp",
         hubRooms: "Quartos",
         hubBreakfast: "Café",
         hubTours: "Tours",
         hubPlaces: "O que ver",
         hubGear: "Equipamentos",
+        hubDeco: "Decorações",
         titleRooms: "Nossos Quartos",
         breakfastTitle: "Cardápio de Café da Manhã",
+        toursTitle: "Tours saindo do Hostal Kactus",
+        placesTitle: "O que ver perto de Caraz",
+        gearTitle: "Aluguel de equipamentos de camping",
+        btnMaps: "Ver no Google Maps",
+        btnUnlock: "Desbloquear",
+        wrongCode: "Código incorreto",
         wifiNetLabel: "Rede Wi-Fi:",
         btnCopy: "Copiar",
+        wifiCopied: "✓ Copiada",
+        seeDetail: "Ver detalhe →",
+        tapDetail: "Toque para detalhe",
+        tabAll: "Todos",
+        tabDrinks: "Bebidas",
+        tabCamping: "Camping",
+        tabSnacks: "Snacks",
+        tabOther: "Outros",
         mapTitle: "Mapa e Como Chegar",
-        stkBtn: "Reservar"
+        fabLabel: "Contato e reserva",
+        stkCalc: "Cotar",
+        stkBtn: "Reservar",
+        nightSing: "1 noite",
+        nightPlur: "noites"
+      },
+      de: {
+        navLocationSub: "Caraz · 24h",
+        weatherLoading: "Lädt...",
+        weatherBtnMore: "· 3 Tage",
+        weatherTipRain: "Regenjacke mitnehmen",
+        weatherTipSun: "Ideal zum Campen",
+        weatherDays: ["Heute", "Morgen", "Übermorgen"],
+        weatherRainLbl: "Regen",
+        langLabel: "Sprache",
+        navCodeText: "Guide / Code",
+        badge24h: "24-Stunden-Rezeption",
+        heroTitleStart: "Ihr komfortabler & sicherer Aufenthalt in",
+        btnOpenCalc: "Aufenthalt berechnen",
+        btnWhatsappDir: "WhatsApp",
+        hubRooms: "Zimmer",
+        hubBreakfast: "Frühstück",
+        hubTours: "Touren",
+        hubPlaces: "Sehenswürdigkeiten",
+        hubGear: "Ausrüstung",
+        hubDeco: "Dekoration",
+        titleRooms: "Unsere Zimmer",
+        breakfastTitle: "Frühstückskarte",
+        toursTitle: "Touren ab Hostal Kactus",
+        placesTitle: "Was es bei Caraz zu sehen gibt",
+        gearTitle: "Camping- & Trekking-Ausrüstung",
+        btnMaps: "Auf Google Maps öffnen",
+        btnUnlock: "Entsperren",
+        wrongCode: "Falscher Code",
+        wifiNetLabel: "WLAN-Name:",
+        btnCopy: "Kopieren",
+        wifiCopied: "✓ Kopiert",
+        seeDetail: "Details →",
+        tapDetail: "Tippen für Details",
+        tabAll: "Alle",
+        tabDrinks: "Getränke",
+        tabCamping: "Camping",
+        tabSnacks: "Snacks",
+        tabOther: "Sonstiges",
+        mapTitle: "Karte & Anfahrt",
+        fabLabel: "Kontakt & buchen",
+        stkBtn: "Buchen",
+        nightSing: "1 Nacht",
+        nightPlur: "Nächte"
+      },
+      ru: {
+        navLocationSub: "Карас · 24ч",
+        weatherLoading: "Загрузка...",
+        weatherBtnMore: "· 3 дня",
+        weatherTipRain: "Возьмите дождевик",
+        weatherTipSun: "Отлично для кемпинга",
+        weatherDays: ["Сегодня", "Завтра", "Послезавтра"],
+        weatherRainLbl: "Дождь",
+        langLabel: "Язык",
+        navCodeText: "Гид / Код",
+        badge24h: "Ресепшн 24 часа",
+        heroTitleStart: "Комфортный и безопасный отдых в",
+        btnOpenCalc: "Рассчитать проживание",
+        btnWhatsappDir: "WhatsApp",
+        hubRooms: "Номера",
+        hubBreakfast: "Завтраки",
+        hubTours: "Туры",
+        hubPlaces: "Что посмотреть",
+        hubGear: "Снаряжение",
+        hubDeco: "Декор",
+        titleRooms: "Наши номера",
+        breakfastTitle: "Меню завтраков",
+        toursTitle: "Туры из Hostal Kactus",
+        placesTitle: "Что посмотреть рядом с Карасом",
+        gearTitle: "Аренда снаряжения для кемпинга",
+        btnMaps: "Открыть в Google Картах",
+        btnUnlock: "Открыть",
+        wrongCode: "Неверный код",
+        wifiNetLabel: "Сеть Wi-Fi:",
+        btnCopy: "Копировать",
+        wifiCopied: "✓ Скопировано",
+        seeDetail: "Подробнее →",
+        tapDetail: "Нажмите для деталей",
+        tabAll: "Все",
+        tabDrinks: "Напитки",
+        tabCamping: "Кемпинг",
+        tabSnacks: "Снеки",
+        tabOther: "Другое",
+        mapTitle: "Карта и как добраться",
+        fabLabel: "Связаться и забронировать",
+        stkBtn: "Бронь",
+        nightSing: "1 ночь",
+        nightPlur: "ночей"
       }
     };
+
+    const t = (key) => (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : (I18N.es[key] || key);
 
     const roomGalleries = {
       eco: ['economica.jpeg'],
@@ -1227,7 +1678,7 @@
           <div class="min-w-0 flex-1">
             <div class="font-extrabold text-slate-900 text-sm leading-snug truncate">${tile.title}</div>
             <div class="text-[11px] text-slate-600 mt-0.5 truncate">${tile.short}</div>
-            <div class="text-[10px] font-bold text-emerald-700 mt-1">Ver detalle →</div>
+            <div class="text-[10px] font-bold text-emerald-700 mt-1">${t('seeDetail')}</div>
           </div>
         </button>
       `).join('');
@@ -1255,7 +1706,7 @@
             <div class="lux-sq ${item.sq}"><i class="fas ${item.icon}"></i></div>
             <div class="min-w-0">
               <div class="font-extrabold text-slate-900 text-xs sm:text-sm truncate">${item.name}</div>
-              <div class="text-[10px] text-slate-600 mt-0.5">Tocar para detalle / pedir</div>
+              <div class="text-[10px] text-slate-600 mt-0.5">${t('tapDetail')}</div>
             </div>
           </div>
           <span class="bg-slate-900 text-amber-300 font-black text-[11px] px-2.5 py-1 rounded-xl shrink-0">${item.price}</span>
@@ -1301,37 +1752,49 @@
       renderCatalog();
     }
 
+    let cachedWeatherData = null;
+    function renderWeatherUI() {
+      if (!cachedWeatherData) return;
+      const d = cachedWeatherData;
+      const temp = Math.round(d.current_weather.temperature);
+      const daily = d.daily;
+      const rain0 = daily.precipitation_probability_max[0] || 0;
+      const isRain = rain0 >= 50 || (daily.weathercode[0] >= 51 && daily.weathercode[0] <= 99);
+      const icon = isRain ? 'fa-cloud-rain' : 'fa-sun';
+      document.getElementById('navWeatherTemp').textContent = `Caraz · ${temp}°C`;
+      document.getElementById('navWeatherTip').textContent = isRain ? t('weatherTipRain') : t('weatherTipSun');
+      document.getElementById('navWeatherIcon').className = `fas ${icon}`;
+      document.getElementById('modalWeatherIcon').className = `fas ${icon}`;
+      document.getElementById('weatherAdviceBox').innerHTML = isRain ? t('weatherAdvRain') : t('weatherAdvSun');
+      const labels = Array.isArray(I18N[currentLang]?.weatherDays) ? I18N[currentLang].weatherDays : I18N.es.weatherDays;
+      document.getElementById('weatherForecastGrid').innerHTML = [0, 1, 2].map(i => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1">
+          <div class="font-extrabold text-slate-900">${labels[i]}</div>
+          <div class="font-black text-emerald-700">${Math.round(daily.temperature_2m_max[i])}° / <span class="text-slate-500">${Math.round(daily.temperature_2m_min[i])}°</span></div>
+          <div class="text-[10px] text-slate-500">${t('weatherRainLbl')}: ${daily.precipitation_probability_max[i] || 0}%</div>
+        </div>
+      `).join('');
+    }
+
     async function loadWeather3Days() {
       const url = 'https://api.open-meteo.com/v1/forecast?latitude=-9.0489&longitude=-77.8108&current_weather=true&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=America%2FLima';
       try {
         const r = await fetch(url);
-        const d = await r.json();
-        const temp = Math.round(d.current_weather.temperature);
-        const daily = d.daily;
-        const rain0 = daily.precipitation_probability_max[0] || 0;
-        const isRain = rain0 >= 50 || (daily.weathercode[0] >= 51 && daily.weathercode[0] <= 99);
-        const icon = isRain ? 'fa-cloud-rain' : 'fa-sun';
-        const tip = isRain ? 'Lleva impermeable' : 'Ideal para camping';
-
-        document.getElementById('navWeatherTemp').textContent = `Caraz · ${temp}°C`;
-        document.getElementById('navWeatherTip').textContent = tip;
-        document.getElementById('navWeatherIcon').className = `fas ${icon}`;
-        document.getElementById('modalWeatherIcon').className = `fas ${icon}`;
-        document.getElementById('weatherAdviceBox').innerHTML = `<strong>Hoy:</strong> ${isRain ? 'Probabilidad de lluvia, protege tu equipo.' : 'Buen pronóstico para tours y miradores.'}`;
-        const labels = ['Hoy', 'Mañana', 'Pasado'];
-        document.getElementById('weatherForecastGrid').innerHTML = [0, 1, 2].map(i => `
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1">
-            <div class="font-extrabold text-slate-900">${labels[i]}</div>
-            <div class="font-black text-emerald-700">${Math.round(daily.temperature_2m_max[i])}° / <span class="text-slate-500">${Math.round(daily.temperature_2m_min[i])}°</span></div>
-            <div class="text-[10px] text-slate-500">Lluvia: ${daily.precipitation_probability_max[i] || 0}%</div>
-          </div>
-        `).join('');
+        cachedWeatherData = await r.json();
+        renderWeatherUI();
       } catch {
         document.getElementById('navWeatherTemp').textContent = 'Caraz · 2,256m';
       }
     }
 
     document.addEventListener("DOMContentLoaded", function() {
+      const decoMsg = encodeURIComponent("Hola, vi su servicio afiliado de decoraciones en Hostal Kactus y quiero consultar precios, diseños y opciones de personalización.");
+      const decoHref = `https://api.whatsapp.com/send?phone=${DECORATIONS_WHATSAPP}&text=${decoMsg}`;
+      const d1 = document.getElementById('decoWaLink');
+      const d2 = document.getElementById('decoModalWaLink');
+      if (d1) d1.href = decoHref;
+      if (d2) d2.href = decoHref;
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
       }, { threshold: 0.1 });
@@ -1379,6 +1842,7 @@
       const pass = document.getElementById('wifiPassValue').textContent;
       navigator.clipboard.writeText(pass).then(() => {
         const toast = document.getElementById('wifiCopiedToast');
+        toast.textContent = t('wifiCopied');
         toast.classList.remove('hidden');
         setTimeout(() => toast.classList.add('hidden'), 2000);
       });
@@ -1428,7 +1892,7 @@
         const diff = Math.ceil((d2 - d1) / 86400000);
         if (diff > 0) nights = diff;
       }
-      const nLabel = nights === 1 ? '1 noche' : `${nights} noches`;
+      const nLabel = nights === 1 ? t('nightSing') : `${nights} ${t('nightPlur')}`;
       document.getElementById('calcNightsDisplay').value = nLabel;
       document.getElementById('totalPriceDisplay').innerText = `S/ ${(roomPrice * nights).toFixed(2)}`;
       const br = document.getElementById('totalBreakdownDisplay');
@@ -1443,7 +1907,11 @@
       const nightsDisplay = document.getElementById('calcNightsDisplay').value;
       const guests = document.getElementById('calcGuests').value;
       const totalPrice = document.getElementById('totalPriceDisplay').innerText;
-      openWa(`Hola Hostal Kactus 👋, deseo consultar disponibilidad / reservar:\n🛏️ ${roomName} (solo habitación)\n📅 ${checkin} → ${checkout} (${nightsDisplay})\n👥 ${guests} huésped(es)\n💰 Total estimado habitación: ${totalPrice}`);
+      openWa(`Hola Hostal Kactus 👋, deseo consultar disponibilidad / reservar:
+🛏️ ${roomName} (solo habitación)
+📅 ${checkin} → ${checkout} (${nightsDisplay})
+👥 ${guests} huésped(es)
+💰 Total estimado habitación: ${totalPrice}`);
     }
 
     function jumpToGuestGuide(sourceInputId) {
@@ -1465,7 +1933,7 @@
         inputEl.classList.add('animate-shake', 'border-red-500');
         setTimeout(() => inputEl.classList.remove('animate-shake', 'border-red-500'), 500);
         inputEl.value = '';
-        inputEl.placeholder = 'Código incorrecto';
+        inputEl.placeholder = t('wrongCode');
       }
     }
     function handleKey(e) { if (e.key === 'Enter') unlockGuide(); }
@@ -1485,12 +1953,15 @@
       const dict = I18N[lang] || I18N.es;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
+        if (dict[key] !== undefined) {
           el.innerHTML = dict[key];
-        } else if (I18N.es[key]) {
+        } else if (I18N.es[key] !== undefined) {
           el.innerHTML = I18N.es[key];
         }
       });
+      renderGuestTiles();
+      renderCatalog();
+      renderWeatherUI();
       calculateTotal();
     }
   </script>
