@@ -87,7 +87,7 @@
       box-shadow: 0 8px 18px -4px currentColor;
     }
 
-    #imageModal, #weatherModal, #detailModal {
+    #imageModal, #weatherModal, #detailModal, #decorationsModal {
       display: none;
       position: fixed;
       inset: 0;
@@ -295,7 +295,7 @@
         </a>
         <a href="#sec-tours" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
           <div class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-sky-500 to-emerald-400 shadow-sm group-hover:scale-105 transition">
-            <img src="paron-laguna.png" data-fallbacks='["paron.png","paron.jpg","lagunaparon2.png","mediana.png"]' onerror="handleImgFallback(this)" alt="Tours" class="w-full h-full object-cover rounded-full border-2 border-white">
+            <img src="paron-laguna.png" onerror="this.src='lagunaparon2.png'" alt="Tours" class="w-full h-full object-cover rounded-full border-2 border-white">
           </div>
           <span class="text-[11px] font-bold text-slate-700 text-center" data-i18n="hubTours">Tours</span>
         </a>
@@ -310,6 +310,10 @@
         <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
           <div class="w-14 h-14 rounded-full bg-sky-100 border-2 border-sky-400 text-sky-700 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-car"></i></div>
           <span class="text-[11px] font-bold text-sky-800 text-center">Carwash</span>
+        </a>
+        <a href="#sec-aliados" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
+          <div class="w-14 h-14 rounded-full bg-rose-100 border-2 border-rose-300 text-rose-600 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-wand-magic-sparkles"></i></div>
+          <span class="text-[11px] font-bold text-rose-800 text-center">Decoraciones</span>
         </a>
         <a href="#sec-vip" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
           <div class="w-14 h-14 rounded-full bg-slate-900 border-2 border-emerald-400 text-amber-300 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-key"></i></div>
@@ -355,7 +359,7 @@
                 </div>
                 <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 space-y-1">
                   <div class="font-extrabold text-amber-900 uppercase tracking-wide text-[10px]" data-i18n="extTitle">➕ Opcionales (consultar)</div>
-                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 7 a S/ 18)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
+                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 5 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
                 </div>
               </div>
             </div>
@@ -389,7 +393,7 @@
                 </div>
                 <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 space-y-1">
                   <div class="font-extrabold text-amber-900 uppercase tracking-wide text-[10px]" data-i18n="extTitle">➕ Opcionales (consultar)</div>
-                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 7 a S/ 18)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
+                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 5 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
                 </div>
               </div>
             </div>
@@ -402,30 +406,12 @@
       </div>
     </section>
 
-    <!-- ATENCIÓN AL HUÉSPED CON JASHIRA -->
-    <section id="sec-jashira" class="reveal">
-      <div class="app-card p-6 sm:p-7 bg-gradient-to-br from-emerald-50 via-white to-teal-50 border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-5">
-        <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center text-2xl font-black shadow-lg shrink-0">J</div>
-          <div class="space-y-1">
-            <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full" data-i18n="jashiraBadge">Atención Personalizada</span>
-            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900" data-i18n="jashiraTitle">Te atiende Jashira en recepción</h2>
-            <p class="text-xs text-slate-600 max-w-xl leading-relaxed" data-i18n="jashiraDesc">Jashira te ayuda con tu check-in, coordinación de desayunos, recomendaciones locales en Caraz, lavandería y cualquier consulta durante tu estadía.</p>
-          </div>
-        </div>
-        <button type="button" onclick="openWa('Hola Jashira 👋, te escribo desde la web de Hostal Kactus para una consulta sobre mi estadía.')" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-3 rounded-2xl text-xs shadow-md flex items-center gap-2 transition cursor-pointer">
-          <i class="fab fa-whatsapp text-base"></i>
-          <span data-i18n="jashiraBtn">Escribir a Jashira</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- BANNER CARWASH KACTUS -->
-    <section class="reveal">
+    <!-- SERVICIOS AFILIADOS (CARWASH KACTUS + DECORACIONES DE JASHIRA) -->
+    <section id="sec-aliados" class="scroll-mt-20 reveal space-y-5">
       <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-900 via-cyan-800 to-emerald-900 text-white p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-2 max-w-xl text-center md:text-left">
           <span class="inline-flex items-center gap-1.5 bg-sky-400/20 border border-sky-300/40 text-sky-200 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="carwashBadge">
-            <i class="fas fa-sparkles"></i> Servicio Aliado · Caraz
+            <i class="fas fa-sparkles"></i> Servicio Afiliado · Caraz
           </span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight" data-i18n="carwashTitle">¿Vienes en auto, moto o combi?</h2>
           <p class="text-sky-100 text-xs sm:text-sm leading-relaxed" data-i18n="carwashDesc">
@@ -437,6 +423,56 @@
           <span data-i18n="carwashBtn">Lava tu vehículo con nosotros</span>
           <i class="fas fa-arrow-right text-xs"></i>
         </a>
+      </div>
+
+      <!-- SERVICIO AFILIADO: DECORACIONES ESPECIALES (SOLO ESTE BOTÓN USA EL CELULAR DE JASHIRA) -->
+      <div class="app-card overflow-hidden border-rose-200 bg-gradient-to-br from-rose-50/60 via-white to-amber-50/50">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-5 relative min-h-[240px] bg-slate-900 cursor-pointer group" onclick="openDecorationsModal()">
+            <img
+              src="WhatsApp%20Image%202027-01-01%20at%2010.10.25%20AM.jpeg"
+              data-fallbacks='["WhatsApp Image 2027-01-01 at 10.10.25 AM.jpeg","WhatsApp Image 2027-01-01 at 10.11.27 AM.jpeg","mediana.png"]'
+              onerror="handleImgFallback(this)"
+              alt="Decoraciones especiales para habitaciones - Servicio afiliado"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">
+              Servicio Afiliado · Caraz
+            </span>
+            <span class="absolute bottom-3 left-3 bg-black/65 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1.5 rounded-xl">
+              <i class="fas fa-images mr-1 text-amber-300"></i> Ver 4 fotos de decoraciones
+            </span>
+          </div>
+
+          <div class="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-rose-100 text-rose-800 text-[10px] font-black uppercase px-2.5 py-1 rounded-full">
+                  <i class="fas fa-heart mr-1"></i> Decoraciones Personalizadas
+                </span>
+                <span class="text-[11px] font-semibold text-slate-500">Coordinación externa (no recepción)</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-slate-900">
+                Decoraciones para cumpleaños, aniversarios y sorpresas
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Haz de tu estancia un momento inolvidable. Servicio afiliado de decoraciones especiales para cumpleaños, aniversarios, sorpresas románticas y otras ocasiones especiales. Consulta precios, diseños y opciones de personalización directamente por su WhatsApp.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button type="button" onclick="openDecorationsModal()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                <i class="fas fa-images"></i>
+                <span>Ver fotos de decoraciones</span>
+              </button>
+              <button type="button" onclick="sendDecorationsWhatsApp()" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+                <i class="fab fa-whatsapp text-lg"></i>
+                <span>WhatsApp Decoraciones (+51 987 476 116)</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -450,30 +486,22 @@
             <p class="text-xs text-slate-600" data-i18n="breakfastSub">Solicítalos en recepción la noche anterior para salir temprano a tu aventura.</p>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex justify-between items-start gap-3">
             <div><h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf1Title">Desayuno Mochilero</h3><p class="text-xs text-slate-600 mt-0.5" data-i18n="bf1Desc">2 panes con huevo y jamonada + café caliente.</p></div>
-            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 7.00</span>
+            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 5.00</span>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex justify-between items-start gap-3">
             <div><h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf2Title">Desayuno Continental</h3><p class="text-xs text-slate-600 mt-0.5" data-i18n="bf2Desc">1 huevo frito, mantequilla, mermelada, jugo, café y 3 panes.</p></div>
-            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 12.00</span>
+            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 10.00</span>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex justify-between items-start gap-3">
             <div><h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf3Title">Desayuno Americano</h3><p class="text-xs text-slate-600 mt-0.5" data-i18n="bf3Desc">3 panes, jugo, café y 3 huevos revueltos con jamonada.</p></div>
-            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 12.00</span>
+            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 10.00</span>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex justify-between items-start gap-3">
             <div><h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf4Title">Desayuno Royal</h3><p class="text-xs text-slate-600 mt-0.5" data-i18n="bf4Desc">Lomo saltado (sin arroz), 3 panes, jugo y café.</p></div>
             <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 15.00</span>
-          </div>
-          <div class="bg-gradient-to-br from-amber-50 to-white p-4 rounded-2xl border-2 border-amber-300 shadow-sm flex justify-between items-start gap-3 sm:col-span-2">
-            <div>
-              <span class="inline-block text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded-full mb-1" data-i18n="bf5Badge">Especial de la casa</span>
-              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf5Title">Desayuno Criollo</h3>
-              <p class="text-xs text-slate-700 mt-0.5 leading-relaxed" data-i18n="bf5Desc">3 panes con jamón serrano acompañado con salsa criolla de cebolla, limón y cilantro, 1 café y 1 vaso de jugo de papaya.</p>
-            </div>
-            <span class="font-black text-amber-900 text-sm bg-amber-200 px-3 py-1.5 rounded-xl border border-amber-300 shrink-0">S/ 18.00</span>
           </div>
         </div>
       </div>
@@ -491,8 +519,8 @@
           <div class="relative h-52 bg-slate-900 overflow-hidden" id="pubCarousel1">
             <span class="absolute top-3 left-3 z-20 bg-emerald-600 text-white text-[10px] font-black px-3 py-1 rounded-full">IMPERDIBLE</span>
             <div class="carousel-slide w-full h-full flex">
-              <img src="paron-laguna.png" data-fallbacks='["paron.png","paron.jpg","Paron.png","Paron.jpg","laguna-paron.png","laguna_paron.png","lagunaparon2.png","mediana.png"]' onerror="handleImgFallback(this)" alt="Laguna Parón 1" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
-              <img src="lagunaparon2.png" data-fallbacks='["paron-laguna.png","paron.png","paron.jpg","laguna-paron.png","mediana.png"]' onerror="handleImgFallback(this)" alt="Laguna Parón 2" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
+              <img src="paron-laguna.png" data-fallbacks='["lagunaparon2.png","mediana.png"]' onerror="handleImgFallback(this)" alt="Laguna Parón 1" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
+              <img src="lagunaparon2.png" data-fallbacks='["paron-laguna.png","mediana.png"]' onerror="handleImgFallback(this)" alt="Laguna Parón 2" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
             </div>
             <button type="button" aria-label="Anterior" onclick="moveSlide('pubCarousel1', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center z-10 cursor-pointer"><i class="fas fa-chevron-left text-xs"></i></button>
             <button type="button" aria-label="Siguiente" onclick="moveSlide('pubCarousel1', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center z-10 cursor-pointer"><i class="fas fa-chevron-right text-xs"></i></button>
@@ -830,6 +858,49 @@
     </div>
   </div>
 
+  <!-- MODAL GALERÍA DE DECORACIONES (SERVICIO AFILIADO) -->
+  <div id="decorationsModal" onclick="if(event.target === this) closeDecorationsModal()">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl space-y-4 relative text-slate-800 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <span class="bg-rose-100 text-rose-800 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">Servicio Afiliado · Decoraciones</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">Diseños disponibles para tu habitación</h3>
+          <p class="text-xs text-slate-600 mt-0.5">La primera imagen es el diseño principal. Coordina precios y personalización directamente por WhatsApp.</p>
+        </div>
+        <button type="button" onclick="closeDecorationsModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 w-9 h-9 rounded-full font-bold text-sm cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <figure class="rounded-2xl overflow-hidden border-2 border-rose-500 bg-slate-900 cursor-pointer" onclick="openModal(encodeURI('WhatsApp Image 2027-01-01 at 10.10.25 AM.jpeg'))">
+          <img src="WhatsApp%20Image%202027-01-01%20at%2010.10.25%20AM.jpeg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.10.25 AM.jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración principal" class="w-full h-52 object-cover">
+          <figcaption class="bg-rose-600 text-white text-[11px] font-extrabold px-3 py-1.5">★ Diseño principal</figcaption>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal(encodeURI('WhatsApp Image 2027-01-01 at 10.11.27 AM.jpeg'))">
+          <img src="WhatsApp%20Image%202027-01-01%20at%2010.11.27 AM.jpeg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM.jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 2" class="w-full h-52 object-cover">
+          <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5">Opción 2</figcaption>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal(encodeURI('WhatsApp Image 2027-01-01 at 10.11.27 AM (1).jpeg'))">
+          <img src="WhatsApp%20Image%202027-01-01%20at%2010.11.27%20AM%20(1).jpeg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM (1).jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 3" class="w-full h-52 object-cover">
+          <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5">Opción 3</figcaption>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal(encodeURI('WhatsApp Image 2027-01-01 at 10.11.27 AM (2).jpeg'))">
+          <img src="WhatsApp%20Image%202027-01-01%20at%2010.11.27%20AM%20(2).jpeg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM (2).jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 4" class="w-full h-52 object-cover">
+          <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5">Opción 4</figcaption>
+        </figure>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <p class="text-xs text-slate-600">
+          ✨ Cada ocasión especial merece un detalle único. Consulta precios, diseños y opciones de personalización.
+        </p>
+        <button type="button" onclick="sendDecorationsWhatsApp()" class="w-full sm:w-auto shrink-0 bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-5 py-3 rounded-2xl text-xs flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fab fa-whatsapp text-base"></i>
+          <span>Consultar por WhatsApp (+51 987 476 116)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL DETALLE GRANDE (NORMAS, EMERGENCIAS, SALIDA O ÍTEMS) -->
   <div id="detailModal" onclick="if(event.target === this) closeDetailModal()">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 relative text-slate-800">
@@ -876,13 +947,14 @@
   <div id="imageModal" onclick="if(event.target === this) closeModal()">
     <button type="button" onclick="closeModal()" class="absolute top-5 right-5 bg-white/15 text-white w-10 h-10 rounded-full flex items-center justify-center text-lg cursor-pointer">✕</button>
     <button type="button" id="modalPrev" onclick="stepModal(-1)" class="hidden absolute left-4 bg-white/15 text-white w-10 h-8 rounded-full items-center justify-center cursor-pointer"><i class="fas fa-chevron-left"></i></button>
-    <img id="modalImg" src="" alt="Vista ampliada" onerror="this.onerror=null;this.src='mediana.png';" class="max-h-[82vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl">
+    <img id="modalImg" src="" alt="Vista ampliada" class="max-h-[82vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl">
     <button type="button" id="modalNext" onclick="stepModal(1)" class="hidden absolute right-4 bg-white/15 text-white w-10 h-8 rounded-full items-center justify-center cursor-pointer"><i class="fas fa-chevron-right"></i></button>
     <div id="modalCounter" class="hidden absolute bottom-6 text-white/80 text-xs font-bold bg-black/50 px-3 py-1 rounded-full"></div>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = "51916451030";
+    const DECORATIONS_WHATSAPP = "51987476116";
     const GUEST_PIN = "301298";
 
     let currentLang = 'es';
@@ -893,91 +965,6 @@
     const roomGalleries = {
       eco: ['economica.jpeg'],
       med: ['mediana.png', 'mediana1.jpg', 'mediana2.png']
-    };
-
-    const translations = {
-      es: {
-        navLocationSub: "Caraz · 24h", langLabel: "Idioma", navCodeText: "Guía / Clave",
-        badgeBooking: "Fabuloso · Booking.com", badge24h: "Atención 24 horas",
-        heroTitleStart: "Tu descanso cómodo, seguro y completo en",
-        heroSubtitle: "Habitaciones acogedoras con baño privado, agua caliente 24/7, cochera gratis y la mejor ubicación para explorar la Cordillera Blanca.",
-        btnOpenCalc: "Armar mi Estadía / Cotizar", btnWhatsappDir: "Consultar por WhatsApp", btnCarwashCta: "¡Lava tu vehículo aquí!",
-        heroCardTag: "Huéspedes", heroCardTitle: "Consulta normas del hostal, precios y más servicios",
-        heroCardDesc: "Ingresa el código que te entregamos en recepción o al escanear el QR de tu habitación.", heroCardBtn: "Entrar",
-        jashiraBadge: "Atención Personalizada", jashiraTitle: "Te atiende Jashira en recepción",
-        jashiraDesc: "Jashira te ayuda con tu check-in, coordinación de desayunos, recomendaciones locales en Caraz, lavandería y cualquier consulta durante tu estadía.",
-        jashiraBtn: "Escribir a Jashira",
-        breakfastTitle: "Carta de Desayunos (Adicional)", breakfastSub: "Solicítalos en recepción la noche anterior para salir temprano a tu aventura.",
-        bf1Title: "Desayuno Mochilero", bf1Desc: "2 panes con huevo y jamonada + café caliente.",
-        bf2Title: "Desayuno Continental", bf2Desc: "1 huevo frito, mantequilla, mermelada, jugo, café y 3 panes.",
-        bf3Title: "Desayuno Americano", bf3Desc: "3 panes, jugo, café y 3 huevos revueltos con jamonada.",
-        bf4Title: "Desayuno Royal", bf4Desc: "Lomo saltado (sin arroz), 3 panes, jugo y café.",
-        bf5Badge: "Especial de la casa", bf5Title: "Desayuno Criollo",
-        bf5Desc: "3 panes con jamón serrano acompañado con salsa criolla de cebolla, limón y cilantro, 1 café y 1 vaso de jugo de papaya.",
-        extList: "• Desayuno (S/ 7 a S/ 18)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking",
-        hubRooms: "Habitaciones", hubBreakfast: "Desayunos", hubTours: "Tours", hubPlaces: "Qué ver", hubGear: "Equipos", hubWifi: "Guía / Clave",
-        titleRooms: "Nuestras Habitaciones", fabLabel: "Contacta y reserva", stkFrom: "Solo habitación desde", stkCalc: "Cotizar", stkBtn: "Reservar"
-      },
-      en: {
-        navLocationSub: "Caraz · 24h", langLabel: "Language", navCodeText: "Guide / Code",
-        badgeBooking: "Fabulous · Booking.com", badge24h: "24-hour desk",
-        heroTitleStart: "Your comfortable, safe and complete rest in",
-        heroSubtitle: "Cozy rooms with private bathroom, 24/7 hot water, free parking and the best location to explore the Cordillera Blanca.",
-        btnOpenCalc: "Plan my Stay / Quote", btnWhatsappDir: "Chat on WhatsApp", btnCarwashCta: "Wash your vehicle here!",
-        heroCardTag: "Guests", heroCardTitle: "Check hostel rules, prices and extra services",
-        heroCardDesc: "Enter the code we gave you at reception or by scanning the QR in your room.", heroCardBtn: "Enter",
-        jashiraBadge: "Personal Attention", jashiraTitle: "Jashira assists you at reception",
-        jashiraDesc: "Jashira helps with check-in, breakfast orders, local Caraz tips, laundry and any question during your stay.",
-        jashiraBtn: "Message Jashira",
-        breakfastTitle: "Breakfast Menu (Add-on)", breakfastSub: "Order at reception the night before so you can leave early for your adventure.",
-        bf1Title: "Backpacker Breakfast", bf1Desc: "2 rolls with egg and ham + hot coffee.",
-        bf2Title: "Continental Breakfast", bf2Desc: "1 fried egg, butter, jam, juice, coffee and 3 rolls.",
-        bf3Title: "American Breakfast", bf3Desc: "3 rolls, juice, coffee and 3 scrambled eggs with ham.",
-        bf4Title: "Royal Breakfast", bf4Desc: "Lomo saltado (no rice), 3 rolls, juice and coffee.",
-        bf5Badge: "House special", bf5Title: "Criollo Breakfast",
-        bf5Desc: "3 rolls with cured jamón serrano served with criolla salsa (onion, lime and cilantro), 1 coffee and 1 glass of papaya juice.",
-        extList: "• Breakfast (S/ 7 to S/ 18)<br>• Laundry (S/ 4.50 / kg)<br>• Tours & trekking gear",
-        hubRooms: "Rooms", hubBreakfast: "Breakfast", hubTours: "Tours", hubPlaces: "Sights", hubGear: "Gear", hubWifi: "Guide / Code",
-        titleRooms: "Our Rooms", fabLabel: "Contact & book", stkFrom: "Room only from", stkCalc: "Quote", stkBtn: "Book"
-      },
-      fr: {
-        langLabel: "Langue", navCodeText: "Guide / Code", jashiraBadge: "Accueil Personnalisé", jashiraTitle: "Jashira vous accueille à la réception",
-        jashiraBtn: "Écrire à Jashira", breakfastTitle: "Menu Petit-déjeuner (En supplément)",
-        bf5Badge: "Spécialité maison", bf5Title: "Petit-déjeuner Criollo",
-        bf5Desc: "3 petits pains au jamón serrano avec salsa criolla (oignon, citron vert et coriandre), 1 café et 1 verre de jus de papaye.",
-        hubRooms: "Chambres", hubBreakfast: "Déjeuners", hubTours: "Tours", hubPlaces: "À voir", hubGear: "Équipement", hubWifi: "Guide / Code"
-      },
-      de: {
-        langLabel: "Sprache", navCodeText: "Guide / Code", jashiraBadge: "Persönlicher Service", jashiraTitle: "Jashira betreut Sie an der Rezeption",
-        jashiraBtn: "Jashira schreiben", breakfastTitle: "Frühstückskarte (Zusätzlich)",
-        bf5Badge: "Hausspezialität", bf5Title: "Criollo-Frühstück",
-        bf5Desc: "3 Brötchen mit Jamón Serrano und Salsa Criolla (Zwiebel, Limette & Koriander), 1 Kaffee und 1 Glas Papayasaft.",
-        hubRooms: "Zimmer", hubBreakfast: "Frühstück", hubTours: "Touren", hubPlaces: "Sehen", hubGear: "Ausrüstung", hubWifi: "Guide / Code"
-      },
-      pt: {
-        langLabel: "Idioma", navCodeText: "Guia / Código", jashiraBadge: "Atendimento Personalizado", jashiraTitle: "Jashira atende você na recepção",
-        jashiraBtn: "Falar com Jashira", breakfastTitle: "Cardápio de Café da Manhã (Adicional)",
-        bf5Badge: "Especial da casa", bf5Title: "Café da Manhã Criollo",
-        bf5Desc: "3 pães com jamón serrano acompanhados de salsa criolla (cebola, limão e coentro), 1 café e 1 copo de suco de mamão.",
-        hubRooms: "Quartos", hubBreakfast: "Café", hubTours: "Tours", hubPlaces: "Ver", hubGear: "Equip.", hubWifi: "Guia / Código"
-      },
-      zh: {
-        langLabel: "语言", navCodeText: "指南/密码", jashiraBadge: "贴心接待", jashiraTitle: "前台 Jashira 为您服务",
-        jashiraBtn: "联系 Jashira", breakfastTitle: "早餐菜单（另点）",
-        bf5Badge: "本店特色", bf5Title: "秘鲁风味早餐 (Criollo)",
-        bf5Desc: "3个塞拉诺火腿面包配秘鲁凉拌洋葱酱（洋葱、青柠、香菜）、1杯咖啡和1杯木瓜汁。",
-        hubRooms: "客房", hubBreakfast: "早餐", hubTours: "行程", hubPlaces: "景点", hubGear: "装备", hubWifi: "指南"
-      },
-      cs: {
-        langLabel: "Jazyk", navCodeText: "Průvodce", jashiraTitle: "Na recepci se o vás postará Jashira",
-        jashiraBtn: "Napsat Jashiře", breakfastTitle: "Snídaňové menu (navíc)",
-        bf5Badge: "Specialita domu", bf5Title: "Snídaně Criollo"
-      },
-      ru: {
-        langLabel: "Язык", navCodeText: "Гид / Код", jashiraTitle: "На ресепшене вас встретит Jashira",
-        jashiraBtn: "Написать Jashira", breakfastTitle: "Меню завтраков (дополнительно)",
-        bf5Badge: "Фирменное", bf5Title: "Завтрак Criollo"
-      }
     };
 
     function handleImgFallback(img) {
@@ -1090,6 +1077,8 @@
     }
 
     function closeDetailModal() { document.getElementById('detailModal').style.display = 'none'; }
+    function openDecorationsModal() { document.getElementById('decorationsModal').style.display = 'flex'; }
+    function closeDecorationsModal() { document.getElementById('decorationsModal').style.display = 'none'; }
 
     function filterCatalog(cat) {
       currentCatalogCat = cat;
@@ -1158,7 +1147,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeModal(); closeWeatherModal(); closeDetailModal(); }
+      if (e.key === 'Escape') { closeModal(); closeWeatherModal(); closeDetailModal(); closeDecorationsModal(); }
     });
 
     function openWeatherModal() { document.getElementById('weatherModal').style.display = 'flex'; }
@@ -1193,6 +1182,10 @@
     }
 
     function openWa(msg) { window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); }
+    function sendDecorationsWhatsApp() {
+      const msg = "Hola, vi su servicio afiliado de decoraciones en Hostal Kactus y quiero consultar precios, diseños y opciones de personalización.";
+      window.open(`https://wa.me/${DECORATIONS_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
     function sendGlobalWhatsApp() { openWa("Hola Hostal Kactus 👋, quisiera consultar disponibilidad o reservar."); }
     function sendTourWhatsApp(tourKey) { openWa(`Hola Hostal Kactus 👋, deseo consultar por el tour a ${tourKey === 'paron' ? 'Laguna Parón' : 'Laguna 69'}.`); }
     function askGear(item) { openWa(`Hola Hostal Kactus 👋, quisiera consultar disponibilidad y tarifa para alquilar: ${item}.`); }
@@ -1271,14 +1264,6 @@
       });
       const activeBtn = document.getElementById(`btn-${lang}`);
       if (activeBtn) { activeBtn.classList.add('bg-emerald-700', 'text-white'); activeBtn.classList.remove('text-slate-700'); }
-
-      const dict = translations[lang] || translations.es;
-      const fallback = translations.es;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        const val = dict[key] !== undefined ? dict[key] : fallback[key];
-        if (val !== undefined) el.innerHTML = val;
-      });
       calculateTotal();
     }
   </script>
