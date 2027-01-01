@@ -168,7 +168,7 @@
         <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-slate-700 hover:text-slate-950 shrink-0 transition" id="btn-ru" onclick="changeLanguage('ru')"><img src="https://flagcdn.com/w40/ru.png" alt="RU" class="w-4 h-3 object-cover rounded-sm"><span>RU</span></button>
       </div>
 
-      <a href="?acceso=vip#sec-vip" class="hidden sm:flex bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-2 rounded-2xl text-[11px] font-bold items-center gap-1.5 shrink-0 border border-emerald-200 transition">
+      <a href="#sec-vip" class="hidden sm:flex bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-2 rounded-2xl text-[11px] font-bold items-center gap-1.5 shrink-0 border border-emerald-200 transition">
         <i class="fas fa-key text-emerald-600"></i>
         <span data-i18n="navCodeText">Guía / Clave</span>
       </a>
@@ -222,7 +222,7 @@
         </div>
       </div>
 
-      <!-- TARJETA BLANCA ELEGANTE DE ACCESO A NORMAS Y SERVICIOS -->
+      <!-- TARJETA BLANCA DE ACCESO EXCLUSIVO POR CÓDIGO -->
       <aside class="lg:col-span-4">
         <div class="bg-white text-slate-800 rounded-3xl p-5 shadow-2xl border-2 border-white/90 space-y-4">
           <div class="flex items-start gap-3">
@@ -236,18 +236,13 @@
           </div>
 
           <p class="text-xs text-slate-600 leading-relaxed" data-i18n="heroCardDesc">
-            Acá ingresa tu código brindado en recepción o abre el enlace de acceso directo para entrar a la zona privada.
+            Ingresa el código que te entregamos en recepción o al escanear el QR de tu habitación.
           </p>
 
           <div class="flex gap-2">
             <input type="password" id="heroCodeInput" placeholder="ej. 1234" onkeypress="if(event.key==='Enter') jumpToGuestGuide('heroCodeInput')" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <button type="button" onclick="jumpToGuestGuide('heroCodeInput')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold px-4 py-2.5 rounded-2xl text-xs shrink-0 cursor-pointer transition" data-i18n="heroCardBtn">Entrar</button>
           </div>
-
-          <a href="?acceso=vip#sec-vip" class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-2xl text-[11px] transition">
-            <i class="fas fa-link text-emerald-700"></i>
-            <span data-i18n="heroCardLink">Enlace de acceso directo a zona privada</span>
-          </a>
         </div>
       </aside>
     </div>
@@ -342,7 +337,7 @@
           <div class="w-14 h-14 rounded-full bg-sky-100 border-2 border-sky-400 text-sky-700 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-car"></i></div>
           <span class="text-[11px] font-bold text-sky-800 text-center">Carwash</span>
         </a>
-        <a href="?acceso=vip#sec-vip" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
+        <a href="#sec-vip" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
           <div class="w-14 h-14 rounded-full bg-slate-900 border-2 border-emerald-400 text-amber-300 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-key"></i></div>
           <span class="text-[11px] font-bold text-slate-700 text-center" data-i18n="hubWifi">Guía / Clave</span>
         </a>
@@ -532,7 +527,7 @@
       </div>
     </section>
 
-    <!-- 4. LUGARES TURÍSTICOS DE CARAZ (INCLUYE RUTA DE LA FRESA Y LAGUNA PAMPACOCHA) -->
+    <!-- 4. LUGARES TURÍSTICOS DE CARAZ (CON TODAS LAS FOTOS SUBIDAS) -->
     <section id="sec-places" class="scroll-mt-20 space-y-6 reveal">
       <div class="text-center max-w-2xl mx-auto space-y-1.5">
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="placesTitle">Qué ver y probar cerca de Caraz</h2>
@@ -540,16 +535,16 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
-        <!-- Ruta de la Fresa & Laguna Pampacocha (Destacada con pampacocha.png) -->
+        <!-- Ruta de la Fresa & Laguna Pampacocha -->
         <div class="app-card overflow-hidden flex flex-col justify-between border-rose-300 lg:col-span-2">
           <div class="grid grid-cols-1 sm:grid-cols-12 h-full">
-            <div class="sm:col-span-5 relative min-h-[190px] bg-slate-900 text-white p-4 flex flex-col justify-between cursor-pointer" onclick="openModal('pampacocha.png')">
+            <div class="sm:col-span-5 relative min-h-[205px] bg-slate-900 text-white p-4 flex flex-col justify-between cursor-pointer" onclick="openModal('pampacocha.png')">
               <img src="pampacocha.png" alt="Laguna Pampacocha y Ruta de la Fresa" class="absolute inset-0 w-full h-full object-cover">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-              <span class="relative z-10 self-start bg-rose-500 text-white font-black text-[10px] px-2.5 py-1 rounded-full">🍓 RUTA FAVORITA</span>
+              <span class="relative z-10 self-start bg-rose-500 text-white font-black text-[10px] px-2.5 py-1 rounded-full" data-i18n="strawberryBadge">🍓 RUTA FAVORITA</span>
               <div class="relative z-10 bg-black/55 backdrop-blur-sm rounded-xl p-2.5 text-[11px]">
                 <div class="font-extrabold text-amber-300">Laguna Pampacocha</div>
-                <div class="text-rose-100 text-[10px]">Sube en colectivo · Baja caminando</div>
+                <div class="text-rose-100 text-[10px]" data-i18n="strawberryMini">Sube en colectivo · Baja caminando</div>
               </div>
             </div>
             <div class="sm:col-span-7 p-5 flex flex-col justify-between gap-3">
@@ -570,86 +565,132 @@
           </div>
         </div>
 
-        <div class="app-card p-5 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="bg-orange-100 text-orange-800 font-black text-[10px] px-2.5 py-1 rounded-full">🏺 Arqueología</span>
-              <span class="text-slate-500 font-bold"><i class="fas fa-walking mr-1"></i>~1 km · 15 min</span>
+        <!-- Tumshukayko -->
+        <div class="app-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-slate-900 overflow-hidden cursor-pointer" onclick="openModal('tumshukaiko.webp')">
+              <img src="tumshukaiko.webp" alt="Sitio Arqueológico de Tumshukayko" class="w-full h-full object-cover hover:scale-105 transition duration-500">
             </div>
-            <h3 class="font-extrabold text-slate-900 text-sm">Sitio Arqueológico de Tumshukayko</h3>
-            <p class="text-slate-600 leading-relaxed">Uno de los centros ceremoniales más antiguos del Callejón de Huaylas (anterior a Chavín). Muros escalonados con vistas al Huandoy.</p>
+            <div class="p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="bg-orange-100 text-orange-800 font-black text-[10px] px-2.5 py-1 rounded-full" data-i18n="pArchTag">🏺 Arqueología</span>
+                <span class="text-slate-500 font-bold"><i class="fas fa-walking mr-1"></i>~1 km · 15 min</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="pArchTitle">Sitio Arqueológico de Tumshukayko</h3>
+              <p class="text-slate-600 leading-relaxed" data-i18n="pArchDesc">Uno de los centros ceremoniales más antiguos del Callejón de Huaylas (anterior a Chavín). Muros escalonados con vistas al Huandoy.</p>
+            </div>
           </div>
-          <a href="https://maps.google.com/?q=Tumshukayko+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-orange-500 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
-          </a>
+          <div class="px-5 pb-5">
+            <a href="https://maps.google.com/?q=Tumshukayko+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-orange-500 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
+            </a>
+          </div>
         </div>
 
-        <div class="app-card p-5 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="bg-emerald-100 text-emerald-800 font-black text-[10px] px-2.5 py-1 rounded-full">🌿 Naturaleza</span>
-              <span class="text-slate-500 font-bold"><i class="fas fa-car mr-1"></i>~20 km · 45–60 min</span>
+        <!-- Winchus -->
+        <div class="app-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-slate-900 overflow-hidden cursor-pointer" onclick="openModal('winchus.jpg')">
+              <img src="winchus.jpg" alt="Mirador de Winchus y Puyas de Raimondi" class="w-full h-full object-cover hover:scale-105 transition duration-500">
             </div>
-            <h3 class="font-extrabold text-slate-900 text-sm">Mirador de Winchus y Puyas de Raimondi</h3>
-            <p class="text-slate-600 leading-relaxed">En la Cordillera Negra, con vista panorámica a la Cordillera Blanca y bosque de Puyas de Raimondi.</p>
+            <div class="p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="bg-emerald-100 text-emerald-800 font-black text-[10px] px-2.5 py-1 rounded-full" data-i18n="pNatTag">🌿 Naturaleza</span>
+                <span class="text-slate-500 font-bold"><i class="fas fa-car mr-1"></i>~20 km · 45–60 min</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="pNatTitle">Mirador de Winchus y Puyas de Raimondi</h3>
+              <p class="text-slate-600 leading-relaxed" data-i18n="pNatDesc">En la Cordillera Negra, con vista panorámica a la Cordillera Blanca y bosque de Puyas de Raimondi.</p>
+            </div>
           </div>
-          <a href="https://maps.google.com/?q=Mirador+de+Winchus+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
-          </a>
+          <div class="px-5 pb-5">
+            <a href="https://maps.google.com/?q=Mirador+de+Winchus+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
+            </a>
+          </div>
         </div>
 
-        <div class="app-card p-5 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="bg-sky-100 text-sky-800 font-black text-[10px] px-2.5 py-1 rounded-full">🌄 Mirador</span>
-              <span class="text-slate-500 font-bold"><i class="fas fa-car mr-1"></i>~6 km · 15–20 min</span>
+        <!-- Mirador Yanaico -->
+        <div class="app-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-slate-900 overflow-hidden cursor-pointer" onclick="openModal('mirador-natural-yanaico.jpg')">
+              <img src="mirador-natural-yanaico.jpg" alt="Mirador Natural de Yanaico" class="w-full h-full object-cover hover:scale-105 transition duration-500">
             </div>
-            <h3 class="font-extrabold text-slate-900 text-sm">Mirador Natural de Yanaico</h3>
-            <p class="text-slate-600 leading-relaxed">Ideal para el atardecer sobre el valle de Caraz, campos agrícolas y nevados.</p>
+            <div class="p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="bg-sky-100 text-sky-800 font-black text-[10px] px-2.5 py-1 rounded-full" data-i18n="pViewTag">🌄 Mirador</span>
+                <span class="text-slate-500 font-bold"><i class="fas fa-car mr-1"></i>~6 km · 15–20 min</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="pViewTitle">Mirador Natural de Yanaico</h3>
+              <p class="text-slate-600 leading-relaxed" data-i18n="pViewDesc">Ideal para el atardecer sobre el valle de Caraz, campos agrícolas y nevados.</p>
+            </div>
           </div>
-          <a href="https://maps.google.com/?q=Mirador+Yanaico+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
-          </a>
+          <div class="px-5 pb-5">
+            <a href="https://maps.google.com/?q=Mirador+Yanaico+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
+            </a>
+          </div>
         </div>
 
+        <!-- Museo Municipal de Caraz -->
+        <div class="app-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-slate-900 overflow-hidden cursor-pointer" onclick="openModal(encodeURI('museo caraz.jpg'))">
+              <img src="museo%20caraz.jpg" alt="Museo Municipal de Caraz" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            </div>
+            <div class="p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="bg-purple-100 text-purple-800 font-black text-[10px] px-2.5 py-1 rounded-full" data-i18n="pMusTag">🏛️ Cultura</span>
+                <span class="text-slate-500 font-bold"><i class="fas fa-walking mr-1"></i>Centro · 5–10 min</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="pMusTitle">Museo Municipal de Caraz</h3>
+              <p class="text-slate-600 leading-relaxed" data-i18n="pMusDesc">Cerámicas Recuay, textiles antiguos y piezas del Callejón de Huaylas.</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <a href="https://maps.google.com/?q=Museo+Municipal+de+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-purple-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cañón del Pato (Carrusel 2 fotos) -->
+        <div class="app-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 bg-slate-900 overflow-hidden" id="placeCarouselCanyon">
+              <div class="carousel-slide w-full h-full flex">
+                <img src="ca%C3%B1on%20del%20pato.jpg" alt="Cañón del Pato 1" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
+                <img src="ca%C3%B1on%20del%20pato2.jpg" alt="Cañón del Pato 2" class="w-full h-full object-cover shrink-0 cursor-pointer" onclick="openModal(this.src)">
+              </div>
+              <button type="button" aria-label="Anterior" onclick="moveSlide('placeCarouselCanyon', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-teal-600 text-white w-7 h-7 rounded-full flex items-center justify-center z-10 cursor-pointer"><i class="fas fa-chevron-left text-[10px]"></i></button>
+              <button type="button" aria-label="Siguiente" onclick="moveSlide('placeCarouselCanyon', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-teal-600 text-white w-7 h-7 rounded-full flex items-center justify-center z-10 cursor-pointer"><i class="fas fa-chevron-right text-[10px]"></i></button>
+            </div>
+            <div class="p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="bg-teal-100 text-teal-800 font-black text-[10px] px-2.5 py-1 rounded-full" data-i18n="pCanTag">⛰️ Aventura</span>
+                <span class="text-slate-500 font-bold"><i class="fas fa-car mr-1"></i>~25 km · 40 min</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="pCanTitle">Cañón del Pato y Túneles</h3>
+              <p class="text-slate-600 leading-relaxed" data-i18n="pCanDesc">Desfiladero impresionante con túneles excavados en la roca entre las cordilleras Negra y Blanca.</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <a href="https://maps.google.com/?q=Canon+del+Pato+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Ruta del Manjar Blanco -->
         <div class="app-card p-5 flex flex-col justify-between gap-3">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="bg-amber-100 text-amber-800 font-black text-[10px] px-2.5 py-1 rounded-full">🍯 Gastronomía</span>
+              <span class="bg-amber-100 text-amber-800 font-black text-[10px] px-2.5 py-1 rounded-full" data-i18n="pSweetTag">🍯 Gastronomía</span>
               <span class="text-slate-500 font-bold"><i class="fas fa-walking mr-1"></i>Centro · 5–10 min</span>
             </div>
-            <h3 class="font-extrabold text-slate-900 text-sm">Ruta del Manjar Blanco ("Caraz, Dulzura")</h3>
-            <p class="text-slate-600 leading-relaxed">Manjar blanco en paila de cobre, cuarteada, alfajores y helados artesanales alrededor de la Plaza.</p>
+            <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="pSweetTitle">Ruta del Manjar Blanco ("Caraz, Dulzura")</h3>
+            <p class="text-slate-600 leading-relaxed" data-i18n="pSweetDesc">Manjar blanco en paila de cobre, cuarteada, alfajores y helados artesanales alrededor de la Plaza.</p>
           </div>
           <a href="https://maps.google.com/?q=Plaza+de+Armas+de+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-amber-500 hover:text-slate-950 text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
-          </a>
-        </div>
-
-        <div class="app-card p-5 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="bg-purple-100 text-purple-800 font-black text-[10px] px-2.5 py-1 rounded-full">🏛️ Cultura</span>
-              <span class="text-slate-500 font-bold"><i class="fas fa-walking mr-1"></i>Centro · 5–10 min</span>
-            </div>
-            <h3 class="font-extrabold text-slate-900 text-sm">Museo Municipal de Caraz</h3>
-            <p class="text-slate-600 leading-relaxed">Cerámicas Recuay, textiles antiguos y piezas del Callejón de Huaylas.</p>
-          </div>
-          <a href="https://maps.google.com/?q=Museo+Municipal+de+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-purple-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
-          </a>
-        </div>
-
-        <div class="app-card p-5 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="bg-teal-100 text-teal-800 font-black text-[10px] px-2.5 py-1 rounded-full">⛰️ Aventura</span>
-              <span class="text-slate-500 font-bold"><i class="fas fa-car mr-1"></i>~25 km · 40 min</span>
-            </div>
-            <h3 class="font-extrabold text-slate-900 text-sm">Cañón del Pato y Túneles</h3>
-            <p class="text-slate-600 leading-relaxed">Desfiladero impresionante con túneles excavados en la roca entre las cordilleras Negra y Blanca.</p>
-          </div>
-          <a href="https://maps.google.com/?q=Canon+del+Pato+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
             <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
           </a>
         </div>
@@ -690,7 +731,7 @@
       </div>
     </section>
 
-    <!-- 6. GUÍA DE HUÉSPEDES PRIVADA (PIN 301298 / ?acceso=vip) -->
+    <!-- 6. GUÍA DE HUÉSPEDES PRIVADA (SOLO POR CÓDIGO O QR FÍSICO) -->
     <section id="sec-vip" class="scroll-mt-20 reveal">
       <div class="app-card p-6 sm:p-8 bg-white border-emerald-200 space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
@@ -699,7 +740,7 @@
               <i class="fas fa-shield-halved"></i> <span data-i18n="guestBadge">Guía Privada · Huéspedes</span>
             </span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2" data-i18n="topAccessTitle">¿Ya tienes tu código de bienvenida?</h2>
-            <p class="text-xs text-slate-600 mt-1" data-i18n="guestGateDesc">Ingresa el código brindado en recepción (ej. 1234) o abre tu enlace privado para ver Wi-Fi, normas y precios.</p>
+            <p class="text-xs text-slate-600 mt-1" data-i18n="guestGateDesc">Ingresa el código que te entregamos en recepción o al escanear el QR de tu habitación.</p>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto md:min-w-[340px]">
@@ -992,8 +1033,8 @@
         heroSubtitle: "Habitaciones acogedoras con baño privado, agua caliente 24/7, cochera gratis y la mejor ubicación para explorar la Cordillera Blanca.",
         btnOpenCalc: "Armar mi Estadía / Cotizar", btnWhatsappDir: "Consultar por WhatsApp", btnCarwashCta: "¡Lava tu vehículo aquí!",
         heroCardTag: "Huéspedes", heroCardTitle: "Consulta normas del hostal, precios y más servicios",
-        heroCardDesc: "Acá ingresa tu código brindado en recepción o abre el enlace de acceso directo para entrar a la zona privada.",
-        heroCardBtn: "Entrar", heroCardLink: "Enlace de acceso directo a zona privada",
+        heroCardDesc: "Ingresa el código que te entregamos en recepción o al escanear el QR de tu habitación.",
+        heroCardBtn: "Entrar",
         calcPanelTitle: "Cotizador de Habitaciones en Línea", btnCloseCalc: "✕ Cerrar", lblRoomType: "Tipo de Habitación",
         optEco: "Matrimonial Económica (S/ 35)", optMed: "Matrimonial Mediana (S/ 45)", lblNights: "Noches", lblGuests: "Huéspedes",
         optG1: "1 Huésped", optG2: "2 Huéspedes",
@@ -1016,11 +1057,18 @@
         tour2Desc: "Enlace en Yungay 6:00 AM · Total aprox. <strong>S/ 96</strong> (tour + ticket Parque Nacional + pasaje).",
         btnAskParon: "Consultar Parón", btnAskL69: "Consultar Laguna 69", placesTitle: "Qué ver y probar cerca de Caraz",
         placesSub: "Descubre historia preinca, miradores andinos, la Ruta de la Fresa y la tradición dulce de nuestra ciudad.", btnMaps: "Ver en Google Maps",
+        strawberryBadge: "🍓 RUTA FAVORITA", strawberryMini: "Sube en colectivo · Baja caminando",
         strawberryTag: "🍓 Ruta de la Fresa & Laguna", strawberryTitle: "Ruta de la Fresa y Laguna Pampacocha",
         strawberryDesc: "Una de las salidas más queridas en Caraz. En la zona abundan los cultivos de fresa; lo ideal es <strong>subir en colectivo</strong> para ahorrar energía y <strong>bajar caminando</strong> disfrutando del paisaje y la brisa.",
+        pArchTag: "🏺 Arqueología", pArchTitle: "Sitio Arqueológico de Tumshukayko", pArchDesc: "Uno de los centros ceremoniales más antiguos del Callejón de Huaylas (anterior a Chavín). Muros escalonados con vistas al Huandoy.",
+        pNatTag: "🌿 Naturaleza", pNatTitle: "Mirador de Winchus y Puyas de Raimondi", pNatDesc: "En la Cordillera Negra, con vista panorámica a la Cordillera Blanca y bosque de Puyas de Raimondi.",
+        pViewTag: "🌄 Mirador", pViewTitle: "Mirador Natural de Yanaico", pViewDesc: "Ideal para el atardecer sobre el valle de Caraz, campos agrícolas y nevados.",
+        pMusTag: "🏛️ Cultura", pMusTitle: "Museo Municipal de Caraz", pMusDesc: "Cerámicas Recuay, textiles antiguos y piezas del Callejón de Huaylas.",
+        pCanTag: "⛰️ Aventura", pCanTitle: "Cañón del Pato y Túneles", pCanDesc: "Desfiladero impresionante con túneles excavados en la roca entre las cordilleras Negra y Blanca.",
+        pSweetTag: "🍯 Gastronomía", pSweetTitle: 'Ruta del Manjar Blanco ("Caraz, Dulzura")', pSweetDesc: "Manjar blanco en paila de cobre, cuarteada, alfajores y helados artesanales alrededor de la Plaza.",
         gearTitle: "Alquiler de Equipos de Camping y Trekking", gearBadge: "Tarifas referenciales · Consulta stock", btnAskGear: "Consultar equipo",
         guestBadge: "Guía Privada · Huéspedes", topAccessTitle: "¿Ya tienes tu código de bienvenida?",
-        guestGateDesc: "Ingresa el código brindado en recepción (ej. 1234) o abre tu enlace privado para ver Wi-Fi, normas y precios.",
+        guestGateDesc: "Ingresa el código que te entregamos en recepción o al escanear el QR de tu habitación.",
         btnUnlock: "Desbloquear", wifiNetLabel: "Red Wi-Fi:", wifiHint: "Búscala tal cual en tu celular", btnCopy: "Copiar",
         vipTabRules: "Normas clave", vipTabCatalog: "Bebidas, Camping y Snacks", vipTabTips: "Emergencias y Salida",
         rQuietTitle: "Horario de silencio", rQuietDesc: "De <strong>10:00 p.m. a 6:30 a.m.</strong>",
@@ -1055,8 +1103,8 @@
         heroSubtitle: "Cozy rooms with private bathroom, 24/7 hot water, free parking, and the best base to explore the Cordillera Blanca.",
         btnOpenCalc: "Build My Stay / Quote", btnWhatsappDir: "Chat on WhatsApp", btnCarwashCta: "Wash your car here!",
         heroCardTag: "Guests", heroCardTitle: "Check house rules, prices & extra services",
-        heroCardDesc: "Enter your reception PIN or open the direct link to access the private guest area.",
-        heroCardBtn: "Enter", heroCardLink: "Direct link to private guest area",
+        heroCardDesc: "Enter the PIN given at reception or after scanning your room's QR code.",
+        heroCardBtn: "Enter",
         calcPanelTitle: "Online Room Quote", btnCloseCalc: "✕ Close", lblRoomType: "Room Type",
         optEco: "Economy Double (S/ 35)", optMed: "Medium Double (S/ 45)", lblNights: "Nights", lblGuests: "Guests",
         optG1: "1 Guest", optG2: "2 Guests",
@@ -1079,11 +1127,18 @@
         tour2Desc: "Yungay connection at 6:00 AM · Approx. <strong>S/ 96</strong> total (tour + National Park ticket + transit).",
         btnAskParon: "Ask Parón", btnAskL69: "Ask Laguna 69", placesTitle: "What to see & taste near Caraz",
         placesSub: "Explore pre-Inca ruins, Andean viewpoints, the Strawberry Route, and local sweets.", btnMaps: "View on Google Maps",
+        strawberryBadge: "🍓 FAVORITE ROUTE", strawberryMini: "Ride up · Hike down",
         strawberryTag: "🍓 Strawberry Route & Lake", strawberryTitle: "Strawberry Route & Pampacocha Lagoon",
         strawberryDesc: "A local favorite around Caraz. Strawberry farms fill the area—<strong>ride a colectivo up</strong> to save energy and <strong>hike down</strong> for the views.",
+        pArchTag: "🏺 Archaeology", pArchTitle: "Tumshukayko Archaeological Site", pArchDesc: "One of the oldest ceremonial centers in the Callejón de Huaylas (pre-Chavín) with Huandoy views.",
+        pNatTag: "🌿 Nature", pNatTitle: "Winchus Viewpoint & Puyas de Raimondi", pNatDesc: "In the Cordillera Negra with panoramic views of the Cordillera Blanca and Puya groves.",
+        pViewTag: "🌄 Viewpoint", pViewTitle: "Yanaico Natural Viewpoint", pViewDesc: "Great for sunset views over the Caraz valley, farms, and snow peaks.",
+        pMusTag: "🏛️ Culture", pMusTitle: "Caraz Municipal Museum", pMusDesc: "Recuay ceramics, ancient textiles, and Callejón de Huaylas artifacts.",
+        pCanTag: "⛰️ Adventure", pCanTitle: "Cañón del Pato & Tunnels", pCanDesc: "Dramatic gorge with rock-cut tunnels between the Cordillera Negra and Blanca.",
+        pSweetTag: "🍯 Food", pSweetTitle: 'Manjar Blanco Route ("Caraz, Dulzura")', pSweetDesc: "Copper-pot milk fudge, cuarteada, alfajores, and artisan ice cream around the Plaza.",
         gearTitle: "Camping & Trekking Gear Rental", gearBadge: "Reference rates · Ask for stock", btnAskGear: "Ask for gear",
         guestBadge: "Private Guide · Guests", topAccessTitle: "Already have your welcome code?",
-        guestGateDesc: "Enter your reception PIN (e.g. 1234) or use your private link to view Wi-Fi, rules, and prices.",
+        guestGateDesc: "Enter the PIN given at reception or after scanning your room's QR code.",
         btnUnlock: "Unlock", wifiNetLabel: "Wi-Fi Network:", wifiHint: "Look for this exact network name", btnCopy: "Copy",
         vipTabRules: "Key Rules", vipTabCatalog: "Drinks, Camping & Snacks", vipTabTips: "Emergencies & Check-out",
         rQuietTitle: "Quiet hours", rQuietDesc: "From <strong>10:00 p.m. to 6:30 a.m.</strong>",
@@ -1111,13 +1166,400 @@
         wColdAdvice: "Cold highland weather. Pack extra layers and a warm sleeping bag.",
         wSunAdvice: "Great forecast! Ideal for camping, Laguna Parón, and viewpoints. Still bring sunscreen and a jacket.",
         wToday: "Today", wTomorrow: "Tomorrow", wDay3: "Day 3", wRainLbl: "Rain", wRecPrefix: "Today's tip:"
+      },
+      fr: {
+        langLabel: "Langue", navLocationSub: "Caraz · 24h", navCodeText: "Guide / Code", weatherLoading: "Chargement...", weatherBtnMore: "· Météo 3 j",
+        badgeBooking: "Fabuleux · Booking.com", badge24h: "Accueil 24h/24", heroTitleStart: "Votre séjour confortable, sûr et complet à",
+        heroSubtitle: "Chambres chaleureuses avec salle de bain privée, eau chaude 24/7, parking gratuit et base idéale pour la Cordillère Blanche.",
+        btnOpenCalc: "Devis / Séjour", btnWhatsappDir: "WhatsApp", btnCarwashCta: "Lavez votre véhicule ici !",
+        heroCardTag: "Clients", heroCardTitle: "Règles de la maison, tarifs et services",
+        heroCardDesc: "Entrez le code remis à la réception ou après le scan du QR de votre chambre.",
+        heroCardBtn: "Entrer",
+        calcPanelTitle: "Devis de Chambre en Ligne", btnCloseCalc: "✕ Fermer", lblRoomType: "Type de chambre",
+        optEco: "Double Économique (S/ 35)", optMed: "Double Moyenne (S/ 45)", lblNights: "Nuits", lblGuests: "Voyageurs",
+        optG1: "1 Voyageur", optG2: "2 Voyageurs",
+        lblExtrasNote: "ℹ️ Ce devis concerne <strong>la chambre seule</strong>. Petit-déjeuner, tours, blanchisserie et location se règlent directement.",
+        lblTotalEst: "Estimation directe (confirmation sur WhatsApp)", btnConfirmRes: "Envoyer le devis sur WhatsApp",
+        hubRooms: "Chambres", hubBreakfast: "Petit-déj", hubTours: "Tours", hubPlaces: "À voir", hubGear: "Équipement", hubWifi: "Guide / Code",
+        titleRooms: "Nos Chambres", roomsHint: "Tarifs chambre seule. Services additionnels sur WhatsApp.",
+        roomsBadge: "Meilleur tarif direct · Arrivée flexible", badgeEco: "ÉCONOMIQUE", badgeMed: "POPULAIRE",
+        room1Title: "Chambre Double Économique", room1Desc: "Chambre confortable avec lit double pour voyageurs solos ou couples.",
+        room2Title: "Chambre Double Moyenne", room2Desc: "Chambre spacieuse avec belle lumière naturelle et grand placard.",
+        onlyRoomTag: "/ nuit (chambre seule)", incTitle: "✅ Inclus", incList: "• Bain privé & eau chaude 24/7<br>• Wi-Fi rapide & TV Smart<br>• Parking gratuit & bagagerie",
+        extTitle: "➕ Options", extList: "• Petit-déj (S/ 5–15)<br>• Laverie (S/ 4.50/kg)<br>• Tours & trekking",
+        btnBookDirectText: "Réserver / Infos", carwashBadge: "<i class='fas fa-sparkles'></i> Partenaire · Caraz",
+        carwashTitle: "En voiture, moto ou van ?", carwashDesc: "Lavez votre véhicule chez <strong>Carwash Kactus</strong> (8h00 à 17h00).",
+        carwashBtn: "Laver mon véhicule", breakfastTitle: "Carte Petit-Déjeuner", breakfastSub: "À commander la veille à la réception.",
+        bf1Title: "Backpack", bf1Desc: "2 pains, œuf, jambon + café.", bf2Title: "Continental", bf2Desc: "Œuf au plat, beurre, confiture, jus, café, 3 pains.",
+        bf3Title: "Américain", bf3Desc: "3 pains, jus, café, 3 œufs brouillés & jambon.", bf4Title: "Royal", bf4Desc: "Lomo saltado (sans riz), 3 pains, jus & café.",
+        toursTitle: "Tours depuis Hostal Kactus", toursSub: "Départs coordonnés depuis l'auberge.",
+        tour1Desc: "Base 4 pers. · <strong>S/ 40 / pers.</strong> (A/R) · Entrée : <strong>S/ 5</strong>.",
+        tour2Desc: "Connexion Yungay 6h00 · Env. <strong>S/ 96</strong> total.",
+        btnAskParon: "Infos Parón", btnAskL69: "Infos Laguna 69", placesTitle: "À voir autour de Caraz",
+        placesSub: "Histoire, miradors, Route de la Fraise et douceurs locales.", btnMaps: "Google Maps",
+        strawberryBadge: "🍓 COUP DE CŒUR", strawberryMini: "Montée en bus · Descente à pied",
+        strawberryTag: "🍓 Route de la Fraise & Lagune", strawberryTitle: "Route de la Fraise et Lagune Pampacocha",
+        strawberryDesc: "Idéal : <strong>monter en colectivo</strong> et <strong>redescendre à pied</strong> parmi les champs de fraises.",
+        pArchTag: "🏺 Archéologie", pArchTitle: "Site de Tumshukayko", pArchDesc: "Centre cérémoniel pré-Chavín avec vue sur le Huandoy.",
+        pNatTag: "🌿 Nature", pNatTitle: "Mirador de Winchus", pNatDesc: "Vue panoramique sur la Cordillère Blanche et Puyas de Raimondi.",
+        pViewTag: "🌄 Mirador", pViewTitle: "Mirador de Yanaico", pViewDesc: "Coucher de soleil sur la vallée de Caraz.",
+        pMusTag: "🏛️ Culture", pMusTitle: "Musée Municipal de Caraz", pMusDesc: "Céramiques Recuay et textiles andins.",
+        pCanTag: "⛰️ Aventure", pCanTitle: "Cañón del Pato", pCanDesc: "Gorges et tunnels creusés dans la roche.",
+        pSweetTag: "🍯 Gourmandise", pSweetTitle: 'Route du Manjar Blanco', pSweetDesc: "Spécialités sucrées autour de la Plaza.",
+        gearTitle: "Location d'Équipement Trekking", gearBadge: "Tarifs indicatifs", btnAskGear: "Demander",
+        guestBadge: "Guide Privé · Clients", topAccessTitle: "Code de bienvenue",
+        guestGateDesc: "Entrez le code reçu à la réception ou via le QR de la chambre.",
+        btnUnlock: "Déverrouiller", wifiNetLabel: "Réseau Wi-Fi :", wifiHint: "Nom exact sur votre téléphone", btnCopy: "Copier",
+        vipTabRules: "Règles", vipTabCatalog: "Boissons, Camping & Snacks", vipTabTips: "Urgences & Départ",
+        rQuietTitle: "Silence", rQuietDesc: "De <strong>22h00 à 6h30</strong>.",
+        rDoorTitle: "Porte & sonnette", rDoorDesc: "Ouverte <strong>6h30–21h30</strong>. Sinon, sonnez.",
+        rSmokeTitle: "Zone fumeurs", rSmokeDesc: "Uniquement sur la <strong>terrasse du 3e étage</strong>.",
+        rWaterTitle: "Eau chaude", rWaterDesc: "Disjoncteur ON ; tournez doucement : <strong>plus de débit = plus froid</strong>.",
+        rKitchenTitle: "Cuisine libre", rKitchenDesc: "Micro-ondes, bouilloire et <strong>condiments gratuits</strong>. Nettoyez après usage.",
+        rFridgeTitle: "Réfrigérateur", rFridgeDesc: "Étagère du bas libre pour vos aliments.",
+        rPetsTitle: "Animaux", rPetsDesc: "<strong>Chats ou chiens domestiqués</strong> uniquement.",
+        rAccessTitle: "Sécurité", rAccessDesc: "Accès réservé aux clients enregistrés ; gardez la porte fermée.",
+        rAlcoholTitle: "Alcool & dommages", rAlcoholDesc: "Alcool extérieur interdit ; dégâts réglés à la réception.",
+        rEmergencyTitle: "Urgences", rEmergencyDesc: "Trousse et extincteur dans le couloir. <strong>PNP 105</strong>, <strong>Pompiers 116</strong>, SAMU 106.",
+        rCheckoutTitle: "Départ 😊", rCheckoutDesc: "Fermez fenêtres, eau et lumières, rendez la clé 😊. Nettoyage/papier sur demande.",
+        catalogTitle: "Tarifs : Boissons, Camping & Snacks", catalogSub: "Filtrez ou demandez sur WhatsApp.",
+        tabAll: "Tous", tabDrinks: "Boissons", tabCamping: "Camping", tabSnacks: "Snacks", tabOther: "Autres",
+        mapTitle: "Carte & Accès", travelNoteBadge: "Temps indicatifs",
+        routeHuaraz: "~1h30–2h", routeChimbote: "~3h30–4h30", routeTrujillo: "~6h–7h30", routeLima: "~8h–10h",
+        fabLabel: "Réserver", stkFrom: "Dès", stkCalc: "Devis", stkBtn: "Réserver",
+        weatherModalTitle: "Météo Caraz · 3 jours", weatherModalSub: "Open-Meteo (2 256 m).",
+        senamhiLabel: "Alerte officielle ?", senamhiLink: "SENAMHI Pérou",
+        nightOne: "1 nuit", nightMany: "{n} nuits", wrongPass: "Code incorrect.", copied: "Mot de passe Wi-Fi copié !",
+        wRainTip: "Imperméable", wColdTip: "Couvrez-vous", wSunTip: "Idéal camping",
+        wRainAdvice: "Pluie prévue, protégez votre équipement.", wColdAdvice: "Fraîcheur d'altitude, prévoyez des couches chaudes.",
+        wSunAdvice: "Beau temps idéal pour camping et Parón.", wToday: "Aujourd'hui", wTomorrow: "Demain", wDay3: "Jour 3", wRainLbl: "Pluie", wRecPrefix: "Conseil :"
+      },
+      pt: {
+        langLabel: "Idioma", navLocationSub: "Caraz · 24h", navCodeText: "Guia / Código", weatherLoading: "Carregando...", weatherBtnMore: "· 3 dias",
+        badgeBooking: "Fantástico · Booking.com", badge24h: "Recepção 24h", heroTitleStart: "Seu descanso confortável e seguro em",
+        heroSubtitle: "Quartos com banheiro privativo, água quente 24/7, estacionamento grátis e ótima base para a Cordilheira Branca.",
+        btnOpenCalc: "Cotar Estadia", btnWhatsappDir: "WhatsApp", btnCarwashCta: "Lave seu carro aqui!",
+        heroCardTag: "Hóspedes", heroCardTitle: "Regras da casa, preços e serviços",
+        heroCardDesc: "Digite o código da recepção ou após escanear o QR do quarto.",
+        heroCardBtn: "Entrar",
+        calcPanelTitle: "Cotação Online", btnCloseCalc: "✕ Fechar", lblRoomType: "Quarto",
+        optEco: "Casal Econômico (S/ 35)", optMed: "Casal Médio (S/ 45)", lblNights: "Noites", lblGuests: "Hóspedes",
+        optG1: "1 Hóspede", optG2: "2 Hóspedes",
+        lblExtrasNote: "ℹ️ Valor <strong>apenas do quarto</strong>. Café da manhã, passeios e lavanderia são combinados à parte.",
+        lblTotalEst: "Estimativa direta (confirmamos no WhatsApp)", btnConfirmRes: "Enviar Cotação no WhatsApp",
+        hubRooms: "Quartos", hubBreakfast: "Café", hubTours: "Passeios", hubPlaces: "Ver", hubGear: "Equipos", hubWifi: "Guia / Código",
+        titleRooms: "Nossos Quartos", roomsHint: "Tarifas apenas do quarto.", roomsBadge: "Melhor preço direto", badgeEco: "ECONÔMICO", badgeMed: "POPULAR",
+        room1Title: "Quarto Casal Econômico", room1Desc: "Quarto prático com cama de casal.", room2Title: "Quarto Casal Médio", room2Desc: "Quarto amplo com ótima iluminação.",
+        onlyRoomTag: "/ noite (só quarto)", incTitle: "✅ Incluído", incList: "• Banheiro privativo & água quente<br>• Wi-Fi & TV Smart<br>• Estacionamento grátis",
+        extTitle: "➕ Extras", extList: "• Café (S/ 5–15)<br>• Lavanderia (S/ 4.50/kg)<br>• Passeios & trekking",
+        btnBookDirectText: "Consultar / Reservar", carwashBadge: "<i class='fas fa-sparkles'></i> Parceiro · Caraz",
+        carwashTitle: "Veio de carro, moto ou van?", carwashDesc: "Lave seu veículo na <strong>Carwash Kactus</strong> (8h às 17h).",
+        carwashBtn: "Lavar meu veículo", breakfastTitle: "Café da Manhã (Extra)", breakfastSub: "Peça na véspera na recepção.",
+        bf1Title: "Mochileiro", bf1Desc: "2 pães, ovo, presunto + café.", bf2Title: "Continental", bf2Desc: "Ovo frito, manteiga, geleia, suco, café, 3 pães.",
+        bf3Title: "Americano", bf3Desc: "3 pães, suco, café, ovos mexidos & presunto.", bf4Title: "Royal", bf4Desc: "Lomo saltado (sem arroz), 3 pães, suco & café.",
+        toursTitle: "Passeios desde o Hostal Kactus", toursSub: "Saídas diretas da porta.",
+        tour1Desc: "Base 4 pessoas · <strong>S/ 40 p/p</strong> (ida e volta) · Entrada: <strong>S/ 5</strong>.",
+        tour2Desc: "Conexão Yungay 6h · Aprox. <strong>S/ 96</strong> total.",
+        btnAskParon: "Consultar Parón", btnAskL69: "Consultar Laguna 69", placesTitle: "O que ver em Caraz",
+        placesSub: "História, mirantes, Rota do Morango e doces locais.", btnMaps: "Ver no Maps",
+        strawberryBadge: "🍓 FAVORITO", strawberryMini: "Suba de van · Desça a pé",
+        strawberryTag: "🍓 Rota do Morango & Lagoa", strawberryTitle: "Rota do Morango e Lagoa Pampacocha",
+        strawberryDesc: "Ideal: <strong>subir de colectivo</strong> e <strong>descer caminhando</strong>.",
+        pArchTag: "🏺 Arqueologia", pArchTitle: "Tumshukayko", pArchDesc: "Sítio cerimonial pré-Chavín.",
+        pNatTag: "🌿 Natureza", pNatTitle: "Mirador de Winchus", pNatDesc: "Vista panorâmica e Puyas de Raimondi.",
+        pViewTag: "🌄 Mirante", pViewTitle: "Mirador de Yanaico", pViewDesc: "Pôr do sol sobre o vale.",
+        pMusTag: "🏛️ Cultura", pMusTitle: "Museu Municipal de Caraz", pMusDesc: "Cerâmicas Recuay e têxteis.",
+        pCanTag: "⛰️ Aventura", pCanTitle: "Cañón del Pato", pCanDesc: "Túneis na rocha entre as cordilheiras.",
+        pSweetTag: "🍯 Doces", pSweetTitle: "Rota do Manjar Blanco", pSweetDesc: "Doces tradicionais ao redor da praça.",
+        gearTitle: "Aluguel de Equipamentos", gearBadge: "Consulte estoque", btnAskGear: "Consultar",
+        guestBadge: "Guia Privado · Hóspedes", topAccessTitle: "Código de boas-vindas",
+        guestGateDesc: "Digite o código da recepção ou QR do quarto.",
+        btnUnlock: "Desbloquear", wifiNetLabel: "Rede Wi-Fi:", wifiHint: "Nome exato no celular", btnCopy: "Copiar",
+        vipTabRules: "Regras", vipTabCatalog: "Bebidas, Camping & Snacks", vipTabTips: "Emergências & Saída",
+        rQuietTitle: "Silêncio", rQuietDesc: "Das <strong>22h às 6h30</strong>.",
+        rDoorTitle: "Porta e campainha", rDoorDesc: "Aberta <strong>6h30–21h30</strong>. Após isso, toque.",
+        rSmokeTitle: "Área de fumantes", rSmokeDesc: "Apenas no <strong>terraço do 3º andar</strong>.",
+        rWaterTitle: "Água quente", rWaterDesc: "Chave ligada; gire devagar: <strong>mais vazão = mais fria</strong>.",
+        rKitchenTitle: "Cozinha livre", rKitchenDesc: "Micro-ondas, chaleira e <strong>temperos livres</strong>.",
+        rFridgeTitle: "Geladeira", rFridgeDesc: "Prateleira inferior livre.",
+        rPetsTitle: "Pets", rPetsDesc: "Apenas <strong>gatos ou cães domesticados</strong>.",
+        rAccessTitle: "Segurança", rAccessDesc: "Apenas hóspedes cadastrados; mantenha a porta fechada.",
+        rAlcoholTitle: "Álcool e danos", rAlcoholDesc: "Álcool externo proibido; danos pagos na recepção.",
+        rEmergencyTitle: "Emergências", rEmergencyDesc: "Kit e extintor no corredor. <strong>PNP 105</strong>, <strong>Bombeiros 116</strong>.",
+        rCheckoutTitle: "Check-out 😊", rCheckoutDesc: "Feche janelas, água e luzes e devolva a chave 😊.",
+        catalogTitle: "Preços: Bebidas, Camping & Snacks", catalogSub: "Filtre ou consulte no WhatsApp.",
+        tabAll: "Todos", tabDrinks: "Bebidas", tabCamping: "Camping", tabSnacks: "Snacks", tabOther: "Outros",
+        mapTitle: "Mapa e Como Chegar", travelNoteBadge: "Tempos estimados",
+        routeHuaraz: "~1h30–2h", routeChimbote: "~3h30–4h30", routeTrujillo: "~6h–7h30", routeLima: "~8h–10h",
+        fabLabel: "Reservar", stkFrom: "A partir de", stkCalc: "Cotar", stkBtn: "Reservar",
+        weatherModalTitle: "Clima em Caraz · 3 dias", weatherModalSub: "Open-Meteo (2.256 m).",
+        senamhiLabel: "Aviso oficial?", senamhiLink: "SENAMHI Peru",
+        nightOne: "1 noite", nightMany: "{n} noites", wrongPass: "Código incorreto.", copied: "Senha do Wi-Fi copiada!",
+        wRainTip: "Capa de chuva", wColdTip: "Agasalhe-se", wSunTip: "Ótimo p/ camping",
+        wRainAdvice: "Chuva prevista, proteja seus equipamentos.", wColdAdvice: "Noites frias na serra.",
+        wSunAdvice: "Ótimo clima para camping e Parón.", wToday: "Hoje", wTomorrow: "Amanhã", wDay3: "Dia 3", wRainLbl: "Chuva", wRecPrefix: "Dica:"
+      },
+      de: {
+        langLabel: "Sprache", navLocationSub: "Caraz · 24h", navCodeText: "Guide / Code", weatherLoading: "Lade...", weatherBtnMore: "· 3 Tage",
+        badgeBooking: "Fabelhaft · Booking.com", badge24h: "24h Rezeption", heroTitleStart: "Ihr komfortabler Aufenthalt in",
+        heroSubtitle: "Zimmer mit eigenem Bad, Warmwasser 24/7, Gratis-Parkplatz und beste Lage für die Cordillera Blanca.",
+        btnOpenCalc: "Angebot erstellen", btnWhatsappDir: "WhatsApp", btnCarwashCta: "Auto hier waschen!",
+        heroCardTag: "Gäste", heroCardTitle: "Hausregeln, Preise & Services",
+        heroCardDesc: "PIN von der Rezeption oder nach dem Zimmer-QR eingeben.",
+        heroCardBtn: "Öffnen",
+        calcPanelTitle: "Online-Zimmerangebot", btnCloseCalc: "✕ Schließen", lblRoomType: "Zimmer",
+        optEco: "Doppelzimmer Economy (S/ 35)", optMed: "Doppelzimmer Mittel (S/ 45)", lblNights: "Nächte", lblGuests: "Gäste",
+        optG1: "1 Gast", optG2: "2 Gäste",
+        lblExtrasNote: "ℹ️ Preis gilt <strong>nur für das Zimmer</strong>. Extras per WhatsApp.",
+        lblTotalEst: "Direktschätzung (Bestätigung per WhatsApp)", btnConfirmRes: "Per WhatsApp senden",
+        hubRooms: "Zimmer", hubBreakfast: "Frühstück", hubTours: "Touren", hubPlaces: "Sehen", hubGear: "Ausrüstung", hubWifi: "Guide / PIN",
+        titleRooms: "Unsere Zimmer", roomsHint: "Preise nur für das Zimmer.", roomsBadge: "Bestpreis direkt", badgeEco: "ECONOMY", badgeMed: "BELIEBT",
+        room1Title: "Doppelzimmer Economy", room1Desc: "Gemütliches Zimmer mit Doppelbett.", room2Title: "Doppelzimmer Mittel", room2Desc: "Geräumiges Zimmer mit Tageslicht.",
+        onlyRoomTag: "/ Nacht (nur Zimmer)", incTitle: "✅ Inklusive", incList: "• Bad & Warmwasser 24/7<br>• WLAN & Smart-TV<br>• Parkplatz gratis",
+        extTitle: "➕ Extras", extList: "• Frühstück (S/ 5–15)<br>• Wäsche (S/ 4.50/kg)<br>• Touren & Trekking",
+        btnBookDirectText: "Anfragen / Buchen", carwashBadge: "<i class='fas fa-sparkles'></i> Partner · Caraz",
+        carwashTitle: "Mit Auto, Motorrad oder Van?", carwashDesc: "Fahrzeugpflege bei <strong>Carwash Kactus</strong> (8–17 Uhr).",
+        carwashBtn: "Fahrzeug waschen", breakfastTitle: "Frühstück (Extra)", breakfastSub: "Am Vorabend an der Rezeption.",
+        bf1Title: "Backpack", bf1Desc: "2 Brötchen, Ei, Schinken + Kaffee.", bf2Title: "Kontinental", bf2Desc: "Spiegelei, Butter, Marmelade, Saft, Kaffee, 3 Brötchen.",
+        bf3Title: "Amerikanisch", bf3Desc: "3 Brötchen, Saft, Kaffee, Rührei & Schinken.", bf4Title: "Royal", bf4Desc: "Lomo saltado (ohne Reis), 3 Brötchen, Saft & Kaffee.",
+        toursTitle: "Touren ab Hostal Kactus", toursSub: "Direkt ab Unterkunft.",
+        tour1Desc: "Basis 4 Pers. · <strong>S/ 40 p.P.</strong> · Eintritt: <strong>S/ 5</strong>.",
+        tour2Desc: "Anschluss Yungay 6:00 · Ca. <strong>S/ 96</strong> gesamt.",
+        btnAskParon: "Parón anfragen", btnAskL69: "Laguna 69 anfragen", placesTitle: "Ausflüge bei Caraz",
+        placesSub: "Kultur, Aussichtspunkte, Erdbeerroute & Süßes.", btnMaps: "Google Maps",
+        strawberryBadge: "🍓 FAVORIT", strawberryMini: "Hoch mit Bus · Runter zu Fuß",
+        strawberryTag: "🍓 Erdbeerroute & Lagune", strawberryTitle: "Erdbeerroute & Pampacocha-Lagune",
+        strawberryDesc: "Ideal: <strong>mit dem Colectivo hoch</strong> und <strong>zu Fuß hinab</strong>.",
+        pArchTag: "🏺 Archäologie", pArchTitle: "Tumshukayko", pArchDesc: "Zeremonialstätte vor Chavín.",
+        pNatTag: "🌿 Natur", pNatTitle: "Mirador de Winchus", pNatDesc: "Panorama auf Cordillera Blanca & Puyas.",
+        pViewTag: "🌄 Aussicht", pViewTitle: "Mirador de Yanaico", pViewDesc: "Sonnenuntergang über dem Tal.",
+        pMusTag: "🏛️ Kultur", pMusTitle: "Stadtmuseum Caraz", pMusDesc: "Recuay-Keramik & Textilien.",
+        pCanTag: "⛰️ Abenteuer", pCanTitle: "Cañón del Pato", pCanDesc: "Felstunnel zwischen den Gebirgen.",
+        pSweetTag: "🍯 Genuss", pSweetTitle: "Manjar-Blanco-Route", pSweetDesc: "Lokale Süßspeisen an der Plaza.",
+        gearTitle: "Camping- & Trekkingverleih", gearBadge: "Richtpreise", btnAskGear: "Anfragen",
+        guestBadge: "Gäste-Guide", topAccessTitle: "Willkommenscode",
+        guestGateDesc: "PIN von der Rezeption oder Zimmer-QR eingeben.",
+        btnUnlock: "Entsperren", wifiNetLabel: "WLAN-Netz:", wifiHint: "Genauer Name am Handy", btnCopy: "Kopieren",
+        vipTabRules: "Regeln", vipTabCatalog: "Getränke, Camping & Snacks", vipTabTips: "Notfall & Check-out",
+        rQuietTitle: "Ruhezeiten", rQuietDesc: "<strong>22:00 bis 6:30 Uhr</strong>.",
+        rDoorTitle: "Tür & Klingel", rDoorDesc: "Offen <strong>6:30–21:30</strong>, danach klingeln.",
+        rSmokeTitle: "Raucherbereich", rSmokeDesc: "Nur auf der <strong>Terrasse im 3. Stock</strong>.",
+        rWaterTitle: "Warmwasser", rWaterDesc: "Schalter AN; sanft drehen: <strong>mehr Druck = kälter</strong>.",
+        rKitchenTitle: "Küche frei", rKitchenDesc: "Mikrowelle, Wasserkocher & <strong>Gewürze frei</strong>.",
+        rFridgeTitle: "Kühlschrank", rFridgeDesc: "Unteres Fach frei nutzbar.",
+        rPetsTitle: "Haustiere", rPetsDesc: "Nur <strong>Katzen oder zahme Hunde</strong>.",
+        rAccessTitle: "Sicherheit", rAccessDesc: "Nur registrierte Gäste; Tür geschlossen halten.",
+        rAlcoholTitle: "Alkohol & Schäden", rAlcoholDesc: "Kein Alkohol von außen; Schäden an der Rezeption.",
+        rEmergencyTitle: "Notfälle", rEmergencyDesc: "Verbandskasten & Feuerlöscher im Flur. <strong>PNP 105</strong>, <strong>116</strong>.",
+        rCheckoutTitle: "Abreise 😊", rCheckoutDesc: "Fenster, Wasser & Licht prüfen, Schlüssel abgeben 😊.",
+        catalogTitle: "Preise: Getränke, Camping & Snacks", catalogSub: "Filtern oder per WhatsApp fragen.",
+        tabAll: "Alle", tabDrinks: "Getränke", tabCamping: "Camping", tabSnacks: "Snacks", tabOther: "Sonstiges",
+        mapTitle: "Karte & Anreise", travelNoteBadge: "Richtzeiten",
+        routeHuaraz: "~1h30–2h", routeChimbote: "~3h30–4h30", routeTrujillo: "~6h–7h30", routeLima: "~8h–10h",
+        fabLabel: "Buchen", stkFrom: "Ab", stkCalc: "Angebot", stkBtn: "Buchen",
+        weatherModalTitle: "Wetter Caraz · 3 Tage", weatherModalSub: "Open-Meteo (2.256 m).",
+        senamhiLabel: "Offizielle Meldung?", senamhiLink: "SENAMHI Peru",
+        nightOne: "1 Nacht", nightMany: "{n} Nächte", wrongPass: "Falscher Code.", copied: "WLAN-Passwort kopiert!",
+        wRainTip: "Regenschutz", wColdTip: "Warm anziehen", wSunTip: "Top fürs Camping",
+        wRainAdvice: "Regen möglich, Ausrüstung schützen.", wColdAdvice: "Kühle Bergnächte.",
+        wSunAdvice: "Ideal für Camping und Parón.", wToday: "Heute", wTomorrow: "Morgen", wDay3: "Tag 3", wRainLbl: "Regen", wRecPrefix: "Tipp:"
+      },
+      cs: {
+        langLabel: "Jazyk", navLocationSub: "Caraz · 24h", navCodeText: "Průvodce / Kód", weatherLoading: "Načítám...", weatherBtnMore: "· 3 dny",
+        badgeBooking: "Skvělé · Booking.com", badge24h: "Recepce 24h", heroTitleStart: "Váš pohodlný pobyt v",
+        heroSubtitle: "Pokoje s koupelnou, teplou vodou 24/7, parkováním zdarma a skvělou polohou u Cordillera Blanca.",
+        btnOpenCalc: "Spočítat pobyt", btnWhatsappDir: "WhatsApp", btnCarwashCta: "Umyjte auto zde!",
+        heroCardTag: "Hosté", heroCardTitle: "Pravidla domu, ceny a služby",
+        heroCardDesc: "Zadejte PIN z recepce nebo po naskenování QR kódu v pokoji.",
+        heroCardBtn: "Vstoupit",
+        calcPanelTitle: "Online kalkulace pokoje", btnCloseCalc: "✕ Zavřít", lblRoomType: "Pokoj",
+        optEco: "Dvoulůžkový Economy (S/ 35)", optMed: "Dvoulůžkový Střední (S/ 45)", lblNights: "Noci", lblGuests: "Hosté",
+        optG1: "1 Host", optG2: "2 Hosté",
+        lblExtrasNote: "ℹ️ Cena je <strong>pouze za pokoj</strong>. Doplňky domluvíte na WhatsAppu.",
+        lblTotalEst: "Odhad (potvrdíme na WhatsAppu)", btnConfirmRes: "Poslat poptávku na WhatsApp",
+        hubRooms: "Pokoje", hubBreakfast: "Snídaně", hubTours: "Výlety", hubPlaces: "Kam jít", hubGear: "Vybavení", hubWifi: "Kód / Průvodce",
+        titleRooms: "Naše pokoje", roomsHint: "Ceny pouze za pokoj.", roomsBadge: "Nejlepší přímá cena", badgeEco: "ECONOMY", badgeMed: "OBLÍBENÉ",
+        room1Title: "Dvoulůžkový pokoj Economy", room1Desc: "Útulný pokoj s manželskou postelí.", room2Title: "Dvoulůžkový pokoj Střední", room2Desc: "Prostorný pokoj se světlem.",
+        onlyRoomTag: "/ noc (jen pokoj)", incTitle: "✅ V ceně", incList: "• Koupelna & teplá voda 24/7<br>• Wi-Fi & Smart TV<br>• Parkování zdarma",
+        extTitle: "➕ Příplatky", extList: "• Snídaně (S/ 5–15)<br>• Prádelna (S/ 4.50/kg)<br>• Výlety & trekking",
+        btnBookDirectText: "Poptat / Rezervovat", carwashBadge: "<i class='fas fa-sparkles'></i> Partner · Caraz",
+        carwashTitle: "Jedete autem, moto nebo vanem?", carwashDesc: "Mytí v <strong>Carwash Kactus</strong> (8:00–17:00).",
+        carwashBtn: "Umýt vozidlo", breakfastTitle: "Snídaně (za příplatek)", breakfastSub: "Objednejte večer na recepci.",
+        bf1Title: "Batůžkářská", bf1Desc: "2 pečiva, vejce, šunka + káva.", bf2Title: "Kontinentální", bf2Desc: "Volské oko, máslo, marmeláda, džus, káva, 3 pečiva.",
+        bf3Title: "Americká", bf3Desc: "3 pečiva, džus, káva, míchaná vejce & šunka.", bf4Title: "Royal", bf4Desc: "Lomo saltado (bez rýže), 3 pečiva, džus & káva.",
+        toursTitle: "Výlety z Hostal Kactus", toursSub: "Odjezdy přímo od hostelu.",
+        tour1Desc: "Základ 4 os. · <strong>S/ 40 / os.</strong> · Vstup: <strong>S/ 5</strong>.",
+        tour2Desc: "Přestup Yungay 6:00 · Cca <strong>S/ 96</strong> celkem.",
+        btnAskParon: "Info Parón", btnAskL69: "Info Laguna 69", placesTitle: "Co vidět u Carazu",
+        placesSub: "Historie, vyhlídky, jahodová stezka a sladkosti.", btnMaps: "Google Maps",
+        strawberryBadge: "🍓 TOP TRASA", strawberryMini: "Nahoru busem · Dolů pěšky",
+        strawberryTag: "🍓 Jahodová stezka & laguna", strawberryTitle: "Jahodová stezka a laguna Pampacocha",
+        strawberryDesc: "Ideální: <strong>vyjet colectivem</strong> a <strong>sejít pěšky</strong>.",
+        pArchTag: "🏺 Archeologie", pArchTitle: "Tumshukayko", pArchDesc: "Obřadní areál před Chavínem.",
+        pNatTag: "🌿 Příroda", pNatTitle: "Mirador de Winchus", pNatDesc: "Výhled na Cordillera Blanca.",
+        pViewTag: "🌄 Vyhlídka", pViewTitle: "Mirador de Yanaico", pViewDesc: "Západ slunce nad údolím.",
+        pMusTag: "🏛️ Kultura", pMusTitle: "Městské muzeum Caraz", pMusDesc: "Keramika Recuay a textil.",
+        pCanTag: "⛰️ Dobrodružství", pCanTitle: "Cañón del Pato", pCanDesc: "Skalní tunely v kaňonu.",
+        pSweetTag: "🍯 Gastronomie", pSweetTitle: "Trasa Manjar Blanco", pSweetDesc: "Sladkosti kolem náměstí.",
+        gearTitle: "Půjčovna vybavení", gearBadge: "Orientační ceny", btnAskGear: "Poptat",
+        guestBadge: "Průvodce pro hosty", topAccessTitle: "Uvítací kód",
+        guestGateDesc: "Zadejte PIN z recepce nebo QR v pokoji.",
+        btnUnlock: "Odemknout", wifiNetLabel: "Wi-Fi síť:", wifiHint: "Přesný název v telefonu", btnCopy: "Kopírovat",
+        vipTabRules: "Pravidla", vipTabCatalog: "Nápoje, kemp & snacky", vipTabTips: "Nouze & odjezd",
+        rQuietTitle: "Noční klid", rQuietDesc: "<strong>22:00 až 6:30</strong>.",
+        rDoorTitle: "Dveře a zvonek", rDoorDesc: "Otevřeno <strong>6:30–21:30</strong>, pak zvoňte.",
+        rSmokeTitle: "Kuřácký koutek", rSmokeDesc: "Pouze na <strong>terase ve 3. patře</strong>.",
+        rWaterTitle: "Teplá voda", rWaterDesc: "Jistič ZAP; otočte jemně: <strong>větší tlak = chladnější</strong>.",
+        rKitchenTitle: "Volná kuchyň", rKitchenDesc: "Mikrovlnka, konvice a <strong>koření zdarma</strong>.",
+        rFridgeTitle: "Lednice", rFridgeDesc: "Spodní police volná.",
+        rPetsTitle: "Mazlíčci", rPetsDesc: "Pouze <strong>kočky nebo psi</strong>.",
+        rAccessTitle: "Bezpečnost", rAccessDesc: "Jen registrovaní hosté; dveře zavírejte.",
+        rAlcoholTitle: "Alkohol a škody", rAlcoholDesc: "Vlastní alkohol zakázán; škody na recepci.",
+        rEmergencyTitle: "Nouzové kontakty", rEmergencyDesc: "Lékárnička a hasicí přístroj na chodbě. <strong>PNP 105</strong>, <strong>116</strong>.",
+        rCheckoutTitle: "Odjezd 😊", rCheckoutDesc: "Zkontrolujte okna, vodu, světla a vraťte klíč 😊.",
+        catalogTitle: "Ceny: Nápoje, kemp & snacky", catalogSub: "Filtrujte nebo napište na WhatsApp.",
+        tabAll: "Vše", tabDrinks: "Nápoje", tabCamping: "Kemp", tabSnacks: "Snacky", tabOther: "Ostatní",
+        mapTitle: "Mapa a doprava", travelNoteBadge: "Orientační časy",
+        routeHuaraz: "~1h30–2h", routeChimbote: "~3h30–4h30", routeTrujillo: "~6h–7h30", routeLima: "~8h–10h",
+        fabLabel: "Rezervovat", stkFrom: "Od", stkCalc: "Spočítat", stkBtn: "Rezervovat",
+        weatherModalTitle: "Počasí Caraz · 3 dny", weatherModalSub: "Open-Meteo (2 256 m).",
+        senamhiLabel: "Oficiální výstraha?", senamhiLink: "SENAMHI Peru",
+        nightOne: "1 noc", nightMany: "{n} nocí", wrongPass: "Nesprávný kód.", copied: "Heslo Wi-Fi zkopírováno!",
+        wRainTip: "Pláštěnka", wColdTip: "Teple se oblečte", wSunTip: "Ideální na kemp",
+        wRainAdvice: "Možný déšť, chraňte vybavení.", wColdAdvice: "Chladné horské noci.",
+        wSunAdvice: "Skvělé počasí pro kemp i Parón.", wToday: "Dnes", wTomorrow: "Zítra", wDay3: "3. den", wRainLbl: "Déšť", wRecPrefix: "Tip:"
+      },
+      zh: {
+        langLabel: "语言", navLocationSub: "Caraz · 24h", navCodeText: "住客指南", weatherLoading: "加载中...", weatherBtnMore: "· 3天预报",
+        badgeBooking: "极佳 · Booking.com", badge24h: "24小时前台", heroTitleStart: "您在秘鲁卡拉斯的舒适居所",
+        heroSubtitle: "独立卫浴、24小时热水、免费停车，探索白山山脉的理想基地。",
+        btnOpenCalc: "报价 / 预订", btnWhatsappDir: "WhatsApp咨询", btnCarwashCta: "在这里洗车！",
+        heroCardTag: "住客专区", heroCardTitle: "查看旅馆规定、价格与服务",
+        heroCardDesc: "输入前台提供的密码或扫描房内二维码进入。",
+        heroCardBtn: "进入",
+        calcPanelTitle: "在线房价估算", btnCloseCalc: "✕ 关闭", lblRoomType: "房型",
+        optEco: "经济双人房 (S/ 35)", optMed: "标准双人房 (S/ 45)", lblNights: "晚数", lblGuests: "人数",
+        optG1: "1位住客", optG2: "2位住客",
+        lblExtrasNote: "ℹ️ 报价<strong>仅含房费</strong>。早餐、旅游、洗衣和装备租赁可另行沟通。",
+        lblTotalEst: "直接估算（需通过 WhatsApp 确认空房）", btnConfirmRes: "通过 WhatsApp 发送报价",
+        hubRooms: "客房", hubBreakfast: "早餐", hubTours: "行程", hubPlaces: "景点", hubGear: "装备", hubWifi: "指南 / 密码",
+        titleRooms: "我们的客房", roomsHint: "仅含房费，其他服务另议。", roomsBadge: "直销优惠", badgeEco: "经济实惠", badgeMed: "热门首选",
+        room1Title: "经济双人房", room1Desc: "温馨双人床客房。", room2Title: "标准双人房", room2Desc: "采光充足、空间宽敞。",
+        onlyRoomTag: "/晚（仅房费）", incTitle: "✅ 包含项目", incList: "• 独立卫浴与24h热水<br>• 高速Wi-Fi与智能电视<br>• 免费停车与行李寄存",
+        extTitle: "➕ 可选服务", extList: "• 早餐 (S/ 5–15)<br>• 洗衣 (S/ 4.50/kg)<br>• 行程与徒步装备",
+        btnBookDirectText: "咨询 / 预订", carwashBadge: "<i class='fas fa-sparkles'></i> 合作洗车 · Caraz",
+        carwashTitle: "自驾、摩托或面包车？", carwashDesc: "前往 <strong>Carwash Kactus</strong> 洗车（8:00–17:00）。",
+        carwashBtn: "预约洗车", breakfastTitle: "早餐菜单（另计）", breakfastSub: "请于前一晚在前台预订。",
+        bf1Title: "背包客早餐", bf1Desc: "2个面包、鸡蛋、火腿 + 热咖啡。", bf2Title: "欧陆早餐", bf2Desc: "煎蛋、黄油、果酱、果汁、咖啡、3个面包。",
+        bf3Title: "美式早餐", bf3Desc: "3个面包、果汁、咖啡、炒蛋与火腿。", bf4Title: "皇家早餐", bf4Desc: "秘鲁炒牛柳（无米饭）、3个面包、果汁与咖啡。",
+        toursTitle: "Hostal Kactus 精选行程", toursSub: "旅馆门口直接出发。",
+        tour1Desc: "4人起发 · <strong>S/ 40/人</strong>（往返）· 门票 <strong>S/ 5</strong>。",
+        tour2Desc: "容盖接驳 6:00 · 约 <strong>S/ 96</strong>。",
+        btnAskParon: "咨询帕隆湖", btnAskL69: "咨询69号湖", placesTitle: "卡拉斯周边推荐",
+        placesSub: "古迹、观景台、草莓路线与传统甜点。", btnMaps: "谷歌地图",
+        strawberryBadge: "🍓 热门推荐", strawberryMini: "乘车上山 · 步行下山",
+        strawberryTag: "🍓 草莓路线与湖泊", strawberryTitle: "草莓路线与潘帕科查湖",
+        strawberryDesc: "建议<strong>乘车上山</strong>节省体力，<strong>步行下山</strong>欣赏风景。",
+        pArchTag: "🏺 古迹", pArchTitle: "Tumshukayko 遗址", pArchDesc: "古老祭祀遗址，可眺望瓦伊拉斯山谷。",
+        pNatTag: "🌿 自然", pNatTitle: "Winchus 观景台", pNatDesc: "俯瞰白山山脉与普亚凤梨林。",
+        pViewTag: "🌄 观景", pViewTitle: "Yanaico 观景台", pViewDesc: "观赏山谷日落。",
+        pMusTag: "🏛️ 文化", pMusTitle: "卡拉斯市政博物馆", pMusDesc: "陶器与安第斯织物。",
+        pCanTag: "⛰️ 探险", pCanTitle: "帕托峡谷", pCanDesc: "山体隧道与峡谷奇观。",
+        pSweetTag: "🍯 美食", pSweetTitle: "牛奶焦糖路线", pSweetDesc: "广场周边手工甜品。",
+        gearTitle: "露营与徒步装备租赁", gearBadge: "参考价格", btnAskGear: "咨询库存",
+        guestBadge: "住客专享指南", topAccessTitle: "欢迎密码",
+        guestGateDesc: "输入前台密码或房内二维码进入。",
+        btnUnlock: "解锁", wifiNetLabel: "Wi-Fi 网络：", wifiHint: "手机搜索此名称", btnCopy: "复制",
+        vipTabRules: "入住规定", vipTabCatalog: "饮品、露营与零食", vipTabTips: "应急与退房",
+        rQuietTitle: "安静时段", rQuietDesc: "<strong>22:00 至 6:30</strong>。",
+        rDoorTitle: "门禁与门铃", rDoorDesc: "<strong>6:30–21:30</strong> 开门，超时请按铃。",
+        rSmokeTitle: "吸烟区", rSmokeDesc: "仅限 <strong>3楼露台</strong>。",
+        rWaterTitle: "热水说明", rWaterDesc: "总闸开启；轻调阀门：<strong>水压越大越凉</strong>。",
+        rKitchenTitle: "公共厨房", rKitchenDesc: "微波炉、烧水壶与<strong>调料免费</strong>，用后清洗。",
+        rFridgeTitle: "冷藏柜", rFridgeDesc: "下层可免费存放食物。",
+        rPetsTitle: "宠物", rPetsDesc: "仅限<strong>家养猫狗</strong>。",
+        rAccessTitle: "安全须知", rAccessDesc: "仅限登记住客，请随手关门。",
+        rAlcoholTitle: "酒水与损坏", rAlcoholDesc: "禁止自带烈酒；损坏需按价赔偿。",
+        rEmergencyTitle: "应急设施", rEmergencyDesc: "走廊配有急救箱与灭火器。<strong>报警 105</strong>、<strong>消防 116</strong>。",
+        rCheckoutTitle: "退房提示 😊", rCheckoutDesc: "检查物品、关窗关水关灯并交还钥匙 😊。",
+        catalogTitle: "价格：饮品、露营与零食", catalogSub: "点击筛选或通过 WhatsApp 咨询。",
+        tabAll: "全部", tabDrinks: "饮品", tabCamping: "露营", tabSnacks: "零食", tabOther: "其他",
+        mapTitle: "地图与交通", travelNoteBadge: "参考时长",
+        routeHuaraz: "~1.5–2小时", routeChimbote: "~3.5–4.5小时", routeTrujillo: "~6–7.5小时", routeLima: "~8–10小时",
+        fabLabel: "咨询预订", stkFrom: "房费起价", stkCalc: "报价", stkBtn: "预订",
+        weatherModalTitle: "卡拉斯天气 · 3天", weatherModalSub: "Open-Meteo（海拔2,256米）。",
+        senamhiLabel: "官方预警？", senamhiLink: "秘鲁 SENAMHI",
+        nightOne: "1晚", nightMany: "{n}晚", wrongPass: "密码错误。", copied: "Wi-Fi 密码已复制！",
+        wRainTip: "带雨具", wColdTip: "注意保暖", wSunTip: "适合露营",
+        wRainAdvice: "可能有雨，请妥善保护装备。", wColdAdvice: "山区夜晚较冷。",
+        wSunAdvice: "非常适合露营与帕隆湖行程。", wToday: "今天", wTomorrow: "明天", wDay3: "后天", wRainLbl: "降水", wRecPrefix: "提示："
+      },
+      ru: {
+        langLabel: "Язык", navLocationSub: "Caraz · 24h", navCodeText: "Гид / Код", weatherLoading: "Загрузка...", weatherBtnMore: "· 3 дня",
+        badgeBooking: "Отлично · Booking.com", badge24h: "24 часа", heroTitleStart: "Комфортный отдых в",
+        heroSubtitle: "Номера с душем, горячая вода 24/7, бесплатная парковка и удобный старт в Кордильеру-Бланка.",
+        btnOpenCalc: "Расчёт проживания", btnWhatsappDir: "WhatsApp", btnCarwashCta: "Мойка авто здесь!",
+        heroCardTag: "Гостям", heroCardTitle: "Правила, цены и услуги",
+        heroCardDesc: "Введите код с ресепшена или после сканирования QR в номере.",
+        heroCardBtn: "Войти",
+        calcPanelTitle: "Онлайн-расчёт номера", btnCloseCalc: "✕ Закрыть", lblRoomType: "Номер",
+        optEco: "Эконом-двухместный (S/ 35)", optMed: "Средний двухместный (S/ 45)", lblNights: "Ночи", lblGuests: "Гости",
+        optG1: "1 Гость", optG2: "2 Гостя",
+        lblExtrasNote: "ℹ️ Указана цена <strong>только за номер</strong>. Доп. услуги — в WhatsApp.",
+        lblTotalEst: "Оценка (подтвердим в WhatsApp)", btnConfirmRes: "Отправить в WhatsApp",
+        hubRooms: "Номера", hubBreakfast: "Завтраки", hubTours: "Туры", hubPlaces: "Места", hubGear: "Снаряжение", hubWifi: "Гид / Код",
+        titleRooms: "Наши номера", roomsHint: "Тарифы только за проживание.", roomsBadge: "Лучшая цена", badgeEco: "ЭКОНОМ", badgeMed: "ХИТ",
+        room1Title: "Эконом-двухместный", room1Desc: "Уютный номер с двуспальной кроватью.", room2Title: "Средний двухместный", room2Desc: "Просторный номер с хорошим светом.",
+        onlyRoomTag: "/ ночь (только номер)", incTitle: "✅ Включено", incList: "• Душ и горячая вода 24/7<br>• Wi-Fi и Smart TV<br>• Парковка бесплатно",
+        extTitle: "➕ Дополнительно", extList: "• Завтрак (S/ 5–15)<br>• Прачечная (S/ 4.50/кг)<br>• Туры и трекинг",
+        btnBookDirectText: "Узнать / Забронировать", carwashBadge: "<i class='fas fa-sparkles'></i> Партнёр · Caraz",
+        carwashTitle: "На авто, мото или минивэне?", carwashDesc: "Мойка в <strong>Carwash Kactus</strong> (8:00–17:00).",
+        carwashBtn: "Помыть авто", breakfastTitle: "Завтраки (доп.)", breakfastSub: "Заказ накануне на ресепшене.",
+        bf1Title: "Рюкзак", bf1Desc: "2 булочки, яйцо, ветчина + кофе.", bf2Title: "Континентальный", bf2Desc: "Яичница, масло, джем, сок, кофе, 3 булочки.",
+        bf3Title: "Американский", bf3Desc: "3 булочки, сок, кофе, омлет и ветчина.", bf4Title: "Royal", bf4Desc: "Ломо сальтадо (без риса), 3 булочки, сок и кофе.",
+        toursTitle: "Туры из Hostal Kactus", toursSub: "Выезд прямо от входа.",
+        tour1Desc: "От 4 чел. · <strong>S/ 40/чел.</strong> · Вход: <strong>S/ 5</strong>.",
+        tour2Desc: "Пересадка Юнгай 6:00 · Около <strong>S/ 96</strong>.",
+        btnAskParon: "О Пароне", btnAskL69: "О Лагуне 69", placesTitle: "Что посмотреть в Карасе",
+        placesSub: "История, смотровые, клубничный маршрут и сладости.", btnMaps: "Google Карты",
+        strawberryBadge: "🍓 ХИТ МАРШРУТ", strawberryMini: "Вверх на авто · Вниз пешком",
+        strawberryTag: "🍓 Клубничный маршрут и лагуна", strawberryTitle: "Клубничный маршрут и лагуна Пампакоча",
+        strawberryDesc: "Лучше <strong>подняться на коллективо</strong> и <strong>спуститься пешком</strong>.",
+        pArchTag: "🏺 Археология", pArchTitle: "Тумшукайко", pArchDesc: "Древний храмовый комплекс.",
+        pNatTag: "🌿 Природа", pNatTitle: "Мирадор Винчус", pNatDesc: "Панорама Кордильеры-Бланка.",
+        pViewTag: "🌄 Вид", pViewTitle: "Мирадор Янайко", pViewDesc: "Закат над долиной.",
+        pMusTag: "🏛️ Культура", pMusTitle: "Музей Караса", pMusDesc: "Керамика и ткани.",
+        pCanTag: "⛰️ Приключения", pCanTitle: "Каньон дель Пато", pCanDesc: "Тоннели в скалах.",
+        pSweetTag: "🍯 Сладости", pSweetTitle: "Маршрут Манхар Бланко", pSweetDesc: "Десерты у площади.",
+        gearTitle: "Прокат снаряжения", gearBadge: "Ориентировочно", btnAskGear: "Уточнить",
+        guestBadge: "Гид для гостей", topAccessTitle: "Код приветствия",
+        guestGateDesc: "Введите PIN с ресепшена или QR из номера.",
+        btnUnlock: "Открыть", wifiNetLabel: "Сеть Wi-Fi:", wifiHint: "Точное имя сети", btnCopy: "Копировать",
+        vipTabRules: "Правила", vipTabCatalog: "Напитки, кемпинг и снеки", vipTabTips: "Экстренно и выезд",
+        rQuietTitle: "Тишина", rQuietDesc: "С <strong>22:00 до 6:30</strong>.",
+        rDoorTitle: "Дверь и звонок", rDoorDesc: "<strong>6:30–21:30</strong>, позже — звонок.",
+        rSmokeTitle: "Курение", rSmokeDesc: "Только на <strong>террасе 3-го этажа</strong>.",
+        rWaterTitle: "Горячая вода", rWaterDesc: "Автомат ВКЛ; плавно: <strong>больше напор = прохладнее</strong>.",
+        rKitchenTitle: "Кухня", rKitchenDesc: "Микроволновка, чайник и <strong>специи бесплатно</strong>.",
+        rFridgeTitle: "Холодильник", rFridgeDesc: "Нижняя полка свободна.",
+        rPetsTitle: "Питомцы", rPetsDesc: "Только <strong>кошки или домашние собаки</strong>.",
+        rAccessTitle: "Безопасность", rAccessDesc: "Только для гостей; закрывайте дверь.",
+        rAlcoholTitle: "Алкоголь и ущерб", rAlcoholDesc: "Свой алкоголь запрещён; ущерб — на ресепшене.",
+        rEmergencyTitle: "Экстренно", rEmergencyDesc: "Аптечка и огнетушитель в коридоре. <strong>105</strong>, <strong>116</strong>.",
+        rCheckoutTitle: "Выезд 😊", rCheckoutDesc: "Проверьте окна, воду, свет и сдайте ключ 😊.",
+        catalogTitle: "Цены: напитки, кемпинг и снеки", catalogSub: "Фильтр или запрос в WhatsApp.",
+        tabAll: "Все", tabDrinks: "Напитки", tabCamping: "Кемпинг", tabSnacks: "Снеки", tabOther: "Другое",
+        mapTitle: "Карта и проезд", travelNoteBadge: "Примерное время",
+        routeHuaraz: "~1.5–2 ч", routeChimbote: "~3.5–4.5 ч", routeTrujillo: "~6–7.5 ч", routeLima: "~8–10 ч",
+        fabLabel: "Бронь", stkFrom: "От", stkCalc: "Расчёт", stkBtn: "Бронь",
+        weatherModalTitle: "Погода Карас · 3 дня", weatherModalSub: "Open-Meteo (2 256 м).",
+        senamhiLabel: "Официально?", senamhiLink: "SENAMHI Перу",
+        nightOne: "1 ночь", nightMany: "{n} ночей", wrongPass: "Неверный код.", copied: "Пароль Wi-Fi скопирован!",
+        wRainTip: "Дождевик", wColdTip: "Теплее", wSunTip: "Для кемпинга",
+        wRainAdvice: "Возможен дождь, берегите снаряжение.", wColdAdvice: "Прохладные ночи в горах.",
+        wSunAdvice: "Отлично для кемпинга и Парона.", wToday: "Сегодня", wTomorrow: "Завтра", wDay3: "3-й день", wRainLbl: "Дождь", wRecPrefix: "Совет:"
       }
     };
-
-    const fallbackLangs = ['fr', 'cs', 'zh', 'pt', 'de', 'ru'];
-    fallbackLangs.forEach(code => {
-      translations[code] = { ...translations.en, ...(translations[code] || {}) };
-    });
 
     function tVal(key) {
       return (translations[currentLang] && translations[currentLang][key]) || translations.es[key] || "";
@@ -1274,7 +1716,7 @@
       navigator.clipboard.writeText(document.getElementById('wifiPassValue').textContent).then(() => alert(tVal('copied')));
     }
 
-    const slideIndexes = { pubCarousel1: 0, pubCarousel2: 0 };
+    const slideIndexes = { pubCarousel1: 0, pubCarousel2: 0, placeCarouselCanyon: 0 };
     function moveSlide(id, dir) {
       const slide = document.getElementById(id).querySelector('.carousel-slide');
       slideIndexes[id] = (slideIndexes[id] + dir + slide.children.length) % slide.children.length;
