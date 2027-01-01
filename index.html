@@ -10,7 +10,7 @@
   <meta property="og:title" content="Hostal Kactus | Alojamiento & Tours en Caraz, Perú">
   <meta property="og:description" content="Habitaciones cómodas, agua caliente 24/7, Wi-Fi, cochera gratis y guías hacia Laguna Parón y Laguna 69. ¡Consulta disponibilidad directa por WhatsApp!">
   <meta property="og:image" content="mediana.png">
-  <meta property="og:url" content="https://hostalkactus.com">
+  <meta property="og:url" content="https://hostal-kactus-caraz.github.io/web/">
   <meta property="og:type" content="website">
 
   <!-- SEO LOCAL (JSON-LD) -->
@@ -47,8 +47,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -99,7 +97,7 @@
     }
     .touch-tile:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 24px -10px rgba(6, 78, 59, 0.22);
     }
     .touch-badge {
       width: 2.75rem;
@@ -129,8 +127,8 @@
 <body class="text-slate-800 antialiased selection:bg-emerald-500 selection:text-white pb-28">
 
   <!-- BARRA SUPERIOR FIJA -->
-  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-emerald-900/10 px-3 sm:px-6 py-2">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-emerald-900/10 px-2.5 sm:px-6 py-2">
+    <div class="max-w-6xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
       <a href="#" class="flex items-center gap-2 shrink-0 group">
         <div class="w-9 h-9 bg-gradient-to-br from-emerald-500 to-teal-700 rounded-2xl flex items-center justify-center text-white shadow-md font-black text-base group-hover:scale-105 transition-transform">K</div>
         <div class="leading-tight">
@@ -154,20 +152,25 @@
         </div>
       </button>
 
-      <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-2xl border border-slate-200 overflow-x-auto no-scrollbar max-w-[125px] sm:max-w-none">
-        <button type="button" class="lang-btn px-2 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 bg-emerald-700 text-white shrink-0 transition" id="btn-es" onclick="changeLanguage('es')"><img src="https://flagcdn.com/w40/es.png" alt="ES" class="w-3.5 h-2.5 object-cover rounded-sm"><span>ES</span></button>
-        <button type="button" class="lang-btn px-2 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 text-slate-600 hover:text-slate-900 shrink-0 transition" id="btn-en" onclick="changeLanguage('en')"><img src="https://flagcdn.com/w40/gb.png" alt="EN" class="w-3.5 h-2.5 object-cover rounded-sm"><span>EN</span></button>
-        <button type="button" class="lang-btn px-2 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 text-slate-600 hover:text-slate-900 shrink-0 transition" id="btn-fr" onclick="changeLanguage('fr')"><img src="https://flagcdn.com/w40/fr.png" alt="FR" class="w-3.5 h-2.5 object-cover rounded-sm"><span>FR</span></button>
-        <button type="button" class="lang-btn px-2 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 text-slate-600 hover:text-slate-900 shrink-0 transition" id="btn-cs" onclick="changeLanguage('cs')"><img src="https://flagcdn.com/w40/cz.png" alt="CS" class="w-3.5 h-2.5 object-cover rounded-sm"><span>CS</span></button>
-        <button type="button" class="lang-btn px-2 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 text-slate-600 hover:text-slate-900 shrink-0 transition" id="btn-zh" onclick="changeLanguage('zh')"><img src="https://flagcdn.com/w40/cn.png" alt="ZH" class="w-3.5 h-2.5 object-cover rounded-sm"><span>中文</span></button>
-        <button type="button" class="lang-btn px-2 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 text-slate-600 hover:text-slate-900 shrink-0 transition" id="btn-pt" onclick="changeLanguage('pt')"><img src="https://flagcdn.com/w40/br.png" alt="PT" class="w-3.5 h-2.5 object-cover rounded-sm"><span>PT</span></button>
-        <button type="button" class="lang-btn px-2 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 text-slate-600 hover:text-slate-900 shrink-0 transition" id="btn-de" onclick="changeLanguage('de')"><img src="https://flagcdn.com/w40/de.png" alt="DE" class="w-3.5 h-2.5 object-cover rounded-sm"><span>DE</span></button>
-        <button type="button" class="lang-btn px-2 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 text-slate-600 hover:text-slate-900 shrink-0 transition" id="btn-ru" onclick="changeLanguage('ru')"><img src="https://flagcdn.com/w40/ru.png" alt="RU" class="w-3.5 h-2.5 object-cover rounded-sm"><span>RU</span></button>
+      <!-- Selector de Idiomas legible en celular -->
+      <div class="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-2xl border border-slate-200 w-full sm:w-auto order-3 sm:order-none overflow-x-auto no-scrollbar">
+        <span class="text-[10px] font-extrabold text-slate-500 uppercase shrink-0 flex items-center gap-1 pr-1 border-r border-slate-300">
+          <i class="fas fa-globe text-emerald-700"></i>
+          <span data-i18n="langLabel">Idioma</span>
+        </span>
+        <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 bg-emerald-700 text-white shrink-0 transition" id="btn-es" onclick="changeLanguage('es')"><img src="https://flagcdn.com/w40/es.png" alt="ES" class="w-4 h-3 object-cover rounded-sm"><span>ES</span></button>
+        <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-slate-700 hover:text-slate-950 shrink-0 transition" id="btn-en" onclick="changeLanguage('en')"><img src="https://flagcdn.com/w40/gb.png" alt="EN" class="w-4 h-3 object-cover rounded-sm"><span>EN</span></button>
+        <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-slate-700 hover:text-slate-950 shrink-0 transition" id="btn-fr" onclick="changeLanguage('fr')"><img src="https://flagcdn.com/w40/fr.png" alt="FR" class="w-4 h-3 object-cover rounded-sm"><span>FR</span></button>
+        <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-slate-700 hover:text-slate-950 shrink-0 transition" id="btn-cs" onclick="changeLanguage('cs')"><img src="https://flagcdn.com/w40/cz.png" alt="CS" class="w-4 h-3 object-cover rounded-sm"><span>CS</span></button>
+        <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-slate-700 hover:text-slate-950 shrink-0 transition" id="btn-zh" onclick="changeLanguage('zh')"><img src="https://flagcdn.com/w40/cn.png" alt="ZH" class="w-4 h-3 object-cover rounded-sm"><span>中文</span></button>
+        <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-slate-700 hover:text-slate-950 shrink-0 transition" id="btn-pt" onclick="changeLanguage('pt')"><img src="https://flagcdn.com/w40/br.png" alt="PT" class="w-4 h-3 object-cover rounded-sm"><span>PT</span></button>
+        <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-slate-700 hover:text-slate-950 shrink-0 transition" id="btn-de" onclick="changeLanguage('de')"><img src="https://flagcdn.com/w40/de.png" alt="DE" class="w-4 h-3 object-cover rounded-sm"><span>DE</span></button>
+        <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-slate-700 hover:text-slate-950 shrink-0 transition" id="btn-ru" onclick="changeLanguage('ru')"><img src="https://flagcdn.com/w40/ru.png" alt="RU" class="w-4 h-3 object-cover rounded-sm"><span>RU</span></button>
       </div>
 
-      <a href="#sec-vip" class="hidden sm:flex bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-2 rounded-2xl text-[11px] font-bold items-center gap-1.5 shrink-0 border border-emerald-200 transition">
+      <a href="?acceso=vip#sec-vip" class="hidden sm:flex bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-2 rounded-2xl text-[11px] font-bold items-center gap-1.5 shrink-0 border border-emerald-200 transition">
         <i class="fas fa-key text-emerald-600"></i>
-        <span data-i18n="navCodeText">Código de Huésped</span>
+        <span data-i18n="navCodeText">Guía / Clave</span>
       </a>
     </div>
   </nav>
@@ -177,49 +180,80 @@
     <div class="hero-bg absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('mediana.png');"></div>
     <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/90 via-teal-950/75 to-emerald-900/85"></div>
 
-    <div class="relative z-10 max-w-4xl mx-auto text-center space-y-5">
-      <div class="flex flex-wrap items-center justify-center gap-2">
-        <a href="https://www.booking.com/hotel/pe/kactus-hostal-caraz.es.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold">
-          <span class="bg-blue-600 text-white px-1.5 py-0.5 rounded-md text-[10px] font-black">8.9</span>
-          <span data-i18n="badgeBooking">Fabuloso · Booking.com</span>
-        </a>
-        <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-500/85 via-amber-400/85 to-emerald-400/85 text-slate-950 px-3 py-1 rounded-full text-[10px] font-black">
-          <i class="fas fa-heart"></i> Travel Proud
-        </span>
-        <a href="https://maps.google.com/?q=Hostal+Kactus+Caraz+Peru" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold">
-          <i class="fas fa-star text-amber-400"></i> 5.0 Google
-        </a>
-        <span class="inline-flex items-center gap-1.5 bg-emerald-500/25 backdrop-blur-md border border-emerald-300/40 px-3 py-1 rounded-full text-[11px] font-bold">
-          <i class="fas fa-clock text-amber-300"></i> <span data-i18n="badge24h">Atención 24 horas</span>
-        </span>
+    <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 text-center lg:text-left space-y-5">
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+          <a href="https://www.booking.com/hotel/pe/kactus-hostal-caraz.es.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold">
+            <span class="bg-blue-600 text-white px-1.5 py-0.5 rounded-md text-[10px] font-black">8.9</span>
+            <span data-i18n="badgeBooking">Fabuloso · Booking.com</span>
+          </a>
+          <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-500/85 via-amber-400/85 to-emerald-400/85 text-slate-950 px-3 py-1 rounded-full text-[10px] font-black">
+            <i class="fas fa-heart"></i> Travel Proud
+          </span>
+          <a href="https://maps.google.com/?q=Hostal+Kactus+Caraz+Peru" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold">
+            <i class="fas fa-star text-amber-400"></i> 5.0 Google
+          </a>
+          <span class="inline-flex items-center gap-1.5 bg-emerald-500/25 backdrop-blur-md border border-emerald-300/40 px-3 py-1 rounded-full text-[11px] font-bold">
+            <i class="fas fa-clock text-amber-300"></i> <span data-i18n="badge24h">Atención 24 horas</span>
+          </span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+          <span data-i18n="heroTitleStart">Tu descanso cómodo, seguro y completo en</span>
+          <span class="text-amber-300"> Caraz, Perú</span>
+        </h1>
+        <p class="text-emerald-100 text-sm sm:text-base max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+          Habitaciones acogedoras con baño privado, agua caliente 24/7, cochera gratis y la mejor ubicación para explorar la Cordillera Blanca.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+          <button type="button" onclick="toggleCalculator()" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl text-sm shadow-xl transition transform hover:scale-[1.02] flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fas fa-sliders"></i>
+            <span data-i18n="btnOpenCalc">Armar mi Estadía / Cotizar</span>
+          </button>
+          <button type="button" onclick="sendGlobalWhatsApp()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3.5 rounded-2xl text-sm border border-emerald-400/40 shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+            <i class="fab fa-whatsapp text-lg"></i>
+            <span data-i18n="btnWhatsappDir">Consultar por WhatsApp</span>
+          </button>
+          <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-extrabold px-5 py-3.5 rounded-2xl text-sm shadow-xl flex items-center justify-center gap-2 transition transform hover:scale-[1.03]">
+            <i class="fas fa-car-wash text-base"></i>
+            <span data-i18n="btnCarwashCta">¡Lava tu vehículo aquí!</span>
+          </a>
+        </div>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight max-w-3xl mx-auto">
-        <span data-i18n="heroTitleStart">Tu descanso cómodo, seguro y completo en</span>
-        <span class="text-amber-300"> Caraz, Perú</span>
-      </h1>
-      <p class="text-emerald-100 text-sm sm:text-base max-w-xl mx-auto leading-relaxed" data-i18n="heroSubtitle">
-        Habitaciones acogedoras con baño privado, agua caliente 24/7, cochera gratis y la mejor ubicación para explorar la Cordillera Blanca.
-      </p>
+      <!-- TARJETA BLANCA ELEGANTE DE ACCESO A NORMAS Y SERVICIOS -->
+      <aside class="lg:col-span-4">
+        <div class="bg-white text-slate-800 rounded-3xl p-5 shadow-2xl border-2 border-white/90 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-700 flex items-center justify-center text-xl shrink-0 shadow-sm">
+              <i class="fas fa-key"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full" data-i18n="heroCardTag">Huéspedes</span>
+              <h2 class="font-extrabold text-base text-slate-900 mt-1 leading-snug" data-i18n="heroCardTitle">Consulta normas del hostal, precios y más servicios</h2>
+            </div>
+          </div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-        <button type="button" onclick="toggleCalculator()" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-7 py-3.5 rounded-2xl text-sm shadow-xl transition transform hover:scale-[1.02] flex items-center justify-center gap-2 cursor-pointer">
-          <i class="fas fa-sliders"></i>
-          <span data-i18n="btnOpenCalc">Armar mi Estadía / Cotizar</span>
-        </button>
-        <button type="button" onclick="sendGlobalWhatsApp()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-2xl text-sm border border-emerald-400/40 shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
-          <i class="fab fa-whatsapp text-lg"></i>
-          <span data-i18n="btnWhatsappDir">Consultar por WhatsApp</span>
-        </button>
-        <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-extrabold px-5 py-3.5 rounded-2xl text-sm shadow-xl flex items-center justify-center gap-2 transition transform hover:scale-[1.03]">
-          <i class="fas fa-car-wash text-base"></i>
-          <span data-i18n="btnCarwashCta">¡Lava tu vehículo aquí!</span>
-        </a>
-      </div>
+          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="heroCardDesc">
+            Acá ingresa tu código brindado en recepción o abre el enlace de acceso directo para entrar a la zona privada.
+          </p>
+
+          <div class="flex gap-2">
+            <input type="password" id="heroCodeInput" placeholder="ej. 1234" onkeypress="if(event.key==='Enter') jumpToGuestGuide('heroCodeInput')" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <button type="button" onclick="jumpToGuestGuide('heroCodeInput')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold px-4 py-2.5 rounded-2xl text-xs shrink-0 cursor-pointer transition" data-i18n="heroCardBtn">Entrar</button>
+          </div>
+
+          <a href="?acceso=vip#sec-vip" class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-2xl text-[11px] transition">
+            <i class="fas fa-link text-emerald-700"></i>
+            <span data-i18n="heroCardLink">Enlace de acceso directo a zona privada</span>
+          </a>
+        </div>
+      </aside>
     </div>
 
     <!-- CALCULADORA SOLO HABITACIÓN -->
-    <div id="calculatorPanel" class="hidden relative z-20 max-w-4xl mx-auto mt-6 bg-white text-slate-800 p-5 sm:p-6 rounded-3xl shadow-2xl space-y-4 border border-emerald-100">
+    <div id="calculatorPanel" class="hidden relative z-20 max-w-4xl mx-auto mt-8 bg-white text-slate-800 p-5 sm:p-6 rounded-3xl shadow-2xl space-y-4 border border-emerald-100">
       <div class="flex justify-between items-center border-b border-slate-100 pb-3">
         <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
           <i class="fas fa-sliders text-emerald-600"></i>
@@ -308,7 +342,7 @@
           <div class="w-14 h-14 rounded-full bg-sky-100 border-2 border-sky-400 text-sky-700 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-car"></i></div>
           <span class="text-[11px] font-bold text-sky-800 text-center">Carwash</span>
         </a>
-        <a href="#sec-vip" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
+        <a href="?acceso=vip#sec-vip" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
           <div class="w-14 h-14 rounded-full bg-slate-900 border-2 border-emerald-400 text-amber-300 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-key"></i></div>
           <span class="text-[11px] font-bold text-slate-700 text-center" data-i18n="hubWifi">Guía / Clave</span>
         </a>
@@ -498,14 +532,44 @@
       </div>
     </section>
 
-    <!-- 4. LUGARES TURÍSTICOS DE CARAZ -->
+    <!-- 4. LUGARES TURÍSTICOS DE CARAZ (INCLUYE RUTA DE LA FRESA Y LAGUNA PAMPACOCHA) -->
     <section id="sec-places" class="scroll-mt-20 space-y-6 reveal">
       <div class="text-center max-w-2xl mx-auto space-y-1.5">
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="placesTitle">Qué ver y probar cerca de Caraz</h2>
-        <p class="text-xs sm:text-sm text-slate-600" data-i18n="placesSub">Descubre historia preinca, miradores andinos y la tradición dulce de nuestra ciudad.</p>
+        <p class="text-xs sm:text-sm text-slate-600" data-i18n="placesSub">Descubre historia preinca, miradores andinos, la Ruta de la Fresa y la tradición dulce de nuestra ciudad.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
+        <!-- Ruta de la Fresa & Laguna Pampacocha (Destacada con pampacocha.png) -->
+        <div class="app-card overflow-hidden flex flex-col justify-between border-rose-300 lg:col-span-2">
+          <div class="grid grid-cols-1 sm:grid-cols-12 h-full">
+            <div class="sm:col-span-5 relative min-h-[190px] bg-slate-900 text-white p-4 flex flex-col justify-between cursor-pointer" onclick="openModal('pampacocha.png')">
+              <img src="pampacocha.png" alt="Laguna Pampacocha y Ruta de la Fresa" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+              <span class="relative z-10 self-start bg-rose-500 text-white font-black text-[10px] px-2.5 py-1 rounded-full">🍓 RUTA FAVORITA</span>
+              <div class="relative z-10 bg-black/55 backdrop-blur-sm rounded-xl p-2.5 text-[11px]">
+                <div class="font-extrabold text-amber-300">Laguna Pampacocha</div>
+                <div class="text-rose-100 text-[10px]">Sube en colectivo · Baja caminando</div>
+              </div>
+            </div>
+            <div class="sm:col-span-7 p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="bg-rose-100 text-rose-800 font-black text-[10px] px-2.5 py-1 rounded-full" data-i18n="strawberryTag">🍓 Ruta de la Fresa & Laguna</span>
+                  <span class="text-slate-500 font-bold"><i class="fas fa-route mr-1"></i>Colectivo / Trek</span>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-base" data-i18n="strawberryTitle">Ruta de la Fresa y Laguna Pampacocha</h3>
+                <p class="text-slate-600 leading-relaxed" data-i18n="strawberryDesc">
+                  Una de las salidas más queridas en Caraz. En la zona abundan los cultivos de fresa; lo ideal es <strong>subir en colectivo</strong> para ahorrar energía y <strong>bajar caminando</strong> disfrutando del paisaje y la brisa.
+                </p>
+              </div>
+              <a href="https://maps.google.com/?q=Laguna+Pampacocha+Caraz+Peru" target="_blank" rel="noopener" class="bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-900 border border-rose-200 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div class="app-card p-5 flex flex-col justify-between gap-3">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -513,7 +577,7 @@
               <span class="text-slate-500 font-bold"><i class="fas fa-walking mr-1"></i>~1 km · 15 min</span>
             </div>
             <h3 class="font-extrabold text-slate-900 text-sm">Sitio Arqueológico de Tumshukayko</h3>
-            <p class="text-slate-600 leading-relaxed">Uno de los centros ceremoniales más antiguos del Callejón de Huaylas (anterior a Chavín). Muros escalonados de piedra tallada con vistas al Huandoy.</p>
+            <p class="text-slate-600 leading-relaxed">Uno de los centros ceremoniales más antiguos del Callejón de Huaylas (anterior a Chavín). Muros escalonados con vistas al Huandoy.</p>
           </div>
           <a href="https://maps.google.com/?q=Tumshukayko+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-orange-500 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
             <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
@@ -628,133 +692,198 @@
 
     <!-- 6. GUÍA DE HUÉSPEDES PRIVADA (PIN 301298 / ?acceso=vip) -->
     <section id="sec-vip" class="scroll-mt-20 reveal">
-      <div class="app-card p-6 sm:p-8 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white border-emerald-500/30 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div class="app-card p-6 sm:p-8 bg-white border-emerald-200 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div>
-            <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
               <i class="fas fa-shield-halved"></i> <span data-i18n="guestBadge">Guía Privada · Huéspedes</span>
             </span>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-2" data-i18n="topAccessTitle">¿Ya tienes tu código de bienvenida?</h2>
-            <p class="text-xs text-slate-300 mt-1" data-i18n="guestGateDesc">Ingresa el código <strong>301298</strong> (o abre el enlace privado) para ver Wi-Fi, normas táctiles y precios de tienda y camping.</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2" data-i18n="topAccessTitle">¿Ya tienes tu código de bienvenida?</h2>
+            <p class="text-xs text-slate-600 mt-1" data-i18n="guestGateDesc">Ingresa el código brindado en recepción (ej. 1234) o abre tu enlace privado para ver Wi-Fi, normas y precios.</p>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto md:min-w-[340px]">
-            <input type="password" id="passInput" placeholder="Código (ej. 301298)" onkeypress="handleKey(event)" class="px-4 py-3 rounded-2xl bg-slate-800/90 border border-slate-600 text-xs text-white flex-1 focus:outline-none focus:border-emerald-400">
-            <button type="button" onclick="unlockGuide()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3 px-5 rounded-2xl text-xs cursor-pointer transition shrink-0" data-i18n="btnUnlock">Desbloquear</button>
+            <input type="password" id="passInput" placeholder="ej. 1234" onkeypress="handleKey(event)" class="px-4 py-3 rounded-2xl bg-slate-50 border border-slate-300 text-xs text-slate-900 flex-1 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <button type="button" onclick="unlockGuide()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3 px-5 rounded-2xl text-xs cursor-pointer transition shrink-0" data-i18n="btnUnlock">Desbloquear</button>
           </div>
         </div>
 
         <div id="secretGuide" class="hidden space-y-7 pt-1">
           <!-- Wi-Fi -->
-          <div class="bg-gradient-to-r from-emerald-900/90 to-teal-900/90 p-4 sm:p-5 rounded-2xl border-2 border-emerald-400/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3.5">
-              <div class="touch-badge bg-emerald-400/20 border-emerald-300 text-amber-300"><i class="fas fa-wifi"></i></div>
-              <div class="text-sm font-extrabold">
-                <span data-i18n="wifiNetLabel">Red Wi-Fi:</span> <span class="text-amber-300">Segundo Piso</span>
-                <span class="block text-[11px] font-normal text-emerald-200" data-i18n="wifiHint">Búscala tal cual en tu celular</span>
+              <div class="touch-badge bg-white border-emerald-500 text-emerald-700"><i class="fas fa-wifi"></i></div>
+              <div class="text-sm font-extrabold text-slate-900">
+                <span data-i18n="wifiNetLabel">Red Wi-Fi:</span> <span class="text-emerald-700">Segundo Piso</span>
+                <span class="block text-[11px] font-normal text-slate-600" data-i18n="wifiHint">Búscala tal cual en tu celular</span>
               </div>
             </div>
-            <div class="flex items-center gap-2 bg-black/40 border border-emerald-400/30 px-4 py-2.5 rounded-xl text-xs">
-              <strong id="wifiPassValue" class="text-white font-mono">Ramirez@2025</strong>
+            <div class="flex items-center gap-2 bg-white border border-emerald-200 px-4 py-2.5 rounded-xl text-xs">
+              <strong id="wifiPassValue" class="text-slate-900 font-mono">Ramirez@2025</strong>
               <button type="button" onclick="copyWifi()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-[10px] cursor-pointer" data-i18n="btnCopy">Copiar</button>
             </div>
           </div>
 
-          <!-- NORMAS DEL ALOJAMIENTO (PANTALLA TÁCTIL) -->
-          <div class="space-y-3">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="font-display text-xl font-bold text-amber-300 flex items-center gap-2">
-                <i class="fas fa-clipboard-list"></i> <span data-i18n="rulesTitle">Normas del Alojamiento</span>
-              </h3>
-              <span class="text-[11px] text-slate-300" data-i18n="rulesSub">Guía rápida para tu comodidad y descanso</span>
-            </div>
+          <!-- SUB-NAVEGACIÓN TÁCTIL DE LA ZONA PRIVADA -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="switchVipTab('rules')" id="vipTab-rules" class="vip-tab px-4 py-2 rounded-2xl text-xs font-extrabold bg-emerald-700 text-white cursor-pointer"><i class="fas fa-clipboard-check mr-1.5"></i><span data-i18n="vipTabRules">Normas clave</span></button>
+            <button type="button" onclick="switchVipTab('catalog')" id="vipTab-catalog" class="vip-tab px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer"><i class="fas fa-store mr-1.5"></i><span data-i18n="vipTabCatalog">Bebidas, Camping y Snacks</span></button>
+            <button type="button" onclick="switchVipTab('tips')" id="vipTab-tips" class="vip-tab px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer"><i class="fas fa-kit-medical mr-1.5"></i><span data-i18n="vipTabTips">Emergencias y Salida</span></button>
+          </div>
 
+          <!-- BLOQUE 1: NORMAS CLAVE -->
+          <div id="vipPanel-rules" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
-              <div class="touch-tile bg-sky-950/60 border-sky-400/60 p-4 flex items-start gap-3">
-                <div class="touch-badge bg-sky-500/20 border-sky-300 text-sky-300"><i class="fas fa-door-open"></i></div>
+              <div class="touch-tile bg-indigo-50 border-indigo-300 p-4 flex items-start gap-3">
+                <div class="touch-badge bg-white border-indigo-400 text-indigo-700"><i class="fas fa-moon"></i></div>
                 <div>
-                  <div class="font-extrabold text-sky-200 text-sm" data-i18n="rDoorTitle">Puerta abierta y timbre</div>
-                  <p class="text-slate-200 mt-1 leading-relaxed" data-i18n="rDoorDesc">Abierta de <strong>6:30 a.m. a 9:30 p.m.</strong> Fuera de ese horario puedes ingresar tocando el timbre.</p>
+                  <div class="font-extrabold text-indigo-950 text-sm" data-i18n="rQuietTitle">Horario de silencio</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed" data-i18n="rQuietDesc">De <strong>10:00 p.m. a 6:30 a.m.</strong></p>
                 </div>
               </div>
 
-              <div class="touch-tile bg-indigo-950/60 border-indigo-400/60 p-4 flex items-start gap-3">
-                <div class="touch-badge bg-indigo-500/20 border-indigo-300 text-indigo-300"><i class="fas fa-moon"></i></div>
+              <div class="touch-tile bg-sky-50 border-sky-300 p-4 flex items-start gap-3">
+                <div class="touch-badge bg-white border-sky-400 text-sky-700"><i class="fas fa-door-open"></i></div>
                 <div>
-                  <div class="font-extrabold text-indigo-200 text-sm" data-i18n="rQuietTitle">Horario de silencio</div>
-                  <p class="text-slate-200 mt-1 leading-relaxed" data-i18n="rQuietDesc">Respetar silencio desde las <strong>10:00 p.m. hasta las 6:30 a.m.</strong> (o 6:30 p.m. según aviso interno).</p>
+                  <div class="font-extrabold text-sky-950 text-sm" data-i18n="rDoorTitle">Puerta abierta y timbre</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed" data-i18n="rDoorDesc">Abierta de <strong>6:30 a.m. a 9:30 p.m.</strong> Fuera de ese horario, toca el timbre.</p>
                 </div>
               </div>
 
-              <div class="touch-tile bg-amber-950/60 border-amber-400/60 p-4 flex items-start gap-3">
-                <div class="touch-badge bg-amber-500/20 border-amber-300 text-amber-300"><i class="fas fa-smoking"></i></div>
+              <div class="touch-tile bg-amber-50 border-amber-300 p-4 flex items-start gap-3">
+                <div class="touch-badge bg-white border-amber-400 text-amber-700"><i class="fas fa-smoking"></i></div>
                 <div>
-                  <div class="font-extrabold text-amber-200 text-sm" data-i18n="rSmokeTitle">Zona para fumar</div>
-                  <p class="text-slate-200 mt-1 leading-relaxed" data-i18n="rSmokeDesc">Exclusivamente en el <strong>3.er piso, en la terraza</strong>.</p>
+                  <div class="font-extrabold text-amber-950 text-sm" data-i18n="rSmokeTitle">Zona para fumar</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed" data-i18n="rSmokeDesc">Solo en el <strong>3.er piso, en la terraza</strong>.</p>
                 </div>
               </div>
 
-              <div class="touch-tile bg-orange-950/60 border-orange-400/60 p-4 flex items-start gap-3">
-                <div class="touch-badge bg-orange-500/20 border-orange-300 text-orange-300"><i class="fas fa-shower"></i></div>
+              <div class="touch-tile bg-orange-50 border-orange-300 p-4 flex items-start gap-3">
+                <div class="touch-badge bg-white border-orange-400 text-orange-700"><i class="fas fa-shower"></i></div>
                 <div>
-                  <div class="font-extrabold text-orange-200 text-sm" data-i18n="rWaterTitle">Agua caliente</div>
-                  <p class="text-slate-200 mt-1 leading-relaxed" data-i18n="rWaterDesc">Verifica la <strong>llave térmica arriba</strong> y gira suave: <strong>más presión = más fría</strong>, <strong>menos presión = más caliente</strong>.</p>
+                  <div class="font-extrabold text-orange-950 text-sm" data-i18n="rWaterTitle">Agua caliente</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed" data-i18n="rWaterDesc">Llave térmica arriba encendida; gira suave: <strong>más presión = más fría</strong>, <strong>menos = más caliente</strong>.</p>
                 </div>
               </div>
 
-              <div class="touch-tile bg-emerald-950/60 border-emerald-400/60 p-4 flex items-start gap-3">
-                <div class="touch-badge bg-emerald-500/20 border-emerald-300 text-emerald-300"><i class="fas fa-broom"></i></div>
+              <div class="touch-tile bg-emerald-50 border-emerald-300 p-4 flex items-start gap-3">
+                <div class="touch-badge bg-white border-emerald-400 text-emerald-700"><i class="fas fa-utensils"></i></div>
                 <div>
-                  <div class="font-extrabold text-emerald-200 text-sm" data-i18n="rCleanTitle">Aseo y limpieza</div>
-                  <p class="text-slate-200 mt-1 leading-relaxed" data-i18n="rCleanDesc">Papel higiénico o útiles extra <strong>sin costo</strong> y limpieza de habitación a pedido en recepción.</p>
+                  <div class="font-extrabold text-emerald-950 text-sm" data-i18n="rKitchenTitle">Cocina y condimentos libres</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed" data-i18n="rKitchenDesc">Microondas, hervidora y cocina a tu disposición. <strong>Aceite, sal, pimienta, comino y especias</strong> libres. Lava y guarda al terminar.</p>
                 </div>
               </div>
 
-              <div class="touch-tile bg-cyan-950/60 border-cyan-400/60 p-4 flex items-start gap-3">
-                <div class="touch-badge bg-cyan-500/20 border-cyan-300 text-cyan-300"><i class="fas fa-snowflake"></i></div>
+              <div class="touch-tile bg-cyan-50 border-cyan-300 p-4 flex items-start gap-3">
+                <div class="touch-badge bg-white border-cyan-400 text-cyan-700"><i class="fas fa-snowflake"></i></div>
                 <div>
-                  <div class="font-extrabold text-cyan-200 text-sm" data-i18n="rFridgeTitle">Exhibidora y refrigeración</div>
-                  <p class="text-slate-200 mt-1 leading-relaxed" data-i18n="rFridgeDesc">Exhibidora en recepción; la <strong>parte baja</strong> está disponible para guardar comida, yogurt, etc.</p>
+                  <div class="font-extrabold text-cyan-950 text-sm" data-i18n="rFridgeTitle">Exhibidora y refrigeración</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed" data-i18n="rFridgeDesc">Parte baja de la exhibidora libre para comida, yogurt, etc.</p>
                 </div>
               </div>
 
-              <div class="touch-tile bg-rose-950/60 border-rose-400/60 p-4 flex items-start gap-3 sm:col-span-2 lg:col-span-3">
-                <div class="touch-badge bg-rose-500/20 border-rose-300 text-rose-300"><i class="fas fa-utensils"></i></div>
+              <div class="touch-tile bg-purple-50 border-purple-300 p-4 flex items-start gap-3">
+                <div class="touch-badge bg-white border-purple-400 text-purple-700"><i class="fas fa-paw"></i></div>
                 <div>
-                  <div class="font-extrabold text-rose-200 text-sm" data-i18n="rKitchenTitle">Cocina compartida y extras</div>
-                  <p class="text-slate-200 mt-1 leading-relaxed" data-i18n="rKitchenDesc">Microondas, hervidora y cocina compartida a tu disposición. Condimentos básicos (<strong>sal, pimienta, comino y aceite</strong>) gratis. Para cualquier servicio extra, consúltanos sin dudar.</p>
+                  <div class="font-extrabold text-purple-950 text-sm" data-i18n="rPetsTitle">Mascotas</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed" data-i18n="rPetsDesc">Solo <strong>gatos o perros domesticados</strong>. Responsabilidad del huésped por daños.</p>
+                </div>
+              </div>
+
+              <div class="touch-tile bg-rose-50 border-rose-300 p-4 flex items-start gap-3">
+                <div class="touch-badge bg-white border-rose-400 text-rose-700"><i class="fas fa-user-lock"></i></div>
+                <div>
+                  <div class="font-extrabold text-rose-950 text-sm" data-i18n="rAccessTitle">Acceso y seguridad</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed" data-i18n="rAccessDesc">Habitaciones solo huéspedes registrados; visitas previo aviso en áreas comunes. Deja puerta cerrada y no dejes objetos de valor afuera.</p>
+                </div>
+              </div>
+
+              <div class="touch-tile bg-amber-50 border-amber-400 p-4 flex items-start gap-3">
+                <div class="touch-badge bg-white border-amber-500 text-amber-800"><i class="fas fa-wine-bottle"></i></div>
+                <div>
+                  <div class="font-extrabold text-amber-950 text-sm" data-i18n="rAlcoholTitle">Bebidas alcohólicas y daños</div>
+                  <p class="text-slate-700 mt-1 leading-relaxed" data-i18n="rAlcoholDesc">Prohibido ingresar alcohol externo. Daños a habitaciones, ropa de cama o baño se pagan en recepción.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- CATÁLOGO TÁCTIL DE PRECIOS (TIENDA, BEBIDAS, CAMPING, SNACKS Y OTROS) -->
-          <div class="space-y-4">
+          <!-- BLOQUE 2: CATÁLOGO TÁCTIL DE PRECIOS -->
+          <div id="vipPanel-catalog" class="hidden space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
-                  <i class="fas fa-store text-amber-400"></i> <span data-i18n="catalogTitle">Precios: Bebidas, Camping, Snacks y Otros</span>
+                <h3 class="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+                  <i class="fas fa-store text-emerald-700"></i> <span data-i18n="catalogTitle">Precios: Bebidas, Camping, Snacks y Otros</span>
                 </h3>
-                <p class="text-[11px] text-slate-300" data-i18n="catalogSub">Toca un filtro o consulta cualquier ítem por WhatsApp.</p>
+                <p class="text-[11px] text-slate-600" data-i18n="catalogSub">Toca un filtro o consulta cualquier ítem por WhatsApp.</p>
               </div>
               <div class="flex flex-wrap gap-1.5" id="catalogTabs">
-                <button type="button" data-cat="all" onclick="filterCatalog('all')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-400 text-slate-950 cursor-pointer" data-i18n="tabAll">Todos</button>
-                <button type="button" data-cat="drinks" onclick="filterCatalog('drinks')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 text-sky-300 border border-sky-500/40 cursor-pointer" data-i18n="tabDrinks">Bebidas</button>
-                <button type="button" data-cat="camping" onclick="filterCatalog('camping')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 text-emerald-300 border border-emerald-500/40 cursor-pointer" data-i18n="tabCamping">Camping</button>
-                <button type="button" data-cat="snacks" onclick="filterCatalog('snacks')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 text-amber-300 border border-amber-500/40 cursor-pointer" data-i18n="tabSnacks">Piqueos / Snacks</button>
-                <button type="button" data-cat="other" onclick="filterCatalog('other')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 text-fuchsia-300 border border-fuchsia-500/40 cursor-pointer" data-i18n="tabOther">Otros</button>
+                <button type="button" data-cat="all" onclick="filterCatalog('all')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-400 text-slate-950 ring-2 ring-slate-900 cursor-pointer" data-i18n="tabAll">Todos</button>
+                <button type="button" data-cat="drinks" onclick="filterCatalog('drinks')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sky-50 text-sky-900 border border-sky-300 cursor-pointer" data-i18n="tabDrinks">Bebidas</button>
+                <button type="button" data-cat="camping" onclick="filterCatalog('camping')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer" data-i18n="tabCamping">Camping</button>
+                <button type="button" data-cat="snacks" onclick="filterCatalog('snacks')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-300 cursor-pointer" data-i18n="tabSnacks">Piqueos / Snacks</button>
+                <button type="button" data-cat="other" onclick="filterCatalog('other')" class="cat-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-fuchsia-50 text-fuchsia-900 border border-fuchsia-300 cursor-pointer" data-i18n="tabOther">Otros</button>
               </div>
             </div>
-
             <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <!-- BLOQUE 3: EMERGENCIAS, LIMPIEZA Y CHECK-OUT -->
+          <div id="vipPanel-tips" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="touch-tile bg-red-50 border-red-300 p-5 space-y-2">
+              <div class="flex items-center gap-2.5 font-extrabold text-red-950 text-sm">
+                <div class="touch-badge bg-white border-red-400 text-red-600"><i class="fas fa-kit-medical"></i></div>
+                <span data-i18n="rEmergencyTitle">Emergencias en el pasadizo</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed" data-i18n="rEmergencyDesc">
+                Botiquín y extintor de primeros auxilios en el pasadizo. Allí también están los números de emergencia: <strong>PNP (105)</strong>, <strong>Bomberos (116)</strong>, SAMU (106) y recepción 24h.
+              </p>
+            </div>
+
+            <div class="touch-tile bg-emerald-50 border-emerald-300 p-5 space-y-2">
+              <div class="flex items-center gap-2.5 font-extrabold text-emerald-950 text-sm">
+                <div class="touch-badge bg-white border-emerald-400 text-emerald-700"><i class="fas fa-smile-beam"></i></div>
+                <span data-i18n="rCheckoutTitle">Al retirarte 😊</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed" data-i18n="rCheckoutDesc">
+                Verifica tus pertenencias, cierra ventanas y puertas, comprueba llave de agua cerrada y luces apagadas, avisa a recepción y deja la llave 😊. Papel/aseo extra y limpieza a pedido sin costo.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. MAPA -->
-    <section id="sec-map" class="scroll-mt-20 space-y-4 reveal">
-      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="mapTitle">Mapa y Cómo Llegar</h2>
+    <!-- 7. MAPA Y TIEMPOS ESTIMADOS DE LLEGADA -->
+    <section id="sec-map" class="scroll-mt-20 space-y-5 reveal">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="mapTitle">Mapa y Cómo Llegar</h2>
+        <span class="text-[11px] font-bold text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full" data-i18n="travelNoteBadge">Tiempos referenciales · Varían por tráfico o paradas</span>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="app-card p-4 border-sky-200">
+          <div class="font-black text-sky-800 text-sm">Huaraz</div>
+          <div class="font-extrabold text-slate-900 mt-1">~1h 30m – 2h</div>
+          <p class="text-slate-600 mt-1" data-i18n="routeHuaraz">Colectivo o bus por el Callejón de Huaylas.</p>
+        </div>
+        <div class="app-card p-4 border-emerald-200">
+          <div class="font-black text-emerald-800 text-sm">Chimbote</div>
+          <div class="font-extrabold text-slate-900 mt-1">~3h 30m – 4h 30m</div>
+          <p class="text-slate-600 mt-1" data-i18n="routeChimbote">Ruta por Cañón del Pato / Huallanca (revisa clima).</p>
+        </div>
+        <div class="app-card p-4 border-amber-200">
+          <div class="font-black text-amber-800 text-sm">Trujillo</div>
+          <div class="font-extrabold text-slate-900 mt-1">~6h – 7h 30m</div>
+          <p class="text-slate-600 mt-1" data-i18n="routeTrujillo">Costa hasta Chimbote y desvío a la sierra.</p>
+        </div>
+        <div class="app-card p-4 border-indigo-200">
+          <div class="font-black text-indigo-800 text-sm">Lima</div>
+          <div class="font-extrabold text-slate-900 mt-1">~8h – 10h</div>
+          <p class="text-slate-600 mt-1" data-i18n="routeLima">Bus nocturno recomendado para aclimatarte.</p>
+        </div>
+      </div>
+
       <div class="app-card overflow-hidden h-64 sm:h-72">
         <iframe title="Mapa de Caraz" class="w-full h-full border-0" loading="lazy" src="https://maps.google.com/maps?q=Hostal%20Kactus%20Caraz%20Peru&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
@@ -834,37 +963,37 @@
     };
 
     const catalogItems = [
-      { id: 'agua', cat: 'drinks', price: 'S/ 3.00', icon: 'fa-bottle-water', accent: 'border-sky-400/70 bg-sky-950/60 text-sky-300', name: { es: 'Agua San Luis', en: 'San Luis Water', fr: 'Eau San Luis', cs: 'Voda San Luis', zh: 'San Luis 矿泉水', pt: 'Água San Luis', de: 'San Luis Wasser', ru: 'Вода San Luis' } },
-      { id: 'inka', cat: 'drinks', price: 'S/ 3.50', icon: 'fa-wine-bottle', accent: 'border-amber-400/70 bg-amber-950/60 text-amber-300', name: { es: 'Inka Kola', en: 'Inka Kola', fr: 'Inka Kola', cs: 'Inka Kola', zh: '印加可乐', pt: 'Inka Kola', de: 'Inka Kola', ru: 'Inka Kola' } },
-      { id: 'coca', cat: 'drinks', price: 'S/ 3.50', icon: 'fa-wine-bottle', accent: 'border-rose-400/70 bg-rose-950/60 text-rose-300', name: { es: 'Coca Cola', en: 'Coca-Cola', fr: 'Coca-Cola', cs: 'Coca-Cola', zh: '可口可乐', pt: 'Coca-Cola', de: 'Coca-Cola', ru: 'Coca-Cola' } },
-      { id: 'sporade', cat: 'drinks', price: 'S/ 3.00', icon: 'fa-bolt', accent: 'border-cyan-400/70 bg-cyan-950/60 text-cyan-300', name: { es: 'Sporade', en: 'Sporade', fr: 'Sporade', cs: 'Sporade', zh: '运动饮料 Sporade', pt: 'Sporade', de: 'Sporade', ru: 'Sporade' } },
-      { id: 'lata', cat: 'drinks', price: 'S/ 6.00', icon: 'fa-can-food', accent: 'border-indigo-400/70 bg-indigo-950/60 text-indigo-300', name: { es: 'Gaseosas en lata', en: 'Canned Soda', fr: 'Canette soda', cs: 'Plechovka limonády', zh: '罐装汽水', pt: 'Refrigerante em lata', de: 'Dose Limonade', ru: 'Газировка в банке' } },
-      { id: 'fury', cat: 'drinks', price: 'S/ 2.50', icon: 'fa-battery-full', accent: 'border-yellow-400/70 bg-yellow-950/60 text-yellow-300', name: { es: 'Fury Energy', en: 'Fury Energy', fr: 'Fury Energy', cs: 'Fury Energy', zh: 'Fury 能量饮料', pt: 'Fury Energy', de: 'Fury Energy', ru: 'Энергетик Fury' } },
-      { id: 'cerveza', cat: 'drinks', price: 'S/ 7.00', icon: 'fa-beer-mug-empty', accent: 'border-amber-500/70 bg-stone-900 text-amber-400', name: { es: 'Cerveza', en: 'Beer', fr: 'Bière', cs: 'Pivo', zh: '啤酒', pt: 'Cerveja', de: 'Bier', ru: 'Пиво' } },
-      { id: 'vino', cat: 'drinks', price: 'S/ 20.00', icon: 'fa-wine-glass', accent: 'border-fuchsia-400/70 bg-fuchsia-950/60 text-fuchsia-300', name: { es: 'Vino', en: 'Wine', fr: 'Vin', cs: 'Víno', zh: '葡萄酒', pt: 'Vinho', de: 'Wein', ru: 'Вино' } },
-
-      { id: 'carpa2', cat: 'camping', price: 'S/ 25.00', icon: 'fa-campground', accent: 'border-emerald-400/70 bg-emerald-950/60 text-emerald-300', name: { es: 'Carpa 2 personas', en: '2-Person Tent', fr: 'Tente 2 pers.', cs: 'Stan pro 2', zh: '双人帐篷', pt: 'Barraca 2 pessoas', de: '2-Personen-Zelt', ru: 'Палатка на 2 чел.' } },
-      { id: 'carpa4', cat: 'camping', price: 'S/ 25.00', icon: 'fa-tents', accent: 'border-teal-400/70 bg-teal-950/60 text-teal-300', name: { es: 'Carpa 3–4 personas', en: '3–4 Person Tent', fr: 'Tente 3–4 pers.', cs: 'Stan pro 3–4', zh: '3–4人帐篷', pt: 'Barraca 3–4 pessoas', de: '3–4-Personen-Zelt', ru: 'Палатка на 3–4 чел.' } },
-      { id: 'saco', cat: 'camping', price: 'S/ 25.00', icon: 'fa-mattress-pillow', accent: 'border-emerald-500/70 bg-slate-900 text-emerald-300', name: { es: 'Saco de dormir', en: 'Sleeping Bag', fr: 'Sac de couchage', cs: 'Spacák', zh: '睡袋', pt: 'Saco de dormir', de: 'Schlafsack', ru: 'Спальник' } },
-      { id: 'bastones', cat: 'camping', price: 'S/ 5.00', icon: 'fa-person-hiking', accent: 'border-lime-400/70 bg-lime-950/60 text-lime-300', name: { es: 'Bastones de trekking', en: 'Trekking Poles', fr: 'Bâtons de rando', cs: 'Trekové hole', zh: '登山杖', pt: 'Bastões de trilha', de: 'Trekkingstöcke', ru: 'Треккинговые палки' } },
-      { id: 'cocina', cat: 'camping', price: 'S/ 8.00', icon: 'fa-fire-burner', accent: 'border-orange-400/70 bg-orange-950/60 text-orange-300', name: { es: 'Kit cocina', en: 'Cookware Kit', fr: 'Kit cuisine', cs: 'Varná sada', zh: '炊具套装', pt: 'Kit cozinha', de: 'Kochset', ru: 'Набор посуды' } },
-      { id: 'largavista', cat: 'camping', price: 'S/ 4.00', icon: 'fa-binoculars', accent: 'border-sky-500/70 bg-slate-900 text-sky-300', name: { es: 'Larga vista', en: 'Spotting Scope', fr: 'Longue-vue', cs: 'Dalekohled', zh: '望远镜', pt: 'Luneta', de: 'Spektiv', ru: 'Подзорная труба' } },
-      { id: 'colchoneta', cat: 'camping', price: 'S/ 5.00', icon: 'fa-layer-group', accent: 'border-teal-500/70 bg-teal-950/60 text-teal-200', name: { es: 'Colchoneta aislante', en: 'Foam Sleeping Pad', fr: 'Matelas isolant', cs: 'Karimatka', zh: '防潮垫', pt: 'Colchonete isolante', de: 'Isomatte', ru: 'Коврик-пенка' } },
-      { id: 'gas', cat: 'camping', price: 'S/ 33.00', icon: 'fa-fire-flame-simple', accent: 'border-red-400/70 bg-red-950/60 text-red-300', name: { es: 'Balón de gas camping', en: 'Camping Gas Canister', fr: 'Cartouche gaz', cs: 'Plynová kartuše', zh: '露营气罐', pt: 'Botijão camping', de: 'Gaskartusche', ru: 'Газовый баллон' } },
-
-      { id: 'doritos', cat: 'snacks', price: 'S/ 2.50', icon: 'fa-cookie-bite', accent: 'border-amber-400/70 bg-amber-950/60 text-amber-300', name: { es: 'Doritos', en: 'Doritos', fr: 'Doritos', cs: 'Doritos', zh: '多力多滋', pt: 'Doritos', de: 'Doritos', ru: 'Doritos' } },
-      { id: 'piqueo', cat: 'snacks', price: 'S/ 2.50', icon: 'fa-bowl-food', accent: 'border-yellow-500/70 bg-yellow-950/60 text-yellow-200', name: { es: 'Piqueo / Snack', en: 'Snack Mix', fr: 'Apéritif / Snack', cs: 'Snack', zh: '小吃拼盘', pt: 'Petisco / Snack', de: 'Snack', ru: 'Снеки' } },
-
-      { id: 'afeitador', cat: 'other', price: 'S/ 4.50', icon: 'fa-razor', accent: 'border-violet-400/70 bg-violet-950/60 text-violet-300', name: { es: 'Afeitador', en: 'Razor', fr: 'Rasoir', cs: 'Holicí strojek', zh: '剃须刀', pt: 'Barbeador', de: 'Rasierer', ru: 'Бритва' } },
-      { id: 'ropa', cat: 'other', price: 'S/ 4.50 / kg', icon: 'fa-shirt', accent: 'border-purple-400/70 bg-purple-950/60 text-purple-300', name: { es: 'Lavandería por kilo', en: 'Laundry per kg', fr: 'Linge au kilo', cs: 'Praní za kg', zh: '按公斤洗衣', pt: 'Lavanderia por kg', de: 'Wäsche pro kg', ru: 'Стирка за кг' } }
+      { id: 'agua', cat: 'drinks', price: 'S/ 3.00', icon: 'fa-bottle-water', accent: 'border-sky-300 bg-sky-50 text-sky-900', name: { es: 'Agua San Luis', en: 'San Luis Water', fr: 'Eau San Luis', cs: 'Voda San Luis', zh: 'San Luis 矿泉水', pt: 'Água San Luis', de: 'San Luis Wasser', ru: 'Вода San Luis' } },
+      { id: 'inka', cat: 'drinks', price: 'S/ 3.50', icon: 'fa-wine-bottle', accent: 'border-amber-300 bg-amber-50 text-amber-900', name: { es: 'Inka Kola', en: 'Inka Kola', fr: 'Inka Kola', cs: 'Inka Kola', zh: '印加可乐', pt: 'Inka Kola', de: 'Inka Kola', ru: 'Inka Kola' } },
+      { id: 'coca', cat: 'drinks', price: 'S/ 3.50', icon: 'fa-wine-bottle', accent: 'border-rose-300 bg-rose-50 text-rose-900', name: { es: 'Coca Cola', en: 'Coca-Cola', fr: 'Coca-Cola', cs: 'Coca-Cola', zh: '可口可乐', pt: 'Coca-Cola', de: 'Coca-Cola', ru: 'Coca-Cola' } },
+      { id: 'sporade', cat: 'drinks', price: 'S/ 3.00', icon: 'fa-bolt', accent: 'border-cyan-300 bg-cyan-50 text-cyan-900', name: { es: 'Sporade', en: 'Sporade', fr: 'Sporade', cs: 'Sporade', zh: '运动饮料 Sporade', pt: 'Sporade', de: 'Sporade', ru: 'Sporade' } },
+      { id: 'lata', cat: 'drinks', price: 'S/ 6.00', icon: 'fa-can-food', accent: 'border-indigo-300 bg-indigo-50 text-indigo-900', name: { es: 'Gaseosas en lata', en: 'Canned Soda', fr: 'Canette soda', cs: 'Plechovka limonády', zh: '罐装汽水', pt: 'Refrigerante em lata', de: 'Dose Limonade', ru: 'Газировка в банке' } },
+      { id: 'fury', cat: 'drinks', price: 'S/ 2.50', icon: 'fa-battery-full', accent: 'border-yellow-300 bg-yellow-50 text-yellow-900', name: { es: 'Fury Energy', en: 'Fury Energy', fr: 'Fury Energy', cs: 'Fury Energy', zh: 'Fury 能量饮料', pt: 'Fury Energy', de: 'Fury Energy', ru: 'Энергетик Fury' } },
+      { id: 'cerveza', cat: 'drinks', price: 'S/ 7.00', icon: 'fa-beer-mug-empty', accent: 'border-amber-400 bg-amber-50 text-amber-950', name: { es: 'Cerveza', en: 'Beer', fr: 'Bière', cs: 'Pivo', zh: '啤酒', pt: 'Cerveja', de: 'Bier', ru: 'Пиво' } },
+      { id: 'vino', cat: 'drinks', price: 'S/ 20.00', icon: 'fa-wine-glass', accent: 'border-fuchsia-300 bg-fuchsia-50 text-fuchsia-900', name: { es: 'Vino', en: 'Wine', fr: 'Vin', cs: 'Víno', zh: '葡萄酒', pt: 'Vinho', de: 'Wein', ru: 'Вино' } },
+      { id: 'carpa2', cat: 'camping', price: 'S/ 25.00', icon: 'fa-campground', accent: 'border-emerald-300 bg-emerald-50 text-emerald-900', name: { es: 'Carpa 2 personas', en: '2-Person Tent', fr: 'Tente 2 pers.', cs: 'Stan pro 2', zh: '双人帐篷', pt: 'Barraca 2 pessoas', de: '2-Personen-Zelt', ru: 'Палатка на 2 чел.' } },
+      { id: 'carpa4', cat: 'camping', price: 'S/ 25.00', icon: 'fa-tents', accent: 'border-teal-300 bg-teal-50 text-teal-900', name: { es: 'Carpa 3–4 personas', en: '3–4 Person Tent', fr: 'Tente 3–4 pers.', cs: 'Stan pro 3–4', zh: '3–4人帐篷', pt: 'Barraca 3–4 pessoas', de: '3–4-Personen-Zelt', ru: 'Палатка на 3–4 чел.' } },
+      { id: 'saco', cat: 'camping', price: 'S/ 25.00', icon: 'fa-mattress-pillow', accent: 'border-emerald-400 bg-emerald-50 text-emerald-950', name: { es: 'Saco de dormir', en: 'Sleeping Bag', fr: 'Sac de couchage', cs: 'Spacák', zh: '睡袋', pt: 'Saco de dormir', de: 'Schlafsack', ru: 'Спальник' } },
+      { id: 'bastones', cat: 'camping', price: 'S/ 5.00', icon: 'fa-person-hiking', accent: 'border-lime-300 bg-lime-50 text-lime-900', name: { es: 'Bastones de trekking', en: 'Trekking Poles', fr: 'Bâtons de rando', cs: 'Trekové hole', zh: '登山杖', pt: 'Bastões de trilha', de: 'Trekkingstöcke', ru: 'Треккинговые палки' } },
+      { id: 'cocina', cat: 'camping', price: 'S/ 8.00', icon: 'fa-fire-burner', accent: 'border-orange-300 bg-orange-50 text-orange-900', name: { es: 'Kit cocina', en: 'Cookware Kit', fr: 'Kit cuisine', cs: 'Varná sada', zh: '炊具套装', pt: 'Kit cozinha', de: 'Kochset', ru: 'Набор посуды' } },
+      { id: 'largavista', cat: 'camping', price: 'S/ 4.00', icon: 'fa-binoculars', accent: 'border-sky-300 bg-sky-50 text-sky-900', name: { es: 'Larga vista', en: 'Spotting Scope', fr: 'Longue-vue', cs: 'Dalekohled', zh: '望远镜', pt: 'Luneta', de: 'Spektiv', ru: 'Подзорная труба' } },
+      { id: 'colchoneta', cat: 'camping', price: 'S/ 5.00', icon: 'fa-layer-group', accent: 'border-teal-300 bg-teal-50 text-teal-900', name: { es: 'Colchoneta aislante', en: 'Foam Sleeping Pad', fr: 'Matelas isolant', cs: 'Karimatka', zh: '防潮垫', pt: 'Colchonete isolante', de: 'Isomatte', ru: 'Коврик-пенка' } },
+      { id: 'gas', cat: 'camping', price: 'S/ 33.00', icon: 'fa-fire-flame-simple', accent: 'border-red-300 bg-red-50 text-red-900', name: { es: 'Balón de gas camping', en: 'Camping Gas Canister', fr: 'Cartouche gaz', cs: 'Plynová kartuše', zh: '露营气罐', pt: 'Botijão camping', de: 'Gaskartusche', ru: 'Газовый баллон' } },
+      { id: 'doritos', cat: 'snacks', price: 'S/ 2.50', icon: 'fa-cookie-bite', accent: 'border-amber-300 bg-amber-50 text-amber-900', name: { es: 'Doritos', en: 'Doritos', fr: 'Doritos', cs: 'Doritos', zh: '多力多滋', pt: 'Doritos', de: 'Doritos', ru: 'Doritos' } },
+      { id: 'piqueo', cat: 'snacks', price: 'S/ 2.50', icon: 'fa-bowl-food', accent: 'border-yellow-300 bg-yellow-50 text-yellow-900', name: { es: 'Piqueo / Snack', en: 'Snack Mix', fr: 'Apéritif / Snack', cs: 'Snack', zh: '小吃拼盘', pt: 'Petisco / Snack', de: 'Snack', ru: 'Снеки' } },
+      { id: 'afeitador', cat: 'other', price: 'S/ 4.50', icon: 'fa-razor', accent: 'border-violet-300 bg-violet-50 text-violet-900', name: { es: 'Afeitador', en: 'Razor', fr: 'Rasoir', cs: 'Holicí strojek', zh: '剃须刀', pt: 'Barbeador', de: 'Rasierer', ru: 'Бритва' } },
+      { id: 'ropa', cat: 'other', price: 'S/ 4.50 / kg', icon: 'fa-shirt', accent: 'border-purple-300 bg-purple-50 text-purple-900', name: { es: 'Lavandería por kilo', en: 'Laundry per kg', fr: 'Linge au kilo', cs: 'Praní za kg', zh: '按公斤洗衣', pt: 'Lavanderia por kg', de: 'Wäsche pro kg', ru: 'Стирка за кг' } }
     ];
 
     const translations = {
       es: {
-        navLocationSub: "Caraz · 24h", navCodeText: "Guía / Clave", weatherLoading: "Cargando...", weatherBtnMore: "· Ver 3 días",
+        langLabel: "Idioma", navLocationSub: "Caraz · 24h", navCodeText: "Guía / Clave", weatherLoading: "Cargando...", weatherBtnMore: "· Ver 3 días",
         badgeBooking: "Fabuloso · Booking.com", badge24h: "Atención 24 horas", heroTitleStart: "Tu descanso cómodo, seguro y completo en",
         heroSubtitle: "Habitaciones acogedoras con baño privado, agua caliente 24/7, cochera gratis y la mejor ubicación para explorar la Cordillera Blanca.",
         btnOpenCalc: "Armar mi Estadía / Cotizar", btnWhatsappDir: "Consultar por WhatsApp", btnCarwashCta: "¡Lava tu vehículo aquí!",
+        heroCardTag: "Huéspedes", heroCardTitle: "Consulta normas del hostal, precios y más servicios",
+        heroCardDesc: "Acá ingresa tu código brindado en recepción o abre el enlace de acceso directo para entrar a la zona privada.",
+        heroCardBtn: "Entrar", heroCardLink: "Enlace de acceso directo a zona privada",
         calcPanelTitle: "Cotizador de Habitaciones en Línea", btnCloseCalc: "✕ Cerrar", lblRoomType: "Tipo de Habitación",
         optEco: "Matrimonial Económica (S/ 35)", optMed: "Matrimonial Mediana (S/ 45)", lblNights: "Noches", lblGuests: "Huéspedes",
         optG1: "1 Huésped", optG2: "2 Huéspedes",
@@ -886,25 +1015,34 @@
         tour1Desc: "La laguna turquesa más grande de la Cordillera Blanca. Salida base 4 personas · <strong>S/ 40 p/p</strong> (ida y vuelta) · Entrada: <strong>S/ 5</strong>.",
         tour2Desc: "Enlace en Yungay 6:00 AM · Total aprox. <strong>S/ 96</strong> (tour + ticket Parque Nacional + pasaje).",
         btnAskParon: "Consultar Parón", btnAskL69: "Consultar Laguna 69", placesTitle: "Qué ver y probar cerca de Caraz",
-        placesSub: "Descubre historia preinca, miradores andinos y la tradición dulce de nuestra ciudad.", btnMaps: "Ver en Google Maps",
+        placesSub: "Descubre historia preinca, miradores andinos, la Ruta de la Fresa y la tradición dulce de nuestra ciudad.", btnMaps: "Ver en Google Maps",
+        strawberryTag: "🍓 Ruta de la Fresa & Laguna", strawberryTitle: "Ruta de la Fresa y Laguna Pampacocha",
+        strawberryDesc: "Una de las salidas más queridas en Caraz. En la zona abundan los cultivos de fresa; lo ideal es <strong>subir en colectivo</strong> para ahorrar energía y <strong>bajar caminando</strong> disfrutando del paisaje y la brisa.",
         gearTitle: "Alquiler de Equipos de Camping y Trekking", gearBadge: "Tarifas referenciales · Consulta stock", btnAskGear: "Consultar equipo",
         guestBadge: "Guía Privada · Huéspedes", topAccessTitle: "¿Ya tienes tu código de bienvenida?",
-        guestGateDesc: "Ingresa el código <strong>301298</strong> (o abre el enlace privado) para ver Wi-Fi, normas táctiles y precios de tienda y camping.",
+        guestGateDesc: "Ingresa el código brindado en recepción (ej. 1234) o abre tu enlace privado para ver Wi-Fi, normas y precios.",
         btnUnlock: "Desbloquear", wifiNetLabel: "Red Wi-Fi:", wifiHint: "Búscala tal cual en tu celular", btnCopy: "Copiar",
-        rulesTitle: "Normas del Alojamiento", rulesSub: "Guía rápida para tu comodidad y descanso",
-        rDoorTitle: "Puerta abierta y timbre", rDoorDesc: "Abierta de <strong>6:30 a.m. a 9:30 p.m.</strong> Fuera de ese horario puedes ingresar tocando el timbre.",
-        rQuietTitle: "Horario de silencio", rQuietDesc: "Respetar silencio desde las <strong>10:00 p.m. hasta las 6:30 a.m.</strong> (o 6:30 p.m. según aviso interno).",
-        rSmokeTitle: "Zona para fumar", rSmokeDesc: "Exclusivamente en el <strong>3.er piso, en la terraza</strong>.",
-        rWaterTitle: "Agua caliente", rWaterDesc: "Verifica la <strong>llave térmica arriba</strong> y gira suave: <strong>más presión = más fría</strong>, <strong>menos presión = más caliente</strong>.",
-        rCleanTitle: "Aseo y limpieza", rCleanDesc: "Papel higiénico o útiles extra <strong>sin costo</strong> y limpieza de habitación a pedido en recepción.",
-        rFridgeTitle: "Exhibidora y refrigeración", rFridgeDesc: "Exhibidora en recepción; la <strong>parte baja</strong> está disponible para guardar comida, yogurt, etc.",
-        rKitchenTitle: "Cocina compartida y extras", rKitchenDesc: "Microondas, hervidora y cocina compartida a tu disposición. Condimentos básicos (<strong>sal, pimienta, comino y aceite</strong>) gratis. Para cualquier servicio extra, consúltanos sin dudar.",
+        vipTabRules: "Normas clave", vipTabCatalog: "Bebidas, Camping y Snacks", vipTabTips: "Emergencias y Salida",
+        rQuietTitle: "Horario de silencio", rQuietDesc: "De <strong>10:00 p.m. a 6:30 a.m.</strong>",
+        rDoorTitle: "Puerta abierta y timbre", rDoorDesc: "Abierta de <strong>6:30 a.m. a 9:30 p.m.</strong> Fuera de ese horario, toca el timbre.",
+        rSmokeTitle: "Zona para fumar", rSmokeDesc: "Solo en el <strong>3.er piso, en la terraza</strong>.",
+        rWaterTitle: "Agua caliente", rWaterDesc: "Llave térmica arriba encendida; gira suave: <strong>más presión = más fría</strong>, <strong>menos = más caliente</strong>.",
+        rKitchenTitle: "Cocina y condimentos libres", rKitchenDesc: "Microondas, hervidora y cocina a tu disposición. <strong>Aceite, sal, pimienta, comino y especias</strong> libres. Lava y guarda al terminar.",
+        rFridgeTitle: "Exhibidora y refrigeración", rFridgeDesc: "Parte baja de la exhibidora libre para comida, yogurt, etc.",
+        rPetsTitle: "Mascotas", rPetsDesc: "Solo <strong>gatos o perros domesticados</strong>. Responsabilidad del huésped por daños.",
+        rAccessTitle: "Acceso y seguridad", rAccessDesc: "Habitaciones solo huéspedes registrados; visitas previo aviso en áreas comunes. Deja puerta cerrada y no dejes objetos de valor afuera.",
+        rAlcoholTitle: "Bebidas alcohólicas y daños", rAlcoholDesc: "Prohibido ingresar alcohol externo. Daños a habitaciones, ropa de cama o baño se pagan en recepción.",
+        rEmergencyTitle: "Emergencias en el pasadizo", rEmergencyDesc: "Botiquín y extintor de primeros auxilios en el pasadizo. Allí también están los números de emergencia: <strong>PNP (105)</strong>, <strong>Bomberos (116)</strong>, SAMU (106) y recepción 24h.",
+        rCheckoutTitle: "Al retirarte 😊", rCheckoutDesc: "Verifica tus pertenencias, cierra ventanas y puertas, comprueba llave de agua cerrada y luces apagadas, avisa a recepción y deja la llave 😊. Papel/aseo extra y limpieza a pedido sin costo.",
         catalogTitle: "Precios: Bebidas, Camping, Snacks y Otros", catalogSub: "Toca un filtro o consulta cualquier ítem por WhatsApp.",
         tabAll: "Todos", tabDrinks: "Bebidas", tabCamping: "Camping", tabSnacks: "Piqueos / Snacks", tabOther: "Otros",
-        mapTitle: "Mapa y Cómo Llegar", fabLabel: "Contacta y reserva", stkFrom: "Solo habitación desde", stkCalc: "Cotizar", stkBtn: "Reservar",
+        mapTitle: "Mapa y Cómo Llegar", travelNoteBadge: "Tiempos referenciales · Varían por tráfico o paradas",
+        routeHuaraz: "Colectivo o bus por el Callejón de Huaylas.", routeChimbote: "Ruta por Cañón del Pato / Huallanca (revisa clima).",
+        routeTrujillo: "Costa hasta Chimbote y desvío a la sierra.", routeLima: "Bus nocturno recomendado para aclimatarte.",
+        fabLabel: "Contacta y reserva", stkFrom: "Solo habitación desde", stkCalc: "Cotizar", stkBtn: "Reservar",
         weatherModalTitle: "Clima en Caraz · 3 días", weatherModalSub: "Datos en vivo (Open-Meteo, 2,256 msnm) · Ten en cuenta el clima antes de salir.",
         senamhiLabel: "¿Buscas aviso oficial de Perú?", senamhiLink: "Ver pronóstico oficial SENAMHI",
-        nightOne: "1 noche", nightMany: "{n} noches", wrongPass: "Contraseña incorrecta. Solicita la clave oficial en recepción.", copied: "¡Contraseña de Wi-Fi copiada!",
+        nightOne: "1 noche", nightMany: "{n} noches", wrongPass: "Código incorrecto. Solicita el código oficial en recepción.", copied: "¡Contraseña de Wi-Fi copiada!",
         wRainTip: "Lleva impermeable", wColdTip: "Abrígate bien", wSunTip: "Ideal para camping",
         wRainAdvice: "Se esperan lluvias. Ten en cuenta el clima para tus tours y protege tu equipo de camping.",
         wColdAdvice: "Clima frío de sierra. Lleva abrigo extra y saco adecuado si acampas en zonas altas.",
@@ -912,10 +1050,13 @@
         wToday: "Hoy", wTomorrow: "Mañana", wDay3: "Pasado", wRainLbl: "Lluvia", wRecPrefix: "Recomendación de hoy:"
       },
       en: {
-        navLocationSub: "Caraz · 24h", navCodeText: "Guest Guide", weatherLoading: "Loading...", weatherBtnMore: "· 3-day forecast",
+        langLabel: "Lang", navLocationSub: "Caraz · 24h", navCodeText: "Guest Guide", weatherLoading: "Loading...", weatherBtnMore: "· 3-day forecast",
         badgeBooking: "Fabulous · Booking.com", badge24h: "24-hour reception", heroTitleStart: "Your comfortable, safe, and complete stay in",
         heroSubtitle: "Cozy rooms with private bathroom, 24/7 hot water, free parking, and the best base to explore the Cordillera Blanca.",
         btnOpenCalc: "Build My Stay / Quote", btnWhatsappDir: "Chat on WhatsApp", btnCarwashCta: "Wash your car here!",
+        heroCardTag: "Guests", heroCardTitle: "Check house rules, prices & extra services",
+        heroCardDesc: "Enter your reception PIN or open the direct link to access the private guest area.",
+        heroCardBtn: "Enter", heroCardLink: "Direct link to private guest area",
         calcPanelTitle: "Online Room Quote", btnCloseCalc: "✕ Close", lblRoomType: "Room Type",
         optEco: "Economy Double (S/ 35)", optMed: "Medium Double (S/ 45)", lblNights: "Nights", lblGuests: "Guests",
         optG1: "1 Guest", optG2: "2 Guests",
@@ -937,86 +1078,46 @@
         tour1Desc: "Largest turquoise lake in the Cordillera Blanca. Base 4 guests · <strong>S/ 40 p/p</strong> (round trip) · Entry: <strong>S/ 5</strong>.",
         tour2Desc: "Yungay connection at 6:00 AM · Approx. <strong>S/ 96</strong> total (tour + National Park ticket + transit).",
         btnAskParon: "Ask Parón", btnAskL69: "Ask Laguna 69", placesTitle: "What to see & taste near Caraz",
-        placesSub: "Explore pre-Inca ruins, Andean viewpoints, and our famous local sweets.", btnMaps: "View on Google Maps",
+        placesSub: "Explore pre-Inca ruins, Andean viewpoints, the Strawberry Route, and local sweets.", btnMaps: "View on Google Maps",
+        strawberryTag: "🍓 Strawberry Route & Lake", strawberryTitle: "Strawberry Route & Pampacocha Lagoon",
+        strawberryDesc: "A local favorite around Caraz. Strawberry farms fill the area—<strong>ride a colectivo up</strong> to save energy and <strong>hike down</strong> for the views.",
         gearTitle: "Camping & Trekking Gear Rental", gearBadge: "Reference rates · Ask for stock", btnAskGear: "Ask for gear",
         guestBadge: "Private Guide · Guests", topAccessTitle: "Already have your welcome code?",
-        guestGateDesc: "Enter PIN <strong>301298</strong> (or open the private link) to view Wi-Fi, touch rules, and shop & camping prices.",
+        guestGateDesc: "Enter your reception PIN (e.g. 1234) or use your private link to view Wi-Fi, rules, and prices.",
         btnUnlock: "Unlock", wifiNetLabel: "Wi-Fi Network:", wifiHint: "Look for this exact network name", btnCopy: "Copy",
-        rulesTitle: "House Rules", rulesSub: "Quick guide for your comfort & rest",
+        vipTabRules: "Key Rules", vipTabCatalog: "Drinks, Camping & Snacks", vipTabTips: "Emergencies & Check-out",
+        rQuietTitle: "Quiet hours", rQuietDesc: "From <strong>10:00 p.m. to 6:30 a.m.</strong>",
         rDoorTitle: "Door hours & bell", rDoorDesc: "Open <strong>6:30 a.m. to 9:30 p.m.</strong> Outside those hours, ring the bell.",
-        rQuietTitle: "Quiet hours", rQuietDesc: "Keep quiet from <strong>10:00 p.m. to 6:30 a.m.</strong>",
         rSmokeTitle: "Smoking area", rSmokeDesc: "Only on the <strong>3rd-floor terrace</strong>.",
-        rWaterTitle: "Hot water", rWaterDesc: "Check the <strong>breaker is ON</strong> and turn gently: <strong>more pressure = colder</strong>, <strong>less pressure = hotter</strong>.",
-        rCleanTitle: "Amenities & cleaning", rCleanDesc: "Extra toilet paper/basics <strong>free</strong> and room cleaning on request at reception.",
-        rFridgeTitle: "Drinks fridge & storage", rFridgeDesc: "Display fridge at reception; <strong>lower shelf</strong> is free for food, yogurt, etc.",
-        rKitchenTitle: "Shared kitchen & extras", rKitchenDesc: "Microwave, kettle, and shared kitchen available. Basic seasonings (<strong>salt, pepper, cumin, oil</strong>) are free.",
+        rWaterTitle: "Hot water", rWaterDesc: "Breaker ON upstairs; turn gently: <strong>more pressure = colder</strong>, <strong>less = hotter</strong>.",
+        rKitchenTitle: "Kitchen & free seasonings", rKitchenDesc: "Microwave, kettle & shared kitchen available. <strong>Oil, salt, pepper, cumin & spices</strong> are free. Wash & store after use.",
+        rFridgeTitle: "Drinks fridge & storage", rFridgeDesc: "Lower shelf is free for food, yogurt, etc.",
+        rPetsTitle: "Pets", rPetsDesc: "Only <strong>cats or domesticated dogs</strong>. Guests are responsible for any damage.",
+        rAccessTitle: "Access & security", rAccessDesc: "Rooms for registered guests only; visitors with prior notice in common areas. Keep doors closed and don't leave valuables outside.",
+        rAlcoholTitle: "Alcohol & damages", rAlcoholDesc: "Outside alcohol is not allowed. Damage to rooms, bedding, or bath is paid at reception.",
+        rEmergencyTitle: "Hallway emergencies", rEmergencyDesc: "First-aid kit & fire extinguisher in the hallway, plus emergency numbers: <strong>PNP (105)</strong>, <strong>Fire (116)</strong>, SAMU (106) & 24h desk.",
+        rCheckoutTitle: "Check-out 😊", rCheckoutDesc: "Check belongings, close windows/doors, turn off water & lights, notify reception and leave the key 😊. Extra paper/cleaning on request at no cost.",
         catalogTitle: "Prices: Drinks, Camping, Snacks & Other", catalogSub: "Tap a filter or ask about any item on WhatsApp.",
         tabAll: "All", tabDrinks: "Drinks", tabCamping: "Camping", tabSnacks: "Snacks", tabOther: "Other",
-        mapTitle: "Map & Directions", fabLabel: "Contact & book", stkFrom: "Room only from", stkCalc: "Quote", stkBtn: "Book",
+        mapTitle: "Map & Directions", travelNoteBadge: "Estimated times · Traffic & stops may vary",
+        routeHuaraz: "Colectivo or bus along Callejón de Huaylas.", routeChimbote: "Via Cañón del Pato / Huallanca (check weather).",
+        routeTrujillo: "Coast to Chimbote, then up to the mountains.", routeLima: "Overnight bus recommended for acclimatization.",
+        fabLabel: "Contact & book", stkFrom: "Room only from", stkCalc: "Quote", stkBtn: "Book",
         weatherModalTitle: "Caraz Weather · 3 days", weatherModalSub: "Live data (Open-Meteo, 2,256 m) · Plan around mountain weather.",
         senamhiLabel: "Official Peru alert?", senamhiLink: "Official SENAMHI forecast",
-        nightOne: "1 night", nightMany: "{n} nights", wrongPass: "Wrong code. Ask reception for the official PIN.", copied: "Wi-Fi password copied!",
+        nightOne: "1 night", nightMany: "{n} nights", wrongPass: "Wrong code. Ask reception for your PIN.", copied: "Wi-Fi password copied!",
         wRainTip: "Bring rain gear", wColdTip: "Dress warm", wSunTip: "Great for camping",
         wRainAdvice: "Rain expected. Plan your tours carefully and protect your camping gear.",
         wColdAdvice: "Cold highland weather. Pack extra layers and a warm sleeping bag.",
         wSunAdvice: "Great forecast! Ideal for camping, Laguna Parón, and viewpoints. Still bring sunscreen and a jacket.",
         wToday: "Today", wTomorrow: "Tomorrow", wDay3: "Day 3", wRainLbl: "Rain", wRecPrefix: "Today's tip:"
-      },
-      fr: {
-        navCodeText: "Guide Client", weatherBtnMore: "· 3 jours", badge24h: "Accueil 24h/24", heroTitleStart: "Votre séjour confortable et sûr à",
-        btnOpenCalc: "Devis / Séjour", btnWhatsappDir: "WhatsApp Direct", btnCarwashCta: "Lavez votre véhicule ici !",
-        hubRooms: "Chambres", hubBreakfast: "Petit-déj", hubTours: "Tours", hubPlaces: "À voir", hubGear: "Équipement", hubWifi: "Guide / Code",
-        titleRooms: "Nos Chambres", onlyRoomTag: "/ nuit (chambre seule)", fabLabel: "Contacter et réserver", stkFrom: "Chambre dès", stkCalc: "Devis", stkBtn: "Réserver",
-        btnUnlock: "Déverrouiller", btnCopy: "Copier", rulesTitle: "Règlement de la maison", catalogTitle: "Tarifs : Boissons, Camping, Snacks et Autres",
-        tabAll: "Tout", tabDrinks: "Boissons", tabCamping: "Camping", tabSnacks: "Snacks", tabOther: "Autres",
-        nightOne: "1 nuit", nightMany: "{n} nuits", copied: "Mot de passe Wi-Fi copié !"
-      },
-      cs: {
-        navCodeText: "Průvodce", weatherBtnMore: "· 3 dny", badge24h: "Recepce 24h", heroTitleStart: "Váš pohodlný pobyt v",
-        btnOpenCalc: "Sestavit pobyt", btnWhatsappDir: "WhatsApp", btnCarwashCta: "Umyjte auto zde!",
-        hubRooms: "Pokoje", hubBreakfast: "Snídaně", hubTours: "Výlety", hubPlaces: "Tipy", hubGear: "Vybavení", hubWifi: "Průvodce / PIN",
-        titleRooms: "Naše pokoje", onlyRoomTag: "/ noc (pouze pokoj)", fabLabel: "Kontakt a rezervace", stkFrom: "Pokoj od", stkCalc: "Cena", stkBtn: "Rezervovat",
-        btnUnlock: "Odemknout", btnCopy: "Kopírovat", rulesTitle: "Pravidla ubytování", catalogTitle: "Ceny: Nápoje, Kemp, Snacky a Ostatní",
-        tabAll: "Vše", tabDrinks: "Nápoje", tabCamping: "Kemp", tabSnacks: "Snacky", tabOther: "Ostatní",
-        nightOne: "1 noc", nightMany: "{n} noci", copied: "Heslo k Wi-Fi zkopírováno!"
-      },
-      zh: {
-        navCodeText: "住客指南", weatherBtnMore: "· 3天预报", badge24h: "24小时接待", heroTitleStart: "舒适安全的住宿体验，尽在",
-        btnOpenCalc: "定制行程 / 报价", btnWhatsappDir: "WhatsApp 咨询", btnCarwashCta: "在此洗车！",
-        hubRooms: "客房", hubBreakfast: "早餐", hubTours: "行程", hubPlaces: "景点", hubGear: "装备", hubWifi: "指南 / 密码",
-        titleRooms: "我们的客房", onlyRoomTag: "/ 晚（仅房费）", fabLabel: "联系与预订", stkFrom: "仅房费起", stkCalc: "报价", stkBtn: "预订",
-        btnUnlock: "解锁", btnCopy: "复制", rulesTitle: "住宿规则", catalogTitle: "价格：饮品、露营、零食及其他",
-        tabAll: "全部", tabDrinks: "饮品", tabCamping: "露营", tabSnacks: "零食", tabOther: "其他",
-        nightOne: "1 晚", nightMany: "{n} 晚", copied: "Wi-Fi 密码已复制！"
-      },
-      pt: {
-        navCodeText: "Guia Hóspede", weatherBtnMore: "· 3 dias", badge24h: "Atendimento 24h", heroTitleStart: "Sua estadia confortável e segura em",
-        btnOpenCalc: "Montar Estadia", btnWhatsappDir: "WhatsApp Direto", btnCarwashCta: "Lave seu veículo aqui!",
-        hubRooms: "Quartos", hubBreakfast: "Café", hubTours: "Passeios", hubPlaces: "O que ver", hubGear: "Equipamentos", hubWifi: "Guia / PIN",
-        titleRooms: "Nossos Quartos", onlyRoomTag: "/ noite (só quarto)", fabLabel: "Contato e reserva", stkFrom: "Só quarto desde", stkCalc: "Orçar", stkBtn: "Reservar",
-        btnUnlock: "Desbloquear", btnCopy: "Copiar", rulesTitle: "Regras da Casa", catalogTitle: "Preços: Bebidas, Camping, Lanches e Outros",
-        tabAll: "Tudo", tabDrinks: "Bebidas", tabCamping: "Camping", tabSnacks: "Lanches", tabOther: "Outros",
-        nightOne: "1 noite", nightMany: "{n} noites", copied: "Senha do Wi-Fi copiada!"
-      },
-      de: {
-        navCodeText: "Gästeführer", weatherBtnMore: "· 3 Tage", badge24h: "24h Rezeption", heroTitleStart: "Ihr komfortabler Aufenthalt in",
-        btnOpenCalc: "Aufenthalt planen", btnWhatsappDir: "WhatsApp Direkt", btnCarwashCta: "Auto hier waschen!",
-        hubRooms: "Zimmer", hubBreakfast: "Frühstück", hubTours: "Touren", hubPlaces: "Orte", hubGear: "Ausrüstung", hubWifi: "Guide / PIN",
-        titleRooms: "Unsere Zimmer", onlyRoomTag: "/ Nacht (nur Zimmer)", fabLabel: "Kontakt & Buchen", stkFrom: "Nur Zimmer ab", stkCalc: "Preis", stkBtn: "Buchen",
-        btnUnlock: "Entsperren", btnCopy: "Kopieren", rulesTitle: "Hausordnung", catalogTitle: "Preise: Getränke, Camping, Snacks & Sonstiges",
-        tabAll: "Alle", tabDrinks: "Getränke", tabCamping: "Camping", tabSnacks: "Snacks", tabOther: "Sonstiges",
-        nightOne: "1 Nacht", nightMany: "{n} Nächte", copied: "WLAN-Passwort kopiert!"
-      },
-      ru: {
-        navCodeText: "Гид гостя", weatherBtnMore: "· 3 дня", badge24h: "24 часа", heroTitleStart: "Комфортный отдых в",
-        btnOpenCalc: "Расчёт поездки", btnWhatsappDir: "WhatsApp", btnCarwashCta: "Мойка авто здесь!",
-        hubRooms: "Номера", hubBreakfast: "Завтрак", hubTours: "Туры", hubPlaces: "Места", hubGear: "Снаряжение", hubWifi: "Гид / PIN",
-        titleRooms: "Наши номера", onlyRoomTag: "/ ночь (только номер)", fabLabel: "Связаться и бронь", stkFrom: "Только номер от", stkCalc: "Расчёт", stkBtn: "Бронь",
-        btnUnlock: "Открыть", btnCopy: "Копировать", rulesTitle: "Правила дома", catalogTitle: "Цены: Напитки, Кемпинг, Снеки и Другое",
-        tabAll: "Все", tabDrinks: "Напитки", tabCamping: "Кемпинг", tabSnacks: "Снеки", tabOther: "Другое",
-        nightOne: "1 ночь", nightMany: "{n} ночей", copied: "Пароль Wi-Fi скопирован!"
       }
     };
+
+    const fallbackLangs = ['fr', 'cs', 'zh', 'pt', 'de', 'ru'];
+    fallbackLangs.forEach(code => {
+      translations[code] = { ...translations.en, ...(translations[code] || {}) };
+    });
 
     function tVal(key) {
       return (translations[currentLang] && translations[currentLang][key]) || translations.es[key] || "";
@@ -1067,6 +1168,20 @@
       }
     }
 
+    function switchVipTab(tab) {
+      ['rules', 'catalog', 'tips'].forEach(name => {
+        const panel = document.getElementById(`vipPanel-${name}`);
+        const btn = document.getElementById(`vipTab-${name}`);
+        const active = name === tab;
+        if (panel) panel.classList.toggle('hidden', !active);
+        if (btn) {
+          btn.className = active
+            ? 'vip-tab px-4 py-2 rounded-2xl text-xs font-extrabold bg-emerald-700 text-white cursor-pointer'
+            : 'vip-tab px-4 py-2 rounded-2xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer';
+        }
+      });
+    }
+
     function renderCatalog() {
       const grid = document.getElementById('catalogGrid');
       if (!grid) return;
@@ -1076,12 +1191,12 @@
         return `
           <button type="button" onclick="askCatalogItem('${label.replace(/'/g, "\\'")}', '${item.price}')" class="touch-tile ${item.accent} p-3.5 text-left flex flex-col justify-between gap-2.5 cursor-pointer">
             <div class="flex items-start justify-between gap-2">
-              <div class="touch-badge bg-black/30 border-current"><i class="fas ${item.icon}"></i></div>
+              <div class="touch-badge bg-white border-current"><i class="fas ${item.icon}"></i></div>
               <span class="bg-amber-400 text-slate-950 font-black text-[11px] px-2.5 py-1 rounded-lg shrink-0">${item.price}</span>
             </div>
             <div>
-              <div class="font-extrabold text-white text-xs leading-snug">${label}</div>
-              <div class="text-[10px] text-slate-300 mt-0.5"><i class="fab fa-whatsapp mr-1"></i>WhatsApp</div>
+              <div class="font-extrabold text-slate-900 text-xs leading-snug">${label}</div>
+              <div class="text-[10px] text-slate-600 mt-0.5"><i class="fab fa-whatsapp mr-1 text-emerald-700"></i>WhatsApp</div>
             </div>
           </button>`;
       }).join('');
@@ -1091,10 +1206,11 @@
       currentCatalogCat = cat;
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const active = btn.getAttribute('data-cat') === cat;
-        btn.classList.toggle('bg-amber-400', active);
-        btn.classList.toggle('text-slate-950', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-slate-900', active);
         btn.classList.toggle('font-extrabold', active);
-        btn.classList.toggle('bg-slate-800', !active);
+        btn.classList.toggle('bg-amber-400', active && cat === 'all');
+        btn.classList.toggle('text-slate-950', active && cat === 'all');
       });
       renderCatalog();
     }
@@ -1129,6 +1245,7 @@
       const accessParam = new URLSearchParams(window.location.search).get('acceso');
       if (accessParam === 'vip' || accessParam === 'huesped') {
         document.getElementById('secretGuide').classList.remove('hidden');
+        switchVipTab('rules');
       }
     });
 
@@ -1223,11 +1340,20 @@
       );
     }
 
+    function jumpToGuestGuide(sourceInputId) {
+      const src = document.getElementById(sourceInputId);
+      const dst = document.getElementById('passInput');
+      if (src && dst) dst.value = src.value;
+      document.getElementById('sec-vip').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      unlockGuide();
+    }
+
     function unlockGuide() {
       const inputEl = document.getElementById('passInput');
       const secretSection = document.getElementById('secretGuide');
       if (inputEl.value.trim() === GUEST_PIN) {
         secretSection.classList.remove('hidden');
+        switchVipTab('rules');
         secretSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } else {
         secretSection.classList.add('hidden');
@@ -1244,10 +1370,10 @@
       document.documentElement.lang = lang;
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.remove('bg-emerald-700', 'text-white');
-        btn.classList.add('text-slate-600');
+        btn.classList.add('text-slate-700');
       });
       const activeBtn = document.getElementById(`btn-${lang}`);
-      if (activeBtn) { activeBtn.classList.add('bg-emerald-700', 'text-white'); activeBtn.classList.remove('text-slate-600'); }
+      if (activeBtn) { activeBtn.classList.add('bg-emerald-700', 'text-white'); activeBtn.classList.remove('text-slate-700'); }
       const merged = { ...translations.es, ...(translations[lang] || {}) };
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
