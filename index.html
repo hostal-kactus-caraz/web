@@ -67,9 +67,9 @@
       border-radius: 1.25rem;
       border: 1.5px solid rgba(255, 255, 255, 0.9);
       transition: transform 0.18s ease, box-shadow 0.22s ease;
-      cursor: pointer;
     }
-    .lux-tile:hover {
+    .lux-tile-btn { cursor: pointer; }
+    .lux-tile-btn:hover {
       transform: translateY(-3px) scale(1.01);
       box-shadow: 0 16px 32px -12px rgba(6, 78, 59, 0.26);
     }
@@ -359,7 +359,7 @@
                 </div>
                 <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 space-y-1">
                   <div class="font-extrabold text-amber-900 uppercase tracking-wide text-[10px]" data-i18n="extTitle">➕ Opcionales (consultar)</div>
-                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 7 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
+                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 7 a S/ 18)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
                 </div>
               </div>
             </div>
@@ -393,7 +393,7 @@
                 </div>
                 <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 space-y-1">
                   <div class="font-extrabold text-amber-900 uppercase tracking-wide text-[10px]" data-i18n="extTitle">➕ Opcionales (consultar)</div>
-                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 7 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
+                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 7 a S/ 18)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
                 </div>
               </div>
             </div>
@@ -474,7 +474,7 @@
                 class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition"
               >
                 <i class="fab fa-whatsapp text-lg"></i>
-                <span data-i18n="decoBtnWa">WhatsApp Decoraciones (+51 987 476 116)</span>
+                <span data-i18n="decoBtnWa">WhatsApp Decoraciones (+51 987 467 116)</span>
               </a>
             </div>
           </div>
@@ -527,7 +527,7 @@
                 3 panes solos, 1 café, 1 jugo de papaya y una porción de <strong>jamón serrano</strong> (jamón artesanal tradicional de la sierra, curado y sazonado con especias, de sabor intenso y textura firme), acompañado con <strong>ensalada criolla</strong> (cebolla roja en pluma, ají limo o rocoto suave, limón y culantro fresco).
               </p>
             </div>
-            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0" data-i18n="bf5Price">Consultar</span>
+            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0" data-i18n="bf5Price">S/ 18.00</span>
           </div>
 
           <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex justify-between items-start gap-3">
@@ -752,7 +752,7 @@
       </div>
     </section>
 
-    <!-- 5. EQUIPOS (TARIFAS UNIFICADAS CON LA GUÍA DE HUÉSPEDES) -->
+    <!-- 5. EQUIPOS -->
     <section id="sec-gear" class="scroll-mt-20 reveal">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="gearTitle">Alquiler de Equipos de Camping y Trekking</h2>
@@ -805,7 +805,7 @@
         </div>
 
         <div id="secretGuide" class="hidden space-y-8 pt-1">
-          <!-- Wi-Fi (nombre "Segundo Piso" sin traducir) -->
+          <!-- Wi-Fi -->
           <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 p-4 sm:p-5 rounded-2xl border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <div class="flex items-center gap-3.5">
               <div class="lux-sq bg-gradient-to-br from-emerald-500 to-teal-600 text-emerald-500"><i class="fas fa-wifi"></i></div>
@@ -823,7 +823,7 @@
 
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900" data-i18n="guestAllRulesTitle">Normas, Emergencias y Salida (toca un ícono para ampliar)</h3>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900" data-i18n="guestAllRulesTitle">Normas, Emergencias y Salida (todo visible directo)</h3>
               <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">3 col.</span>
             </div>
             <div id="guestTilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -934,7 +934,7 @@
           class="w-full sm:w-auto shrink-0 bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-5 py-3 rounded-2xl text-xs flex items-center justify-center gap-2"
         >
           <i class="fab fa-whatsapp text-base"></i>
-          <span data-i18n="decoModalWaBtn">Consultar por WhatsApp (+51 987 476 116)</span>
+          <span data-i18n="decoModalWaBtn">Consultar por WhatsApp (+51 987 467 116)</span>
         </a>
       </div>
     </div>
@@ -993,7 +993,7 @@
 
   <script>
     const WHATSAPP_NUMBER = "51916451030";
-    const DECORATIONS_WHATSAPP = "51987476116";
+    const DECORATIONS_WHATSAPP = "51987467116";
     const GUEST_PIN = "301298";
 
     let currentLang = 'es';
@@ -1061,7 +1061,7 @@
         incTitle: "✅ Incluido en tu estadía",
         incList: "• Baño privado y agua caliente 24/7<br>• Wi-Fi rápido y TV Smart<br>• Cochera gratis y equipaje",
         extTitle: "➕ Opcionales (consultar)",
-        extList: "• Desayuno (S/ 7 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking",
+        extList: "• Desayuno (S/ 7 a S/ 18)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking",
         btnBookDirectText: "Consultar / Reservar",
         carwashBadge: "Servicio Afiliado · Caraz",
         carwashTitle: "¿Vienes en auto, moto o combi?",
@@ -1074,7 +1074,8 @@
         decoTitle: "Decoraciones para cumpleaños, aniversarios y sorpresas",
         decoDesc: "Haz de tu estancia un momento inolvidable. Servicio afiliado de decoraciones especiales para cumpleaños, aniversarios, sorpresas románticas y otras ocasiones especiales. Consulta precios, diseños y opciones de personalización directamente por su WhatsApp.",
         decoBtnPhotos: "Ver fotos de decoraciones",
-        decoBtnWa: "WhatsApp Decoraciones (+51 987 476 116)",
+        decoBtnWa: "WhatsApp Decoraciones (+51 987 467 116)",
+        decoWaMsg: "Estoy interesado en un detalle para una persona especial. Quisiera consultar precios, diseños y opciones de personalización.",
         decoModalBadge: "Servicio Afiliado · Decoraciones",
         decoModalTitle: "Diseños disponibles para tu habitación",
         decoModalSub: "La primera imagen es el diseño principal. Coordina precios y personalización directamente por WhatsApp.",
@@ -1083,7 +1084,7 @@
         decoCap3: "Opción 3",
         decoCap4: "Opción 4",
         decoModalNote: "✨ Cada ocasión especial merece un detalle único. Consulta precios, diseños y opciones de personalización.",
-        decoModalWaBtn: "Consultar por WhatsApp (+51 987 476 116)",
+        decoModalWaBtn: "Consultar por WhatsApp (+51 987 467 116)",
         breakfastTitle: "Carta de Desayunos (Adicional)",
         breakfastSub: "Solicítalos en recepción la noche anterior para salir temprano a tu aventura.",
         bf1Title: "Desayuno Mochilero",
@@ -1097,7 +1098,7 @@
         bf5Title: "Desayuno Criollo (Jamón Serrano)",
         bf5Tag: "Típico peruano",
         bf5Desc: "3 panes solos, 1 café, 1 jugo de papaya y una porción de <strong>jamón serrano</strong> (jamón artesanal tradicional de la sierra, curado y sazonado con especias, de sabor intenso y textura firme), acompañado con <strong>ensalada criolla</strong> (cebolla roja en pluma, ají limo o rocoto suave, limón y culantro fresco).",
-        bf5Price: "Consultar",
+        bf5Price: "S/ 18.00",
         toursTitle: "Tours desde Hostal Kactus",
         toursSub: "Coordina tu salida directa desde la puerta del hostal.",
         tour1Badge: "IMPERDIBLE",
@@ -1129,7 +1130,7 @@
         pCanTitle: "Cañón del Pato y Túneles",
         pCanDesc: "Desfiladero impresionante con túneles excavados en la roca entre las cordilleras.",
         pSweetTag: "🍯 Gastronomía",
-        pSweetTitle: "Ruta del Manjar Blanco ("Caraz, Dulzura")",
+        pSweetTitle: 'Ruta del Manjar Blanco ("Caraz, Dulzura")',
         pSweetDesc: "Manjar blanco en paila de cobre, cuarteada, alfajores y helados artesanales alrededor de la Plaza.",
         btnMaps: "Ver en Google Maps",
         gearTitle: "Alquiler de Equipos de Camping y Trekking",
@@ -1144,11 +1145,10 @@
         wifiHint: "Búscala tal cual en tu celular",
         btnCopy: "Copiar",
         wifiCopied: "✓ Copiada",
-        guestAllRulesTitle: "Normas, Emergencias y Salida (toca un ícono para ampliar)",
-        seeDetail: "Ver detalle →",
-        tapDetail: "Tocar para detalle / pedir",
+        guestAllRulesTitle: "Normas, Emergencias y Salida (todo visible directo)",
+        tapDetail: "Tocar para pedir por WhatsApp",
         catalogTitle: "Bebidas, Camping, Snacks y Otros",
-        catalogSub: "Todo visible en 3 columnas · Toca cualquiera para ver detalle o pedir por WhatsApp.",
+        catalogSub: "Todo visible en 3 columnas · Toca cualquiera para pedir por WhatsApp.",
         tabAll: "Todos",
         tabDrinks: "Bebidas",
         tabCamping: "Camping",
@@ -1227,7 +1227,7 @@
         incTitle: "✅ Included in your stay",
         incList: "• Private bathroom & 24/7 hot water<br>• Fast Wi-Fi & Smart TV<br>• Free parking & luggage storage",
         extTitle: "➕ Optional extras (ask)",
-        extList: "• Breakfast (S/ 7 to S/ 15)<br>• Laundry (S/ 4.50 / kg)<br>• Tours & trekking gear",
+        extList: "• Breakfast (S/ 7 to S/ 18)<br>• Laundry (S/ 4.50 / kg)<br>• Tours & trekking gear",
         btnBookDirectText: "Check / Book",
         carwashBadge: "Partner Service · Caraz",
         carwashTitle: "Coming by car, motorbike or van?",
@@ -1240,7 +1240,8 @@
         decoTitle: "Decorations for birthdays, anniversaries & surprises",
         decoDesc: "Make your stay unforgettable. Partner service offering custom decorations for birthdays, anniversaries, romantic surprises and special occasions. Ask for prices and designs directly on WhatsApp.",
         decoBtnPhotos: "See decor photos",
-        decoBtnWa: "WhatsApp Decor (+51 987 476 116)",
+        decoBtnWa: "WhatsApp Decor (+51 987 467 116)",
+        decoWaMsg: "I am interested in a special gift/decor for someone special. I would like to ask about prices, designs and customization options.",
         decoModalBadge: "Partner Service · Decor",
         decoModalTitle: "Available room designs",
         decoModalSub: "The first photo is the main design. Coordinate prices and customization directly on WhatsApp.",
@@ -1249,7 +1250,7 @@
         decoCap3: "Option 3",
         decoCap4: "Option 4",
         decoModalNote: "✨ Every special occasion deserves a unique touch. Ask for prices, designs and options.",
-        decoModalWaBtn: "Ask on WhatsApp (+51 987 476 116)",
+        decoModalWaBtn: "Ask on WhatsApp (+51 987 467 116)",
         breakfastTitle: "Breakfast Menu (Extra)",
         breakfastSub: "Order at reception the night before so you can leave early for your adventure.",
         bf1Title: "Backpacker Breakfast",
@@ -1263,7 +1264,7 @@
         bf5Title: "Creole Breakfast (Jamón Serrano)",
         bf5Tag: "Traditional Peruvian",
         bf5Desc: "3 plain bread rolls, 1 coffee, 1 papaya juice and a portion of <strong>jamón serrano</strong> (traditional highland cured pork seasoned with spices, firm texture and rich flavor), served with <strong>ensalada criolla</strong> (sliced red onion, mild chili, lime and fresh cilantro).",
-        bf5Price: "Ask price",
+        bf5Price: "S/ 18.00",
         toursTitle: "Tours from Hostal Kactus",
         toursSub: "Coordinate your departure directly from our front door.",
         tour1Badge: "MUST-SEE",
@@ -1295,7 +1296,7 @@
         pCanTitle: "Cañón del Pato & Tunnels",
         pCanDesc: "Impressive canyon with rock-cut tunnels running between the two mountain ranges.",
         pSweetTag: "🍯 Food",
-        pSweetTitle: "Manjar Blanco Route ("Caraz, Sweetness")",
+        pSweetTitle: 'Manjar Blanco Route ("Caraz, Sweetness")',
         pSweetDesc: "Copper-pot manjar blanco, cuarteada, alfajores and artisanal ice cream around the Plaza.",
         btnMaps: "Open in Google Maps",
         gearTitle: "Camping & Trekking Gear Rental",
@@ -1310,11 +1311,10 @@
         wifiHint: "Search for it exactly as shown",
         btnCopy: "Copy",
         wifiCopied: "✓ Copied",
-        guestAllRulesTitle: "Rules, Emergencies & Check-out (tap an icon to expand)",
-        seeDetail: "View detail →",
-        tapDetail: "Tap for detail / order",
+        guestAllRulesTitle: "Rules, Emergencies & Check-out (all visible directly)",
+        tapDetail: "Tap to order on WhatsApp",
         catalogTitle: "Drinks, Camping, Snacks & More",
-        catalogSub: "All visible in 3 columns · Tap any item for details or to order on WhatsApp.",
+        catalogSub: "All visible in 3 columns · Tap any item to order on WhatsApp.",
         tabAll: "All",
         tabDrinks: "Drinks",
         tabCamping: "Camping",
@@ -1357,12 +1357,14 @@
         hubDeco: "Décorations",
         hubWifi: "Guide / Code",
         titleRooms: "Nos Chambres",
+        decoWaMsg: "Je suis intéressé par une attention particulière pour une personne spéciale. J'aimerais connaître les prix et options.",
         breakfastTitle: "Carte des Petits-Déjeuners",
         bf1Title: "Petit-déjeuner Routard",
         bf2Title: "Petit-déjeuner Continental",
         bf3Title: "Petit-déjeuner Américain",
         bf4Title: "Petit-déjeuner Créole (Lomo Saltado)",
         bf5Title: "Petit-déjeuner Créole (Jamón Serrano)",
+        bf5Price: "S/ 18.00",
         toursTitle: "Tours depuis Hostal Kactus",
         placesTitle: "À voir près de Caraz",
         gearTitle: "Location d'équipement de camping",
@@ -1373,8 +1375,7 @@
         wifiNetLabel: "Réseau Wi-Fi :",
         btnCopy: "Copier",
         wifiCopied: "✓ Copié",
-        seeDetail: "Voir détail →",
-        tapDetail: "Toucher pour détail",
+        tapDetail: "Toucher pour commander",
         tabAll: "Tous",
         tabDrinks: "Boissons",
         tabCamping: "Camping",
@@ -1408,7 +1409,9 @@
         hubGear: "Vybavení",
         hubDeco: "Dekorace",
         titleRooms: "Naše pokoje",
+        decoWaMsg: "Mám zájem o dárek / výzdobu pro výjimečnou osobu. Prosím o ceny a možnosti.",
         breakfastTitle: "Snídaňové menu",
+        bf5Price: "S/ 18.00",
         toursTitle: "Výlety z Hostal Kactus",
         placesTitle: "Co vidět u Carazu",
         gearTitle: "Půjčovna kempingového vybavení",
@@ -1418,8 +1421,7 @@
         wifiNetLabel: "Wi-Fi síť:",
         btnCopy: "Kopírovat",
         wifiCopied: "✓ Zkopírováno",
-        seeDetail: "Detail →",
-        tapDetail: "Klepněte pro detail",
+        tapDetail: "Klepněte pro objednávku",
         tabAll: "Vše",
         tabDrinks: "Nápoje",
         tabCamping: "Kempování",
@@ -1454,7 +1456,9 @@
         hubDeco: "房间布置",
         hubWifi: "指南 / 密码",
         titleRooms: "我们的客房",
+        decoWaMsg: "我想为特别的人准备一份惊喜/布置，想咨询价格和定制方案。",
         breakfastTitle: "早餐菜单（另计）",
+        bf5Price: "S/ 18.00",
         toursTitle: "从 Hostal Kactus 出发的一日游",
         placesTitle: "卡拉斯周边景点与美食",
         gearTitle: "露营与徒步装备租赁",
@@ -1464,8 +1468,7 @@
         wifiNetLabel: "Wi-Fi 名称：",
         btnCopy: "复制",
         wifiCopied: "✓ 已复制",
-        seeDetail: "查看详情 →",
-        tapDetail: "点击查看/预订",
+        tapDetail: "点击预订",
         tabAll: "全部",
         tabDrinks: "饮料",
         tabCamping: "露营",
@@ -1499,7 +1502,9 @@
         hubGear: "Equipamentos",
         hubDeco: "Decorações",
         titleRooms: "Nossos Quartos",
+        decoWaMsg: "Tenho interesse em um detalhe para uma pessoa especial. Gostaria de consultar preços e opções.",
         breakfastTitle: "Cardápio de Café da Manhã",
+        bf5Price: "S/ 18.00",
         toursTitle: "Tours saindo do Hostal Kactus",
         placesTitle: "O que ver perto de Caraz",
         gearTitle: "Aluguel de equipamentos de camping",
@@ -1509,8 +1514,7 @@
         wifiNetLabel: "Rede Wi-Fi:",
         btnCopy: "Copiar",
         wifiCopied: "✓ Copiada",
-        seeDetail: "Ver detalhe →",
-        tapDetail: "Toque para detalhe",
+        tapDetail: "Toque para pedir",
         tabAll: "Todos",
         tabDrinks: "Bebidas",
         tabCamping: "Camping",
@@ -1544,7 +1548,9 @@
         hubGear: "Ausrüstung",
         hubDeco: "Dekoration",
         titleRooms: "Unsere Zimmer",
+        decoWaMsg: "Ich interessiere mich für eine Überraschung/Dekoration für eine besondere Person. Bitte um Preise und Optionen.",
         breakfastTitle: "Frühstückskarte",
+        bf5Price: "S/ 18.00",
         toursTitle: "Touren ab Hostal Kactus",
         placesTitle: "Was es bei Caraz zu sehen gibt",
         gearTitle: "Camping- & Trekking-Ausrüstung",
@@ -1554,8 +1560,7 @@
         wifiNetLabel: "WLAN-Name:",
         btnCopy: "Kopieren",
         wifiCopied: "✓ Kopiert",
-        seeDetail: "Details →",
-        tapDetail: "Tippen für Details",
+        tapDetail: "Tippen zum Bestellen",
         tabAll: "Alle",
         tabDrinks: "Getränke",
         tabCamping: "Camping",
@@ -1588,7 +1593,9 @@
         hubGear: "Снаряжение",
         hubDeco: "Декор",
         titleRooms: "Наши номера",
+        decoWaMsg: "Меня интересует особенный подарок/оформление для близкого человека. Подскажите цены и варианты.",
         breakfastTitle: "Меню завтраков",
+        bf5Price: "S/ 18.00",
         toursTitle: "Туры из Hostal Kactus",
         placesTitle: "Что посмотреть рядом с Карасом",
         gearTitle: "Аренда снаряжения для кемпинга",
@@ -1598,8 +1605,7 @@
         wifiNetLabel: "Сеть Wi-Fi:",
         btnCopy: "Копировать",
         wifiCopied: "✓ Скопировано",
-        seeDetail: "Подробнее →",
-        tapDetail: "Нажмите для деталей",
+        tapDetail: "Нажмите для заказа",
         tabAll: "Все",
         tabDrinks: "Напитки",
         tabCamping: "Кемпинг",
@@ -1633,17 +1639,17 @@
     }
 
     const guestTiles = [
-      { id: 'quiet', icon: 'fa-moon', sqClass: 'bg-gradient-to-br from-indigo-500 to-violet-600 text-indigo-500', cardClass: 'bg-gradient-to-br from-indigo-50 via-white to-violet-50 border-indigo-200', tag: 'Norma', title: 'Horario de silencio', short: '10:00 p.m. a 6:30 a.m.', full: 'Respetamos el descanso de todos los huéspedes de <strong>10:00 p.m. a 6:30 a.m.</strong>' },
-      { id: 'door', icon: 'fa-door-open', sqClass: 'bg-gradient-to-br from-sky-500 to-blue-600 text-sky-500', cardClass: 'bg-gradient-to-br from-sky-50 via-white to-blue-50 border-sky-200', tag: 'Acceso', title: 'Puerta abierta y timbre', short: '6:30 a.m. – 9:30 p.m. · Timbre', full: 'Puerta abierta de <strong>6:30 a.m. a 9:30 p.m.</strong> Fuera de ese horario, toca el timbre en recepción.' },
-      { id: 'smoke', icon: 'fa-smoking', sqClass: 'bg-gradient-to-br from-amber-500 to-orange-500 text-amber-500', cardClass: 'bg-gradient-to-br from-amber-50 via-white to-orange-50 border-amber-200', tag: 'Norma', title: 'Zona para fumar', short: 'Solo terraza del 3.er piso', full: 'Está permitido fumar únicamente en el <strong>3.er piso, en la terraza</strong>.' },
-      { id: 'water', icon: 'fa-shower', sqClass: 'bg-gradient-to-br from-cyan-500 to-teal-600 text-cyan-500', cardClass: 'bg-gradient-to-br from-cyan-50 via-white to-teal-50 border-cyan-200', tag: 'Baño', title: 'Agua caliente', short: 'Más presión = más fría', full: 'Mantén la llave térmica arriba encendida y gira suave: <strong>más presión = más fría</strong>, <strong>menos = más caliente</strong>.' },
-      { id: 'kitchen', icon: 'fa-utensils', sqClass: 'bg-gradient-to-br from-emerald-500 to-green-600 text-emerald-500', cardClass: 'bg-gradient-to-br from-emerald-50 via-white to-green-50 border-emerald-200', tag: 'Cocina', title: 'Cocina y condimentos libres', short: 'Aceite, sal y especias libres', full: 'Microondas, hervidora y cocina disponibles. <strong>Aceite, sal, pimienta, comino y especias</strong> libres. Lava y guarda al terminar.' },
-      { id: 'fridge', icon: 'fa-snowflake', sqClass: 'bg-gradient-to-br from-sky-400 to-indigo-500 text-sky-500', cardClass: 'bg-gradient-to-br from-sky-50 via-white to-indigo-50 border-sky-200', tag: 'Cocina', title: 'Exhibidora y refrigeración', short: 'Parte baja libre para comida', full: 'La parte baja de la exhibidora está libre para guardar comida, yogurt o snacks.' },
-      { id: 'pets', icon: 'fa-paw', sqClass: 'bg-gradient-to-br from-fuchsia-500 to-purple-600 text-fuchsia-500', cardClass: 'bg-gradient-to-br from-fuchsia-50 via-white to-purple-50 border-fuchsia-200', tag: 'Norma', title: 'Mascotas', short: 'Gatos o perros domesticados', full: 'Se admiten <strong>gatos o perros domesticados</strong>. Cualquier daño es responsabilidad del huésped.' },
-      { id: 'access', icon: 'fa-user-lock', sqClass: 'bg-gradient-to-br from-rose-500 to-pink-600 text-rose-500', cardClass: 'bg-gradient-to-br from-rose-50 via-white to-pink-50 border-rose-200', tag: 'Seguridad', title: 'Acceso y seguridad', short: 'Solo huéspedes · Puerta cerrada', full: 'Habitaciones solo para huéspedes registrados; visitas previo aviso en áreas comunes. Deja puerta cerrada y no dejes objetos de valor afuera.' },
-      { id: 'alcohol', icon: 'fa-wine-bottle', sqClass: 'bg-gradient-to-br from-amber-600 to-red-600 text-amber-500', cardClass: 'bg-gradient-to-br from-orange-50 via-white to-rose-50 border-orange-200', tag: 'Norma', title: 'Alcohol y daños', short: 'Sin alcohol externo · Daños', full: 'Prohibido ingresar alcohol externo. Daños a habitaciones, ropa de cama o baño se pagan en recepción.' },
-      { id: 'emergency', icon: 'fa-kit-medical', sqClass: 'bg-gradient-to-br from-red-500 to-rose-600 text-red-500', cardClass: 'bg-gradient-to-br from-red-50 via-white to-rose-50 border-red-200', tag: 'Emergencia', title: 'Emergencias en el pasadizo', short: 'PNP 105 · Bomberos 116', full: 'Botiquín y extintor de primeros auxilios en el pasadizo. Números: <strong>PNP (105)</strong>, <strong>Bomberos (116)</strong>, SAMU (106) y recepción 24h.' },
-      { id: 'checkout', icon: 'fa-smile-beam', sqClass: 'bg-gradient-to-br from-teal-500 to-emerald-600 text-teal-500', cardClass: 'bg-gradient-to-br from-teal-50 via-white to-emerald-50 border-teal-200', tag: 'Salida', title: 'Al retirarte 😊', short: 'Llaves, agua, luces y limpieza', full: 'Verifica tus pertenencias, cierra ventanas y puertas, comprueba llave de agua cerrada y luces apagadas, avisa a recepción y deja la llave 😊. Papel/aseo extra y limpieza a pedido sin costo.' }
+      { id: 'quiet', icon: 'fa-moon', sqClass: 'bg-gradient-to-br from-indigo-500 to-violet-600 text-indigo-500', cardClass: 'bg-gradient-to-br from-indigo-50 via-white to-violet-50 border-indigo-200', tag: 'Norma', title: 'Horario de silencio', full: 'Respetamos el descanso de todos los huéspedes de <strong>10:00 p.m. a 6:30 a.m.</strong>' },
+      { id: 'door', icon: 'fa-door-open', sqClass: 'bg-gradient-to-br from-sky-500 to-blue-600 text-sky-500', cardClass: 'bg-gradient-to-br from-sky-50 via-white to-blue-50 border-sky-200', tag: 'Acceso', title: 'Puerta abierta y timbre', full: 'Puerta abierta de <strong>6:30 a.m. a 9:30 p.m.</strong> Fuera de ese horario, toca el timbre en recepción.' },
+      { id: 'smoke', icon: 'fa-smoking', sqClass: 'bg-gradient-to-br from-amber-500 to-orange-500 text-amber-500', cardClass: 'bg-gradient-to-br from-amber-50 via-white to-orange-50 border-amber-200', tag: 'Norma', title: 'Zona para fumar', full: 'Está permitido fumar únicamente en el <strong>3.er piso, en la terraza</strong>.' },
+      { id: 'water', icon: 'fa-shower', sqClass: 'bg-gradient-to-br from-cyan-500 to-teal-600 text-cyan-500', cardClass: 'bg-gradient-to-br from-cyan-50 via-white to-teal-50 border-cyan-200', tag: 'Baño', title: 'Agua caliente', full: 'Mantén la llave térmica arriba encendida y gira suave: <strong>más presión = más fría</strong>, <strong>menos = más caliente</strong>.' },
+      { id: 'kitchen', icon: 'fa-utensils', sqClass: 'bg-gradient-to-br from-emerald-500 to-green-600 text-emerald-500', cardClass: 'bg-gradient-to-br from-emerald-50 via-white to-green-50 border-emerald-200', tag: 'Cocina', title: 'Cocina y condimentos libres', full: 'Microondas, hervidora y cocina disponibles. <strong>Aceite, sal, pimienta, comino y especias</strong> libres. Lava y guarda al terminar.' },
+      { id: 'fridge', icon: 'fa-snowflake', sqClass: 'bg-gradient-to-br from-sky-400 to-indigo-500 text-sky-500', cardClass: 'bg-gradient-to-br from-sky-50 via-white to-indigo-50 border-sky-200', tag: 'Cocina', title: 'Exhibidora y refrigeración', full: 'La parte baja de la exhibidora está libre para guardar comida, yogurt o snacks.' },
+      { id: 'pets', icon: 'fa-paw', sqClass: 'bg-gradient-to-br from-fuchsia-500 to-purple-600 text-fuchsia-500', cardClass: 'bg-gradient-to-br from-fuchsia-50 via-white to-purple-50 border-fuchsia-200', tag: 'Norma', title: 'Mascotas', full: 'Se admiten <strong>gatos o perros domesticados</strong>. Cualquier daño es responsabilidad del huésped.' },
+      { id: 'access', icon: 'fa-user-lock', sqClass: 'bg-gradient-to-br from-rose-500 to-pink-600 text-rose-500', cardClass: 'bg-gradient-to-br from-rose-50 via-white to-pink-50 border-rose-200', tag: 'Seguridad', title: 'Acceso y seguridad', full: 'Habitaciones solo para huéspedes registrados; visitas previo aviso en áreas comunes. Deja puerta cerrada y no dejes objetos de valor afuera.' },
+      { id: 'alcohol', icon: 'fa-wine-bottle', sqClass: 'bg-gradient-to-br from-amber-600 to-red-600 text-amber-500', cardClass: 'bg-gradient-to-br from-orange-50 via-white to-rose-50 border-orange-200', tag: 'Norma', title: 'Alcohol y daños', full: 'Prohibido ingresar alcohol externo. Daños a habitaciones, ropa de cama o baño se pagan en recepción.' },
+      { id: 'emergency', icon: 'fa-kit-medical', sqClass: 'bg-gradient-to-br from-red-500 to-rose-600 text-red-500', cardClass: 'bg-gradient-to-br from-red-50 via-white to-rose-50 border-red-200', tag: 'Emergencia', title: 'Emergencias en el pasadizo', full: 'Botiquín y extintor de primeros auxilios en el pasadizo. Números: <strong>PNP (105)</strong>, <strong>Bomberos (116)</strong>, SAMU (106) y recepción 24h.' },
+      { id: 'checkout', icon: 'fa-smile-beam', sqClass: 'bg-gradient-to-br from-teal-500 to-emerald-600 text-teal-500', cardClass: 'bg-gradient-to-br from-teal-50 via-white to-emerald-50 border-teal-200', tag: 'Salida', title: 'Al retirarte 😊', full: 'Verifica tus pertenencias, cierra ventanas y puertas, comprueba llave de agua cerrada y luces apagadas, avisa a recepción y deja la llave 😊. Papel/aseo extra y limpieza a pedido sin costo.' }
     ];
 
     const catalogItems = [
@@ -1669,31 +1675,30 @@
       { id: 'ropa', cat: 'other', price: 'S/ 4.50 / kg', icon: 'fa-shirt', sq: 'bg-gradient-to-br from-fuchsia-500 to-pink-600 text-fuchsia-500', card: 'bg-gradient-to-br from-fuchsia-50 via-white to-pink-50 border-fuchsia-200', name: 'Lavandería por kilo' }
     ];
 
+    function updateDecorationsWaLinks() {
+      const msg = t('decoWaMsg') || I18N.es.decoWaMsg;
+      const href = `https://api.whatsapp.com/send?phone=${DECORATIONS_WHATSAPP}&text=${encodeURIComponent(msg)}`;
+      const d1 = document.getElementById('decoWaLink');
+      const d2 = document.getElementById('decoModalWaLink');
+      if (d1) d1.href = href;
+      if (d2) d2.href = href;
+    }
+
     function renderGuestTiles() {
       const grid = document.getElementById('guestTilesGrid');
       if (!grid) return;
       grid.innerHTML = guestTiles.map(tile => `
-        <button type="button" onclick="openGuestDetail('${tile.id}')" class="lux-tile ${tile.cardClass} p-4 text-left flex items-center gap-3.5 shadow-sm">
+        <div class="lux-tile ${tile.cardClass} p-4 text-left flex items-start gap-3.5 shadow-sm">
           <div class="lux-sq ${tile.sqClass}"><i class="fas ${tile.icon}"></i></div>
-          <div class="min-w-0 flex-1">
-            <div class="font-extrabold text-slate-900 text-sm leading-snug truncate">${tile.title}</div>
-            <div class="text-[11px] text-slate-600 mt-0.5 truncate">${tile.short}</div>
-            <div class="text-[10px] font-bold text-emerald-700 mt-1">${t('seeDetail')}</div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-slate-900 text-sm leading-snug">${tile.title}</div>
+              <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-white/80 text-slate-700 border border-slate-200 shrink-0">${tile.tag}</span>
+            </div>
+            <div class="text-xs text-slate-700 leading-relaxed">${tile.full}</div>
           </div>
-        </button>
+        </div>
       `).join('');
-    }
-
-    function openGuestDetail(id) {
-      const tile = guestTiles.find(t => t.id === id);
-      if (!tile) return;
-      document.getElementById('detailSq').className = `lux-sq ${tile.sqClass}`;
-      document.getElementById('detailIcon').className = `fas ${tile.icon}`;
-      document.getElementById('detailTag').textContent = tile.tag;
-      document.getElementById('detailTitle').textContent = tile.title;
-      document.getElementById('detailBody').innerHTML = tile.full;
-      document.getElementById('detailActionWrap').classList.add('hidden');
-      document.getElementById('detailModal').style.display = 'flex';
     }
 
     function renderCatalog() {
@@ -1701,7 +1706,7 @@
       if (!grid) return;
       const list = currentCatalogCat === 'all' ? catalogItems : catalogItems.filter(i => i.cat === currentCatalogCat);
       grid.innerHTML = list.map(item => `
-        <button type="button" onclick="openCatalogDetail('${item.id}')" class="lux-tile ${item.card} p-3.5 text-left flex items-center justify-between gap-3 shadow-sm">
+        <button type="button" onclick="openCatalogDetail('${item.id}')" class="lux-tile lux-tile-btn ${item.card} p-3.5 text-left flex items-center justify-between gap-3 shadow-sm">
           <div class="flex items-center gap-3 min-w-0">
             <div class="lux-sq ${item.sq}"><i class="fas ${item.icon}"></i></div>
             <div class="min-w-0">
@@ -1730,7 +1735,7 @@
     }
 
     function closeDetailModal() { document.getElementById('detailModal').style.display = 'none'; }
-    function openDecorationsModal() { document.getElementById('decorationsModal').style.display = 'flex'; }
+    function openDecorationsModal() { updateDecorationsWaLinks(); document.getElementById('decorationsModal').style.display = 'flex'; }
     function closeDecorationsModal() { document.getElementById('decorationsModal').style.display = 'none'; }
 
     function filterCatalog(cat) {
@@ -1788,12 +1793,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
-      const decoMsg = encodeURIComponent("Hola, vi su servicio afiliado de decoraciones en Hostal Kactus y quiero consultar precios, diseños y opciones de personalización.");
-      const decoHref = `https://api.whatsapp.com/send?phone=${DECORATIONS_WHATSAPP}&text=${decoMsg}`;
-      const d1 = document.getElementById('decoWaLink');
-      const d2 = document.getElementById('decoModalWaLink');
-      if (d1) d1.href = decoHref;
-      if (d2) d2.href = decoHref;
+      updateDecorationsWaLinks();
 
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
@@ -1959,6 +1959,7 @@
           el.innerHTML = I18N.es[key];
         }
       });
+      updateDecorationsWaLinks();
       renderGuestTiles();
       renderCatalog();
       renderWeatherUI();
