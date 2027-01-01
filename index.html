@@ -62,7 +62,6 @@
     }
     .fab-pulse { animation: pulseGlow 2.4s infinite; }
 
-    /* Cuadraditos iluminados tipo menú celular de lujo */
     .lux-tile {
       position: relative;
       border-radius: 1.25rem;
@@ -144,7 +143,7 @@
         <button type="button" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 text-slate-700 hover:text-slate-950 shrink-0 transition" id="btn-ru" onclick="changeLanguage('ru')"><img src="https://flagcdn.com/w40/ru.png" alt="RU" class="w-4 h-3 object-cover rounded-sm"><span>RU</span></button>
       </div>
 
-      <a href="#sec-vip" class="hidden sm:flex bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-2 rounded-2xl text-[11px] font-bold items-center gap-1.5 shrink-0 border border-emerald-200 transition">
+      <a href="#sec-guia" class="hidden sm:flex bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-2 rounded-2xl text-[11px] font-bold items-center gap-1.5 shrink-0 border border-emerald-200 transition">
         <i class="fas fa-key text-emerald-600"></i>
         <span data-i18n="navCodeText">Guía / Clave</span>
       </a>
@@ -159,14 +158,14 @@
     <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-8 text-center lg:text-left space-y-5">
         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-          <a href="https://www.booking.com/hotel/pe/kactus-hostal-caraz.es.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold">
+          <a href="https://www.booking.com/hotel/pe/kactus-hostal-caraz.es.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold">
             <span class="bg-blue-600 text-white px-1.5 py-0.5 rounded-md text-[10px] font-black">8.9</span>
             <span data-i18n="badgeBooking">Fabuloso · Booking.com</span>
           </a>
           <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-500/85 via-amber-400/85 to-emerald-400/85 text-slate-950 px-3 py-1 rounded-full text-[10px] font-black">
             <i class="fas fa-heart"></i> Travel Proud
           </span>
-          <a href="https://maps.google.com/?q=Hostal+Kactus+Caraz+Peru" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold">
+          <a href="https://maps.google.com/?q=Hostal+Kactus+Caraz+Peru" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold">
             <i class="fas fa-star text-amber-400"></i> 5.0 Google
           </a>
           <span class="inline-flex items-center gap-1.5 bg-emerald-500/25 backdrop-blur-md border border-emerald-300/40 px-3 py-1 rounded-full text-[11px] font-bold">
@@ -191,7 +190,7 @@
             <i class="fab fa-whatsapp text-lg"></i>
             <span data-i18n="btnWhatsappDir">Consultar por WhatsApp</span>
           </button>
-          <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-extrabold px-5 py-3.5 rounded-2xl text-sm shadow-xl flex items-center justify-center gap-2 transition transform hover:scale-[1.03]">
+          <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-extrabold px-5 py-3.5 rounded-2xl text-sm shadow-xl flex items-center justify-center gap-2 transition transform hover:scale-[1.03]">
             <i class="fas fa-car-wash text-base"></i>
             <span data-i18n="btnCarwashCta">¡Lava tu vehículo aquí!</span>
           </a>
@@ -251,7 +250,7 @@
         </div>
         <div>
           <label for="calcNightsDisplay" class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1" data-i18n="lblNights">Noches</label>
-          <input type="text" id="calcNightsDisplay" value="1 noche" readonly class="w-full p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 text-xs font-black text-emerald-800 text-center">
+          <input type="text" id="calcNightsDisplay" value="2 noches" readonly class="w-full p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 text-xs font-black text-emerald-800 text-center">
         </div>
         <div>
           <label for="calcGuests" class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1" data-i18n="lblGuests">Huéspedes</label>
@@ -270,6 +269,7 @@
         <div>
           <span class="text-[10px] font-extrabold text-slate-400 uppercase block" data-i18n="lblTotalEst">Estimado directo (confirmamos disponibilidad primero por WhatsApp)</span>
           <div class="text-2xl font-black text-emerald-700" id="totalPriceDisplay">S/ 90.00</div>
+          <div class="text-[11px] font-semibold text-slate-500" id="totalBreakdownDisplay">S/ 45.00 × 2 noches</div>
         </div>
         <button type="button" onclick="sendInteractiveReservation()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-2xl text-xs shadow-md flex items-center justify-center gap-2 cursor-pointer transition">
           <i class="fab fa-whatsapp text-base"></i>
@@ -307,15 +307,15 @@
           <div class="w-14 h-14 rounded-full bg-emerald-100 border-2 border-emerald-300 text-emerald-700 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-campground"></i></div>
           <span class="text-[11px] font-bold text-slate-700 text-center" data-i18n="hubGear">Equipos</span>
         </a>
-        <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
+        <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
           <div class="w-14 h-14 rounded-full bg-sky-100 border-2 border-sky-400 text-sky-700 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-car"></i></div>
           <span class="text-[11px] font-bold text-sky-800 text-center">Carwash</span>
         </a>
         <a href="#sec-aliados" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
           <div class="w-14 h-14 rounded-full bg-rose-100 border-2 border-rose-300 text-rose-600 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-wand-magic-sparkles"></i></div>
-          <span class="text-[11px] font-bold text-rose-800 text-center">Decoraciones</span>
+          <span class="text-[11px] font-bold text-rose-800 text-center" data-i18n="hubDeco">Decoraciones</span>
         </a>
-        <a href="#sec-vip" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
+        <a href="#sec-guia" class="flex flex-col items-center gap-1.5 min-w-[70px] group">
           <div class="w-14 h-14 rounded-full bg-slate-900 border-2 border-emerald-400 text-amber-300 flex items-center justify-center text-xl shadow-sm group-hover:scale-105 transition"><i class="fas fa-key"></i></div>
           <span class="text-[11px] font-bold text-slate-700 text-center" data-i18n="hubWifi">Guía / Clave</span>
         </a>
@@ -359,7 +359,7 @@
                 </div>
                 <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 space-y-1">
                   <div class="font-extrabold text-amber-900 uppercase tracking-wide text-[10px]" data-i18n="extTitle">➕ Opcionales (consultar)</div>
-                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 5 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
+                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 7 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
                 </div>
               </div>
             </div>
@@ -393,7 +393,7 @@
                 </div>
                 <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 space-y-1">
                   <div class="font-extrabold text-amber-900 uppercase tracking-wide text-[10px]" data-i18n="extTitle">➕ Opcionales (consultar)</div>
-                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 5 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
+                  <div class="text-slate-700" data-i18n="extList">• Desayuno (S/ 7 a S/ 15)<br>• Lavandería (S/ 4.50 / kg)<br>• Tours y equipo de trekking</div>
                 </div>
               </div>
             </div>
@@ -418,30 +418,30 @@
             Deja tu vehículo impecable después de la ruta por la sierra en <strong>Carwash Kactus</strong> (autolavado y lavado completo de 8:00 a.m. a 5:00 p.m.).
           </p>
         </div>
-        <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-7 py-4 rounded-2xl text-sm shadow-2xl flex items-center gap-2.5 transition transform hover:scale-105">
+        <a href="https://kactuscarwash.github.io/autolavado/" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-7 py-4 rounded-2xl text-sm shadow-2xl flex items-center gap-2.5 transition transform hover:scale-105">
           <i class="fas fa-car text-lg"></i>
           <span data-i18n="carwashBtn">Lava tu vehículo con nosotros</span>
           <i class="fas fa-arrow-right text-xs"></i>
         </a>
       </div>
 
-      <!-- SERVICIO AFILIADO: DECORACIONES ESPECIALES (SOLO ESTE BOTÓN USA EL CELULAR DE JASHIRA) -->
+      <!-- SERVICIO AFILIADO: DECORACIONES ESPECIALES (ENLACE DIRECTO A WHATSAPP DE JASHIRA) -->
       <div class="app-card overflow-hidden border-rose-200 bg-gradient-to-br from-rose-50/60 via-white to-amber-50/50">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div class="lg:col-span-5 relative min-h-[240px] bg-slate-900 cursor-pointer group" onclick="openDecorationsModal()">
             <img
-              src="WhatsApp%20Image%202027-01-01%20at%2010.10.25%20AM.jpeg"
+              src="deco-1.jpg"
               data-fallbacks='["WhatsApp Image 2027-01-01 at 10.10.25 AM.jpeg","WhatsApp Image 2027-01-01 at 10.11.27 AM.jpeg","mediana.png"]'
               onerror="handleImgFallback(this)"
               alt="Decoraciones especiales para habitaciones - Servicio afiliado"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
             >
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
-            <span class="absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">
+            <span class="absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow" data-i18n="decoBadge">
               Servicio Afiliado · Caraz
             </span>
             <span class="absolute bottom-3 left-3 bg-black/65 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1.5 rounded-xl">
-              <i class="fas fa-images mr-1 text-amber-300"></i> Ver 4 fotos de decoraciones
+              <i class="fas fa-images mr-1 text-amber-300"></i> <span data-i18n="decoSee4">Ver 4 fotos de decoraciones</span>
             </span>
           </div>
 
@@ -449,14 +449,14 @@
             <div class="space-y-2.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="bg-rose-100 text-rose-800 text-[10px] font-black uppercase px-2.5 py-1 rounded-full">
-                  <i class="fas fa-heart mr-1"></i> Decoraciones Personalizadas
+                  <i class="fas fa-heart mr-1"></i> <span data-i18n="decoTag">Decoraciones Personalizadas</span>
                 </span>
-                <span class="text-[11px] font-semibold text-slate-500">Coordinación externa (no recepción)</span>
+                <span class="text-[11px] font-semibold text-slate-500" data-i18n="decoExtNote">Coordinación externa (no recepción)</span>
               </div>
-              <h3 class="font-display text-2xl font-bold text-slate-900">
+              <h3 class="font-display text-2xl font-bold text-slate-900" data-i18n="decoTitle">
                 Decoraciones para cumpleaños, aniversarios y sorpresas
               </h3>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" data-i18n="decoDesc">
                 Haz de tu estancia un momento inolvidable. Servicio afiliado de decoraciones especiales para cumpleaños, aniversarios, sorpresas románticas y otras ocasiones especiales. Consulta precios, diseños y opciones de personalización directamente por su WhatsApp.
               </p>
             </div>
@@ -464,12 +464,18 @@
             <div class="flex flex-col sm:flex-row gap-3">
               <button type="button" onclick="openDecorationsModal()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
                 <i class="fas fa-images"></i>
-                <span>Ver fotos de decoraciones</span>
+                <span data-i18n="decoBtnPhotos">Ver fotos de decoraciones</span>
               </button>
-              <button type="button" onclick="sendDecorationsWhatsApp()" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+              <a
+                id="decoWaLink"
+                href="https://api.whatsapp.com/send?phone=51987476116&text=Hola%2C%20vi%20su%20servicio%20afiliado%20de%20decoraciones%20en%20Hostal%20Kactus%20y%20quiero%20consultar%20precios%2C%20dise%C3%B1os%20y%20opciones%20de%20personalizaci%C3%B3n."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition"
+              >
                 <i class="fab fa-whatsapp text-lg"></i>
                 <span>WhatsApp Decoraciones (+51 987 476 116)</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -486,21 +492,49 @@
             <p class="text-xs text-slate-600" data-i18n="breakfastSub">Solicítalos en recepción la noche anterior para salir temprano a tu aventura.</p>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex justify-between items-start gap-3">
-            <div><h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf1Title">Desayuno Mochilero</h3><p class="text-xs text-slate-600 mt-0.5" data-i18n="bf1Desc">2 panes con huevo y jamonada + café caliente.</p></div>
-            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 5.00</span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf1Title">Desayuno Mochilero</h3>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="bf1Desc">2 panes con huevo y jamonada + café caliente.</p>
+            </div>
+            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 7.00</span>
           </div>
+
           <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex justify-between items-start gap-3">
-            <div><h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf2Title">Desayuno Continental</h3><p class="text-xs text-slate-600 mt-0.5" data-i18n="bf2Desc">1 huevo frito, mantequilla, mermelada, jugo, café y 3 panes.</p></div>
-            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 10.00</span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf2Title">Desayuno Continental</h3>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="bf2Desc">1 huevo frito, mantequilla, mermelada, jugo, café y 3 panes.</p>
+            </div>
+            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 12.00</span>
           </div>
+
           <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex justify-between items-start gap-3">
-            <div><h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf3Title">Desayuno Americano</h3><p class="text-xs text-slate-600 mt-0.5" data-i18n="bf3Desc">3 panes, jugo, café y 3 huevos revueltos con jamonada.</p></div>
-            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 10.00</span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf3Title">Desayuno Americano</h3>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="bf3Desc">3 panes, jugo, café y 3 huevos revueltos con jamonada.</p>
+            </div>
+            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 12.00</span>
           </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm flex justify-between items-start gap-3 lg:col-span-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf5Title">Desayuno Criollo (Jamón Serrano)</h3>
+                <span class="text-[10px] font-black uppercase bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full" data-i18n="bf5Tag">Típico peruano</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed" data-i18n="bf5Desc">
+                3 panes solos, 1 café, 1 jugo de papaya y una porción de <strong>jamón serrano</strong> (jamón artesanal tradicional de la sierra, curado y sazonado con especias, de sabor intenso y textura firme), acompañado con <strong>ensalada criolla</strong> (cebolla roja en pluma, ají limo o rocoto suave, limón y culantro fresco).
+              </p>
+            </div>
+            <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0" data-i18n="bf5Price">Consultar</span>
+          </div>
+
           <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex justify-between items-start gap-3">
-            <div><h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf4Title">Desayuno Royal</h3><p class="text-xs text-slate-600 mt-0.5" data-i18n="bf4Desc">Lomo saltado (sin arroz), 3 panes, jugo y café.</p></div>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="bf4Title">Desayuno Criollo (Lomo Saltado)</h3>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="bf4Desc">Lomo saltado (sin arroz), 3 panes, jugo y café.</p>
+            </div>
             <span class="font-black text-emerald-700 text-sm bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 shrink-0">S/ 15.00</span>
           </div>
         </div>
@@ -585,7 +619,7 @@
                   Una de las salidas más queridas en Caraz. En la zona abundan los cultivos de fresa; lo ideal es <strong>subir en colectivo</strong> para ahorrar energía y <strong>bajar caminando</strong> disfrutando del paisaje y la brisa.
                 </p>
               </div>
-              <a href="https://maps.google.com/?q=Laguna+Pampacocha+Caraz+Peru" target="_blank" rel="noopener" class="bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-900 border border-rose-200 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <a href="https://maps.google.com/?q=Laguna+Pampacocha+Caraz+Peru" target="_blank" rel="noopener noreferrer" class="bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-900 border border-rose-200 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
                 <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
               </a>
             </div>
@@ -607,7 +641,7 @@
             </div>
           </div>
           <div class="px-5 pb-5">
-            <a href="https://maps.google.com/?q=Tumshukayko+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-orange-500 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <a href="https://maps.google.com/?q=Tumshukayko+Caraz+Peru" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-orange-500 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
               <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
             </a>
           </div>
@@ -628,7 +662,7 @@
             </div>
           </div>
           <div class="px-5 pb-5">
-            <a href="https://maps.google.com/?q=Mirador+de+Winchus+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <a href="https://maps.google.com/?q=Mirador+de+Winchus+Caraz+Peru" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
               <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
             </a>
           </div>
@@ -649,7 +683,7 @@
             </div>
           </div>
           <div class="px-5 pb-5">
-            <a href="https://maps.google.com/?q=Mirador+Yanaico+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <a href="https://maps.google.com/?q=Mirador+Yanaico+Caraz+Peru" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-sky-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
               <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
             </a>
           </div>
@@ -657,7 +691,7 @@
 
         <div class="app-card overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="h-44 bg-slate-900 overflow-hidden cursor-pointer" onclick="openModal(encodeURI('museo caraz.jpg'))">
+            <div class="h-44 bg-slate-900 overflow-hidden cursor-pointer" onclick="openModal('museo caraz.jpg')">
               <img src="museo%20caraz.jpg" data-fallbacks='["museo caraz.jpg","museo-caraz.jpg","tumshukaiko.webp"]' onerror="handleImgFallback(this)" alt="Museo Municipal de Caraz" class="w-full h-full object-cover hover:scale-105 transition duration-500">
             </div>
             <div class="p-5 space-y-2">
@@ -670,7 +704,7 @@
             </div>
           </div>
           <div class="px-5 pb-5">
-            <a href="https://maps.google.com/?q=Museo+Municipal+de+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-purple-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <a href="https://maps.google.com/?q=Museo+Municipal+de+Caraz+Peru" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-purple-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
               <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
             </a>
           </div>
@@ -696,7 +730,7 @@
             </div>
           </div>
           <div class="px-5 pb-5">
-            <a href="https://maps.google.com/?q=Canon+del+Pato+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <a href="https://maps.google.com/?q=Canon+del+Pato+Caraz+Peru" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
               <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
             </a>
           </div>
@@ -711,7 +745,7 @@
             <h3 class="font-extrabold text-slate-900 text-sm" data-i18n="pSweetTitle">Ruta del Manjar Blanco ("Caraz, Dulzura")</h3>
             <p class="text-slate-600 leading-relaxed" data-i18n="pSweetDesc">Manjar blanco en paila de cobre, cuarteada, alfajores y helados artesanales alrededor de la Plaza.</p>
           </div>
-          <a href="https://maps.google.com/?q=Plaza+de+Armas+de+Caraz+Peru" target="_blank" rel="noopener" class="bg-slate-100 hover:bg-amber-500 hover:text-slate-950 text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <a href="https://maps.google.com/?q=Plaza+de+Armas+de+Caraz+Peru" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-amber-500 hover:text-slate-950 text-slate-800 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
             <i class="fas fa-map-marker-alt"></i> <span data-i18n="btnMaps">Ver en Google Maps</span>
           </a>
         </div>
@@ -752,8 +786,8 @@
       </div>
     </section>
 
-    <!-- 6. GUÍA DE HUÉSPEDES PRIVADA (3 COLUMNAS SIEMPRE VISIBLES + DETALLE AL CLIC) -->
-    <section id="sec-vip" class="scroll-mt-20 reveal">
+    <!-- 6. GUÍA DE HUÉSPEDES PRIVADA -->
+    <section id="sec-guia" class="scroll-mt-20 reveal">
       <div class="app-card p-6 sm:p-8 bg-white border-emerald-200 space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div>
@@ -771,7 +805,7 @@
         </div>
 
         <div id="secretGuide" class="hidden space-y-8 pt-1">
-          <!-- Wi-Fi -->
+          <!-- Wi-Fi (nombre "Segundo Piso" sin traducir) -->
           <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 p-4 sm:p-5 rounded-2xl border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <div class="flex items-center gap-3.5">
               <div class="lux-sq bg-gradient-to-br from-emerald-500 to-teal-600 text-emerald-500"><i class="fas fa-wifi"></i></div>
@@ -782,20 +816,19 @@
             </div>
             <div class="flex items-center gap-2 bg-white border border-emerald-200 px-4 py-2.5 rounded-xl text-xs">
               <strong id="wifiPassValue" class="text-slate-900 font-mono">Ramirez@2025</strong>
-              <button type="button" onclick="copyWifi()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-[10px] cursor-pointer" data-i18n="btnCopy">Copiar</button>
+              <button type="button" id="copyWifiBtn" onclick="copyWifi()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-[10px] cursor-pointer" data-i18n="btnCopy">Copiar</button>
+              <span id="wifiCopiedToast" class="hidden text-[10px] font-extrabold text-emerald-700">✓ Copiada</span>
             </div>
           </div>
 
-          <!-- BLOQUE A: NORMAS, EMERGENCIAS Y SALIDA — 3 COLUMNAS SIEMPRE VISIBLES -->
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900" data-i18n="vipAllRulesTitle">Normas, Emergencias y Salida (toca un ícono para ampliar)</h3>
               <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">3 columnas</span>
             </div>
-            <div id="vipTilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            <div id="guestTilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
           </div>
 
-          <!-- BLOQUE B: TIENDA, CAMPING Y SNACKS — 3 COLUMNAS SIEMPRE VISIBLES -->
           <div class="space-y-4 pt-2 border-t border-slate-100">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -871,20 +904,20 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <figure class="rounded-2xl overflow-hidden border-2 border-rose-500 bg-slate-900 cursor-pointer" onclick="openModal(encodeURI('WhatsApp Image 2027-01-01 at 10.10.25 AM.jpeg'))">
-          <img src="WhatsApp%20Image%202027-01-01%20at%2010.10.25%20AM.jpeg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.10.25 AM.jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración principal" class="w-full h-52 object-cover">
+        <figure class="rounded-2xl overflow-hidden border-2 border-rose-500 bg-slate-900 cursor-pointer" onclick="openModal('deco-1.jpg')">
+          <img src="deco-1.jpg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.10.25 AM.jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración principal" class="w-full h-52 object-cover">
           <figcaption class="bg-rose-600 text-white text-[11px] font-extrabold px-3 py-1.5">★ Diseño principal</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal(encodeURI('WhatsApp Image 2027-01-01 at 10.11.27 AM.jpeg'))">
-          <img src="WhatsApp%20Image%202027-01-01%20at%2010.11.27 AM.jpeg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM.jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 2" class="w-full h-52 object-cover">
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal('deco-2.jpg')">
+          <img src="deco-2.jpg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM.jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 2" class="w-full h-52 object-cover">
           <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5">Opción 2</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal(encodeURI('WhatsApp Image 2027-01-01 at 10.11.27 AM (1).jpeg'))">
-          <img src="WhatsApp%20Image%202027-01-01%20at%2010.11.27%20AM%20(1).jpeg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM (1).jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 3" class="w-full h-52 object-cover">
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal('deco-3.jpg')">
+          <img src="deco-3.jpg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM (1).jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 3" class="w-full h-52 object-cover">
           <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5">Opción 3</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal(encodeURI('WhatsApp Image 2027-01-01 at 10.11.27 AM (2).jpeg'))">
-          <img src="WhatsApp%20Image%202027-01-01%20at%2010.11.27%20AM%20(2).jpeg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM (2).jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 4" class="w-full h-52 object-cover">
+        <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer" onclick="openModal('deco-4.jpg')">
+          <img src="deco-4.jpg" data-fallbacks='["WhatsApp Image 2027-01-01 at 10.11.27 AM (2).jpeg","mediana.png"]' onerror="handleImgFallback(this)" alt="Decoración 4" class="w-full h-52 object-cover">
           <figcaption class="bg-slate-50 text-slate-700 text-[11px] font-bold px-3 py-1.5">Opción 4</figcaption>
         </figure>
       </div>
@@ -893,15 +926,20 @@
         <p class="text-xs text-slate-600">
           ✨ Cada ocasión especial merece un detalle único. Consulta precios, diseños y opciones de personalización.
         </p>
-        <button type="button" onclick="sendDecorationsWhatsApp()" class="w-full sm:w-auto shrink-0 bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-5 py-3 rounded-2xl text-xs flex items-center justify-center gap-2 cursor-pointer">
+        <a
+          href="https://api.whatsapp.com/send?phone=51987476116&text=Hola%2C%20vi%20su%20servicio%20afiliado%20de%20decoraciones%20en%20Hostal%20Kactus%20y%20quiero%20consultar%20precios%2C%20dise%C3%B1os%20y%20opciones%20de%20personalizaci%C3%B3n."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto shrink-0 bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-5 py-3 rounded-2xl text-xs flex items-center justify-center gap-2"
+        >
           <i class="fab fa-whatsapp text-base"></i>
           <span>Consultar por WhatsApp (+51 987 476 116)</span>
-        </button>
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- MODAL DETALLE GRANDE (NORMAS, EMERGENCIAS, SALIDA O ÍTEMS) -->
+  <!-- MODAL DETALLE GRANDE -->
   <div id="detailModal" onclick="if(event.target === this) closeDetailModal()">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 relative text-slate-800">
       <button type="button" onclick="closeDetailModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-700 w-8 h-8 rounded-full font-bold text-sm cursor-pointer">✕</button>
@@ -936,7 +974,7 @@
       <div id="weatherForecastGrid" class="grid grid-cols-3 gap-2.5 text-center text-xs"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
         <span data-i18n="senamhiLabel">¿Buscas aviso oficial de Perú?</span>
-        <a href="https://www.senamhi.gob.pe/?p=pronostico-detalle&dp=02&localidad=0013" target="_blank" rel="noopener" class="text-sky-700 font-bold hover:underline flex items-center gap-1">
+        <a href="https://www.senamhi.gob.pe/?p=pronostico-detalle&dp=02&localidad=0013" target="_blank" rel="noopener noreferrer" class="text-sky-700 font-bold hover:underline flex items-center gap-1">
           <span data-i18n="senamhiLink">Ver pronóstico oficial SENAMHI</span> <i class="fas fa-external-link-alt text-[10px]"></i>
         </a>
       </div>
@@ -962,6 +1000,170 @@
     let galleryImages = [];
     let galleryIndex = 0;
 
+    const I18N = {
+      es: {
+        navLocationSub: "Caraz · 24h",
+        weatherLoading: "Cargando...",
+        weatherBtnMore: "· Ver 3 días",
+        langLabel: "Idioma",
+        navCodeText: "Guía / Clave",
+        badgeBooking: "Fabuloso · Booking.com",
+        badge24h: "Atención 24 horas",
+        heroTitleStart: "Tu descanso cómodo, seguro y completo en",
+        heroSubtitle: "Habitaciones acogedoras con baño privado, agua caliente 24/7, cochera gratis y la mejor ubicación para explorar la Cordillera Blanca.",
+        btnOpenCalc: "Armar mi Estadía / Cotizar",
+        btnWhatsappDir: "Consultar por WhatsApp",
+        btnCarwashCta: "¡Lava tu vehículo aquí!",
+        heroCardTag: "Huéspedes",
+        heroCardTitle: "Consulta normas del hostal, precios y más servicios",
+        heroCardDesc: "Ingresa el código que te entregamos en recepción o al escanear el QR de tu habitación.",
+        heroCardBtn: "Entrar",
+        hubRooms: "Habitaciones",
+        hubBreakfast: "Desayunos",
+        hubTours: "Tours",
+        hubPlaces: "Qué ver",
+        hubGear: "Equipos",
+        hubDeco: "Decoraciones",
+        hubWifi: "Guía / Clave",
+        titleRooms: "Nuestras Habitaciones",
+        roomsHint: "Tarifas exclusivas solo de habitación. Los demás servicios se coordinan por interno.",
+        roomsBadge: "Mejor Precio Directo · Check-in flexible",
+        onlyRoomTag: "/ noche (solo habitación)",
+        btnBookDirectText: "Consultar / Reservar",
+        breakfastTitle: "Carta de Desayunos (Adicional)",
+        breakfastSub: "Solicítalos en recepción la noche anterior para salir temprano a tu aventura.",
+        bf1Title: "Desayuno Mochilero",
+        bf1Desc: "2 panes con huevo y jamonada + café caliente.",
+        bf2Title: "Desayuno Continental",
+        bf2Desc: "1 huevo frito, mantequilla, mermelada, jugo, café y 3 panes.",
+        bf3Title: "Desayuno Americano",
+        bf3Desc: "3 panes, jugo, café y 3 huevos revueltos con jamonada.",
+        bf4Title: "Desayuno Criollo (Lomo Saltado)",
+        bf4Desc: "Lomo saltado (sin arroz), 3 panes, jugo y café.",
+        bf5Title: "Desayuno Criollo (Jamón Serrano)",
+        bf5Tag: "Típico peruano",
+        bf5Desc: "3 panes solos, 1 café, 1 jugo de papaya y una porción de <strong>jamón serrano</strong> (jamón artesanal tradicional de la sierra, curado y sazonado con especias, de sabor intenso y textura firme), acompañado con <strong>ensalada criolla</strong> (cebolla roja en pluma, ají limo o rocoto suave, limón y culantro fresco).",
+        bf5Price: "Consultar",
+        toursTitle: "Tours desde Hostal Kactus",
+        toursSub: "Coordina tu salida directa desde la puerta del hostal.",
+        placesTitle: "Qué ver y probar cerca de Caraz",
+        gearTitle: "Alquiler de Equipos de Camping y Trekking",
+        guestBadge: "Guía Privada · Huéspedes",
+        topAccessTitle: "¿Ya tienes tu código de bienvenida?",
+        btnUnlock: "Desbloquear",
+        wifiNetLabel: "Red Wi-Fi:",
+        wifiHint: "Búscala tal cual en tu celular",
+        btnCopy: "Copiar",
+        mapTitle: "Mapa y Cómo Llegar",
+        fabLabel: "Contacta y reserva",
+        stkFrom: "Solo habitación desde",
+        stkCalc: "Cotizar",
+        stkBtn: "Reservar"
+      },
+      en: {
+        navLocationSub: "Caraz · 24h",
+        weatherLoading: "Loading...",
+        weatherBtnMore: "· 3-day forecast",
+        langLabel: "Language",
+        navCodeText: "Guide / Code",
+        badgeBooking: "Fabulous · Booking.com",
+        badge24h: "24-hour reception",
+        heroTitleStart: "Your comfortable, safe & complete stay in",
+        heroSubtitle: "Cozy rooms with private bathroom, 24/7 hot water, free parking and the best location to explore the Cordillera Blanca.",
+        btnOpenCalc: "Plan Stay / Quote",
+        btnWhatsappDir: "Chat on WhatsApp",
+        btnCarwashCta: "Wash your vehicle here!",
+        heroCardTag: "Guests",
+        heroCardTitle: "Check hostel rules, prices & extra services",
+        heroCardDesc: "Enter the code given at reception or by scanning your room QR code.",
+        heroCardBtn: "Enter",
+        hubRooms: "Rooms",
+        hubBreakfast: "Breakfast",
+        hubTours: "Tours",
+        hubPlaces: "To See",
+        hubGear: "Gear",
+        hubDeco: "Decor",
+        hubWifi: "Guide / Code",
+        titleRooms: "Our Rooms",
+        roomsHint: "Room-only rates. Extra services are coordinated directly with reception.",
+        roomsBadge: "Best Direct Rate · Flexible Check-in",
+        onlyRoomTag: "/ night (room only)",
+        btnBookDirectText: "Check / Book",
+        breakfastTitle: "Breakfast Menu (Extra)",
+        breakfastSub: "Order at reception the night before so you can leave early for your adventure.",
+        bf1Title: "Backpacker Breakfast",
+        bf1Desc: "2 bread rolls with egg and ham + hot coffee.",
+        bf2Title: "Continental Breakfast",
+        bf2Desc: "1 fried egg, butter, jam, juice, coffee and 3 bread rolls.",
+        bf3Title: "American Breakfast",
+        bf3Desc: "3 bread rolls, juice, coffee and 3 scrambled eggs with ham.",
+        bf4Title: "Creole Breakfast (Lomo Saltado)",
+        bf4Desc: "Lomo saltado (no rice), 3 bread rolls, juice and coffee.",
+        bf5Title: "Creole Breakfast (Jamón Serrano)",
+        bf5Tag: "Traditional Peruvian",
+        bf5Desc: "3 plain bread rolls, 1 coffee, 1 papaya juice and a portion of <strong>jamón serrano</strong> (traditional highland cured pork seasoned with spices, firm texture and rich flavor), served with <strong>ensalada criolla</strong> (sliced red onion, mild chili, lime and fresh cilantro).",
+        bf5Price: "Ask price",
+        toursTitle: "Tours from Hostal Kactus",
+        toursSub: "Coordinate your departure directly from our front door.",
+        placesTitle: "Things to see & taste near Caraz",
+        gearTitle: "Camping & Trekking Gear Rental",
+        guestBadge: "Private Guide · Guests",
+        topAccessTitle: "Already have your welcome code?",
+        btnUnlock: "Unlock",
+        wifiNetLabel: "Wi-Fi Network:",
+        wifiHint: "Search for it exactly as shown",
+        btnCopy: "Copy",
+        mapTitle: "Map & How to Get Here",
+        fabLabel: "Contact & book",
+        stkFrom: "Room only from",
+        stkCalc: "Quote",
+        stkBtn: "Book"
+      },
+      fr: {
+        navLocationSub: "Caraz · 24h",
+        langLabel: "Langue",
+        navCodeText: "Guide / Code",
+        badge24h: "Réception 24h/24",
+        heroTitleStart: "Votre séjour confortable et sûr à",
+        btnOpenCalc: "Calculer mon séjour",
+        btnWhatsappDir: "WhatsApp",
+        hubRooms: "Chambres",
+        hubBreakfast: "Petits-déj",
+        hubTours: "Tours",
+        hubPlaces: "À voir",
+        hubGear: "Équipement",
+        hubDeco: "Décorations",
+        titleRooms: "Nos Chambres",
+        breakfastTitle: "Carte des Petits-Déjeuners",
+        bf1Title: "Petit-déjeuner Routard",
+        bf2Title: "Petit-déjeuner Continental",
+        bf3Title: "Petit-déjeuner Américain",
+        bf4Title: "Petit-déjeuner Créole (Lomo Saltado)",
+        bf5Title: "Petit-déjeuner Créole (Jamón Serrano)",
+        wifiNetLabel: "Réseau Wi-Fi :",
+        btnCopy: "Copier",
+        mapTitle: "Carte et accès",
+        stkBtn: "Réserver"
+      },
+      pt: {
+        navLocationSub: "Caraz · 24h",
+        langLabel: "Idioma",
+        navCodeText: "Guia / Código",
+        heroTitleStart: "Seu descanso confortável e seguro em",
+        hubRooms: "Quartos",
+        hubBreakfast: "Café",
+        hubTours: "Tours",
+        hubPlaces: "O que ver",
+        hubGear: "Equipamentos",
+        titleRooms: "Nossos Quartos",
+        breakfastTitle: "Cardápio de Café da Manhã",
+        wifiNetLabel: "Rede Wi-Fi:",
+        btnCopy: "Copiar",
+        mapTitle: "Mapa e Como Chegar",
+        stkBtn: "Reservar"
+      }
+    };
+
     const roomGalleries = {
       eco: ['economica.jpeg'],
       med: ['mediana.png', 'mediana1.jpg', 'mediana2.png']
@@ -979,7 +1181,7 @@
       }
     }
 
-    const vipTiles = [
+    const guestTiles = [
       { id: 'quiet', icon: 'fa-moon', sqClass: 'bg-gradient-to-br from-indigo-500 to-violet-600 text-indigo-500', cardClass: 'bg-gradient-to-br from-indigo-50 via-white to-violet-50 border-indigo-200', tag: 'Norma', title: 'Horario de silencio', short: '10:00 p.m. a 6:30 a.m.', full: 'Respetamos el descanso de todos los huéspedes de <strong>10:00 p.m. a 6:30 a.m.</strong>' },
       { id: 'door', icon: 'fa-door-open', sqClass: 'bg-gradient-to-br from-sky-500 to-blue-600 text-sky-500', cardClass: 'bg-gradient-to-br from-sky-50 via-white to-blue-50 border-sky-200', tag: 'Acceso', title: 'Puerta abierta y timbre', short: '6:30 a.m. – 9:30 p.m. · Timbre', full: 'Puerta abierta de <strong>6:30 a.m. a 9:30 p.m.</strong> Fuera de ese horario, toca el timbre en recepción.' },
       { id: 'smoke', icon: 'fa-smoking', sqClass: 'bg-gradient-to-br from-amber-500 to-orange-500 text-amber-500', cardClass: 'bg-gradient-to-br from-amber-50 via-white to-orange-50 border-amber-200', tag: 'Norma', title: 'Zona para fumar', short: 'Solo terraza del 3.er piso', full: 'Está permitido fumar únicamente en el <strong>3.er piso, en la terraza</strong>.' },
@@ -1016,11 +1218,11 @@
       { id: 'ropa', cat: 'other', price: 'S/ 4.50 / kg', icon: 'fa-shirt', sq: 'bg-gradient-to-br from-fuchsia-500 to-pink-600 text-fuchsia-500', card: 'bg-gradient-to-br from-fuchsia-50 via-white to-pink-50 border-fuchsia-200', name: 'Lavandería por kilo' }
     ];
 
-    function renderVipTiles() {
-      const grid = document.getElementById('vipTilesGrid');
+    function renderGuestTiles() {
+      const grid = document.getElementById('guestTilesGrid');
       if (!grid) return;
-      grid.innerHTML = vipTiles.map(tile => `
-        <button type="button" onclick="openVipDetail('${tile.id}')" class="lux-tile ${tile.cardClass} p-4 text-left flex items-center gap-3.5 shadow-sm">
+      grid.innerHTML = guestTiles.map(tile => `
+        <button type="button" onclick="openGuestDetail('${tile.id}')" class="lux-tile ${tile.cardClass} p-4 text-left flex items-center gap-3.5 shadow-sm">
           <div class="lux-sq ${tile.sqClass}"><i class="fas ${tile.icon}"></i></div>
           <div class="min-w-0 flex-1">
             <div class="font-extrabold text-slate-900 text-sm leading-snug truncate">${tile.title}</div>
@@ -1031,8 +1233,8 @@
       `).join('');
     }
 
-    function openVipDetail(id) {
-      const tile = vipTiles.find(t => t.id === id);
+    function openGuestDetail(id) {
+      const tile = guestTiles.find(t => t.id === id);
       if (!tile) return;
       document.getElementById('detailSq').className = `lux-sq ${tile.sqClass}`;
       document.getElementById('detailIcon').className = `fas ${tile.icon}`;
@@ -1082,13 +1284,19 @@
 
     function filterCatalog(cat) {
       currentCatalogCat = cat;
+      const styles = {
+        all: ['bg-amber-400', 'text-slate-950'],
+        drinks: ['bg-sky-50', 'text-sky-900', 'border', 'border-sky-300'],
+        camping: ['bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-300'],
+        snacks: ['bg-amber-50', 'text-amber-900', 'border', 'border-amber-300'],
+        other: ['bg-fuchsia-50', 'text-fuchsia-900', 'border', 'border-fuchsia-300']
+      };
       document.querySelectorAll('.cat-btn').forEach(btn => {
-        const active = btn.getAttribute('data-cat') === cat;
-        btn.classList.toggle('ring-2', active);
-        btn.classList.toggle('ring-slate-900', active);
-        btn.classList.toggle('font-extrabold', active);
-        btn.classList.toggle('bg-amber-400', active && cat === 'all');
-        btn.classList.toggle('text-slate-950', active && cat === 'all');
+        const bCat = btn.getAttribute('data-cat');
+        const active = bCat === cat;
+        btn.className = 'cat-btn px-3 py-1.5 rounded-xl text-[11px] cursor-pointer ' +
+          (active ? 'font-extrabold ring-2 ring-slate-900 ' : 'font-bold ') +
+          (styles[bCat] || []).join(' ');
       });
       renderCatalog();
     }
@@ -1136,12 +1344,12 @@
       const co = document.getElementById('calcCheckout');
       if (ci && co) { ci.valueAsDate = today; co.valueAsDate = out; syncDatesAndCalc(); }
 
-      renderVipTiles();
+      renderGuestTiles();
       renderCatalog();
       loadWeather3Days();
 
       const accessParam = new URLSearchParams(window.location.search).get('acceso');
-      if (accessParam === 'vip' || accessParam === 'huesped') {
+      if (accessParam === 'huesped' || accessParam === 'guia') {
         document.getElementById('secretGuide').classList.remove('hidden');
       }
     });
@@ -1166,7 +1374,15 @@
     }
     function stepModal(dir) { galleryIndex = (galleryIndex + dir + galleryImages.length) % galleryImages.length; renderModal(); }
     function closeModal() { document.getElementById('imageModal').style.display = 'none'; }
-    function copyWifi() { navigator.clipboard.writeText(document.getElementById('wifiPassValue').textContent).then(() => alert('¡Contraseña de Wi-Fi copiada!')); }
+
+    function copyWifi() {
+      const pass = document.getElementById('wifiPassValue').textContent;
+      navigator.clipboard.writeText(pass).then(() => {
+        const toast = document.getElementById('wifiCopiedToast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2000);
+      });
+    }
 
     const slideIndexes = { pubCarousel1: 0, pubCarousel2: 0, placeCarouselCanyon: 0 };
     function moveSlide(id, dir) {
@@ -1181,11 +1397,7 @@
       if (!panel.classList.contains('hidden')) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function openWa(msg) { window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); }
-    function sendDecorationsWhatsApp() {
-      const msg = "Hola, vi su servicio afiliado de decoraciones en Hostal Kactus y quiero consultar precios, diseños y opciones de personalización.";
-      window.open(`https://wa.me/${DECORATIONS_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    }
+    function openWa(msg) { window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer'); }
     function sendGlobalWhatsApp() { openWa("Hola Hostal Kactus 👋, quisiera consultar disponibilidad o reservar."); }
     function sendTourWhatsApp(tourKey) { openWa(`Hola Hostal Kactus 👋, deseo consultar por el tour a ${tourKey === 'paron' ? 'Laguna Parón' : 'Laguna 69'}.`); }
     function askGear(item) { openWa(`Hola Hostal Kactus 👋, quisiera consultar disponibilidad y tarifa para alquilar: ${item}.`); }
@@ -1216,8 +1428,11 @@
         const diff = Math.ceil((d2 - d1) / 86400000);
         if (diff > 0) nights = diff;
       }
-      document.getElementById('calcNightsDisplay').value = nights === 1 ? '1 noche' : `${nights} noches`;
+      const nLabel = nights === 1 ? '1 noche' : `${nights} noches`;
+      document.getElementById('calcNightsDisplay').value = nLabel;
       document.getElementById('totalPriceDisplay').innerText = `S/ ${(roomPrice * nights).toFixed(2)}`;
+      const br = document.getElementById('totalBreakdownDisplay');
+      if (br) br.innerText = `S/ ${roomPrice.toFixed(2)} × ${nLabel}`;
     }
 
     function sendInteractiveReservation() {
@@ -1235,7 +1450,7 @@
       const src = document.getElementById(sourceInputId);
       const dst = document.getElementById('passInput');
       if (src && dst) dst.value = src.value;
-      document.getElementById('sec-vip').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('sec-guia').scrollIntoView({ behavior: 'smooth', block: 'start' });
       unlockGuide();
     }
 
@@ -1249,8 +1464,8 @@
         secretSection.classList.add('hidden');
         inputEl.classList.add('animate-shake', 'border-red-500');
         setTimeout(() => inputEl.classList.remove('animate-shake', 'border-red-500'), 500);
-        alert('Código incorrecto. Solicita el código oficial en recepción.');
         inputEl.value = '';
+        inputEl.placeholder = 'Código incorrecto';
       }
     }
     function handleKey(e) { if (e.key === 'Enter') unlockGuide(); }
@@ -1263,7 +1478,19 @@
         btn.classList.add('text-slate-700');
       });
       const activeBtn = document.getElementById(`btn-${lang}`);
-      if (activeBtn) { activeBtn.classList.add('bg-emerald-700', 'text-white'); activeBtn.classList.remove('text-slate-700'); }
+      if (activeBtn) {
+        activeBtn.classList.add('bg-emerald-700', 'text-white');
+        activeBtn.classList.remove('text-slate-700');
+      }
+      const dict = I18N[lang] || I18N.es;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        } else if (I18N.es[key]) {
+          el.innerHTML = I18N.es[key];
+        }
+      });
       calculateTotal();
     }
   </script>
